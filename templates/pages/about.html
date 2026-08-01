@@ -1,0 +1,923 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+About WorldLink Security Systems
+{% endblock %}
+
+{% block meta_description %}
+Learn about WorldLink Security Systems, our mission, technical capabilities,
+team and approach to security, networking and business software solutions.
+{% endblock %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'css/pages/about.css' %}"
+>
+{% endblock %}
+
+{% block content %}
+
+<!-- ======================================================
+     HERO
+     ====================================================== -->
+
+<section class="about-hero">
+    <div class="container about-hero__grid">
+
+        <div class="about-hero__content">
+            <span class="eyebrow">
+                About WorldLink
+            </span>
+
+            <h1>
+                Technology solutions designed around real operations.
+            </h1>
+
+            <p>
+                WorldLink Security Systems connects security, networking,
+                automation and business software to help homes, businesses
+                and institutions operate with greater control, visibility
+                and confidence.
+            </p>
+
+            <div class="about-hero__actions">
+                <a
+                    class="button button--primary"
+                    href="{% url 'enquiries:contact' %}"
+                >
+                    Discuss your project
+                </a>
+
+                <a
+                    class="button button--secondary"
+                    href="{% url 'projects:list' %}"
+                >
+                    View our work
+                </a>
+            </div>
+
+            <div class="about-hero__trust">
+                <div>
+                    <strong>Integrated expertise</strong>
+
+                    <span>
+                        Security, connectivity and software under one team.
+                    </span>
+                </div>
+
+                <div>
+                    <strong>Practical delivery</strong>
+
+                    <span>
+                        Assessment, installation, training and support.
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-hero__visual">
+            <div class="about-hero__visual-main">
+                <img
+                    src="{% static 'images/about/about-worldlink.jpg' %}"
+                    alt="WorldLink technical team working on a technology project"
+                    loading="eager"
+                    fetchpriority="high"
+                >
+
+                <div class="about-hero__visual-label">
+                    <span>
+                        WorldLink Security Systems
+                    </span>
+
+                    <strong>
+                        Linking security to every corner.
+                    </strong>
+                </div>
+            </div>
+
+            <div class="about-hero__profile">
+                <span class="about-hero__profile-label">
+                    Company focus
+                </span>
+
+                <ul>
+                    <li>Security systems</li>
+                    <li>Network infrastructure</li>
+                    <li>Business software</li>
+                    <li>Automation and tracking</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ======================================================
+     COMPANY INTRODUCTION
+     ====================================================== -->
+
+<section class="section about-introduction">
+    <div class="container about-introduction__grid">
+
+        <div class="about-introduction__heading">
+            <span class="eyebrow">
+                Who we are
+            </span>
+
+            <h2>
+                A technical partner committed to dependable systems.
+            </h2>
+        </div>
+
+        <div class="about-introduction__content prose">
+            <p>
+                WorldLink Security Systems is a technology company providing
+                integrated security, networking, communication, automation
+                and software solutions for homes, businesses and institutions.
+            </p>
+
+            <p>
+                Our work includes CCTV surveillance, access control,
+                biometric attendance, electric fence systems, alarm systems,
+                structured networking, fibre connectivity, GPS tracking,
+                automatic gates, websites, mobile applications and custom
+                business-management software.
+            </p>
+
+            <p>
+                We believe a professional project should begin with the
+                customer’s actual requirements, environment and daily
+                operations—not simply with a list of equipment. This helps
+                us recommend systems that fit the location, users, budget
+                and future growth.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ======================================================
+     COMPANY PROFILE
+     ====================================================== -->
+
+<section class="section section--soft about-profile">
+    <div class="container about-profile__grid">
+
+        <div class="about-profile__panel">
+            <span class="eyebrow">
+                Company profile
+            </span>
+
+            <h2>
+                WorldLink at a glance.
+            </h2>
+
+            <p>
+                A practical overview of our company, operational focus
+                and service approach.
+            </p>
+
+            <dl class="about-profile__details">
+                <div>
+                    <dt>Company</dt>
+
+                    <dd>
+                        {{ site_settings.company_name|default:"WorldLink Security Systems" }}
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>Primary focus</dt>
+
+                    <dd>
+                        Security, networking, automation and software
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>Clients served</dt>
+
+                    <dd>
+                        Homes, businesses and institutions
+                    </dd>
+                </div>
+
+                {% if site_settings.address %}
+                    <div>
+                        <dt>Office location</dt>
+
+                        <dd>
+                            {{ site_settings.address }}
+                        </dd>
+                    </div>
+                {% endif %}
+
+                {% if site_settings.email %}
+                    <div>
+                        <dt>Email</dt>
+
+                        <dd>
+                            <a href="mailto:{{ site_settings.email }}">
+                                {{ site_settings.email }}
+                            </a>
+                        </dd>
+                    </div>
+                {% endif %}
+
+                {% if site_settings.primary_phone %}
+                    <div>
+                        <dt>Telephone</dt>
+
+                        <dd>
+                            <a href="tel:{{ site_settings.primary_phone|cut:' '|cut:'-'|cut:'('|cut:')' }}">
+                                {{ site_settings.primary_phone }}
+                            </a>
+                        </dd>
+                    </div>
+                {% endif %}
+
+                <div>
+                    <dt>Project approach</dt>
+
+                    <dd>
+                        Assessment, design, installation, configuration,
+                        training and support
+                    </dd>
+                </div>
+            </dl>
+        </div>
+
+        <div class="about-profile__statements">
+
+            <article class="about-statement">
+                <span class="about-statement__number">
+                    01
+                </span>
+
+                <div>
+                    <span class="about-statement__label">
+                        Our mission
+                    </span>
+
+                    <h3>
+                        To deliver practical technology that improves
+                        security, connectivity and business operations.
+                    </h3>
+
+                    <p>
+                        We combine technical knowledge, careful planning
+                        and clear support to deliver systems customers
+                        can confidently use and maintain.
+                    </p>
+                </div>
+            </article>
+
+            <article class="about-statement">
+                <span class="about-statement__number">
+                    02
+                </span>
+
+                <div>
+                    <span class="about-statement__label">
+                        Our vision
+                    </span>
+
+                    <h3>
+                        To become a trusted technology partner for
+                        organisations across Tanzania and beyond.
+                    </h3>
+
+                    <p>
+                        We aim to support customers with professional,
+                        scalable and connected systems that continue
+                        providing value as their operations grow.
+                    </p>
+                </div>
+            </article>
+
+            <article class="about-statement">
+                <span class="about-statement__number">
+                    03
+                </span>
+
+                <div>
+                    <span class="about-statement__label">
+                        Our promise
+                    </span>
+
+                    <h3>
+                        Clear recommendations, professional implementation
+                        and dependable after-installation support.
+                    </h3>
+
+                    <p>
+                        We communicate the project scope clearly, test
+                        installations carefully and provide users with
+                        practical guidance during handover.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ======================================================
+     CAPABILITIES
+     ====================================================== -->
+
+<section class="section about-capabilities">
+    <div class="container">
+
+        <div class="section-heading section-heading--split">
+            <div>
+                <span class="eyebrow">
+                    What we do
+                </span>
+
+                <h2>
+                    Connected technical capabilities under one company.
+                </h2>
+            </div>
+
+            <div class="section-heading__aside">
+                <p>
+                    Our combined expertise allows us to design complete
+                    solutions instead of treating every technology
+                    requirement as a separate problem.
+                </p>
+
+                <a
+                    class="text-link"
+                    href="{% url 'services:list' %}"
+                >
+                    Explore all services
+                    <span>→</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="about-capability-grid">
+
+            <article class="about-capability-card">
+                <div class="about-capability-card__top">
+                    <span>01</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="M4 8h12l4 4-4 4H4z"></path>
+                        <circle cx="9" cy="12" r="2"></circle>
+                    </svg>
+                </div>
+
+                <h3>
+                    Security systems
+                </h3>
+
+                <p>
+                    CCTV surveillance, alarms, electric fence,
+                    access control, biometric attendance and
+                    perimeter-protection systems.
+                </p>
+            </article>
+
+            <article class="about-capability-card">
+                <div class="about-capability-card__top">
+                    <span>02</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <circle cx="12" cy="5" r="2"></circle>
+                        <circle cx="5" cy="18" r="2"></circle>
+                        <circle cx="19" cy="18" r="2"></circle>
+                        <path d="M12 7v4"></path>
+                        <path d="M5 16v-3h14v3"></path>
+                    </svg>
+                </div>
+
+                <h3>
+                    Network infrastructure
+                </h3>
+
+                <p>
+                    Structured cabling, fibre connections, network
+                    cabinets, routers, switches, Wi-Fi and business
+                    connectivity.
+                </p>
+            </article>
+
+            <article class="about-capability-card">
+                <div class="about-capability-card__top">
+                    <span>03</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="m8 9-4 3 4 3"></path>
+                        <path d="m16 9 4 3-4 3"></path>
+                        <path d="m14 5-4 14"></path>
+                    </svg>
+                </div>
+
+                <h3>
+                    Software development
+                </h3>
+
+                <p>
+                    ERP systems, point-of-sale platforms, school
+                    systems, websites, mobile applications and
+                    custom business software.
+                </p>
+            </article>
+
+            <article class="about-capability-card">
+                <div class="about-capability-card__top">
+                    <span>04</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 2v3"></path>
+                        <path d="M12 19v3"></path>
+                        <path d="m4.9 4.9 2.1 2.1"></path>
+                        <path d="m17 17 2.1 2.1"></path>
+                        <path d="M2 12h3"></path>
+                        <path d="M19 12h3"></path>
+                        <path d="m4.9 19.1 2.1-2.1"></path>
+                        <path d="m17 7 2.1-2.1"></path>
+                    </svg>
+                </div>
+
+                <h3>
+                    Automation and tracking
+                </h3>
+
+                <p>
+                    GPS tracking, automatic gates, barriers,
+                    remote controls and integrated monitoring
+                    solutions.
+                </p>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ======================================================
+     HOW WE WORK
+     ====================================================== -->
+
+<section class="section about-method">
+    <div class="container about-method__grid">
+
+        <div class="about-method__intro">
+            <span class="eyebrow">
+                How we work
+            </span>
+
+            <h2>
+                Every project begins with understanding the operation.
+            </h2>
+
+            <p>
+                We study how the site, users and technology need to work
+                together before selecting equipment or developing software.
+            </p>
+
+            <a
+                class="button button--secondary"
+                href="{% url 'enquiries:contact' %}"
+            >
+                Start a conversation
+            </a>
+        </div>
+
+        <div class="about-method__steps">
+
+            <article>
+                <span>01</span>
+
+                <div>
+                    <h3>
+                        Consultation
+                    </h3>
+
+                    <p>
+                        We discuss the problem, expected outcome,
+                        users, location and available budget.
+                    </p>
+                </div>
+            </article>
+
+            <article>
+                <span>02</span>
+
+                <div>
+                    <h3>
+                        Technical assessment
+                    </h3>
+
+                    <p>
+                        We inspect the site, workflow, infrastructure,
+                        risks and system requirements.
+                    </p>
+                </div>
+            </article>
+
+            <article>
+                <span>03</span>
+
+                <div>
+                    <h3>
+                        Solution design
+                    </h3>
+
+                    <p>
+                        We prepare the equipment, system structure,
+                        implementation plan and project quotation.
+                    </p>
+                </div>
+            </article>
+
+            <article>
+                <span>04</span>
+
+                <div>
+                    <h3>
+                        Implementation
+                    </h3>
+
+                    <p>
+                        Our team installs, develops, configures and
+                        tests the complete solution.
+                    </p>
+                </div>
+            </article>
+
+            <article>
+                <span>05</span>
+
+                <div>
+                    <h3>
+                        Training and handover
+                    </h3>
+
+                    <p>
+                        Users receive clear practical guidance on
+                        operating and managing the system.
+                    </p>
+                </div>
+            </article>
+
+            <article>
+                <span>06</span>
+
+                <div>
+                    <h3>
+                        Support and improvement
+                    </h3>
+
+                    <p>
+                        We assist with maintenance, troubleshooting,
+                        system improvements and future expansion.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ======================================================
+     VALUES
+     ====================================================== -->
+
+<section class="section section--soft about-values">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">
+                Our values
+            </span>
+
+            <h2>
+                Principles that guide how we work.
+            </h2>
+        </div>
+
+        <div class="about-value-grid">
+
+            <article>
+                <span>01</span>
+
+                <h3>
+                    Clarity
+                </h3>
+
+                <p>
+                    Clear recommendations, project scope, communication
+                    and expectations from consultation to support.
+                </p>
+            </article>
+
+            <article>
+                <span>02</span>
+
+                <h3>
+                    Quality
+                </h3>
+
+                <p>
+                    Professional installation, organised configuration,
+                    careful testing and clean project finishing.
+                </p>
+            </article>
+
+            <article>
+                <span>03</span>
+
+                <h3>
+                    Responsibility
+                </h3>
+
+                <p>
+                    We treat operational reliability, data security and
+                    customer trust as important parts of every solution.
+                </p>
+            </article>
+
+            <article>
+                <span>04</span>
+
+                <h3>
+                    Progress
+                </h3>
+
+                <p>
+                    We build systems that can be maintained, improved
+                    and expanded as customer requirements change.
+                </p>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ======================================================
+     TEAM
+     ====================================================== -->
+
+<section class="section about-team">
+    <div class="container">
+
+        <div class="section-heading section-heading--split">
+            <div>
+                <span class="eyebrow">
+                    Our team
+                </span>
+
+                <h2>
+                    The people behind WorldLink’s technical work.
+                </h2>
+            </div>
+
+            <div class="section-heading__aside">
+                <p>
+                    Our team combines skills in engineering, security,
+                    networking, software development and technical support.
+                </p>
+            </div>
+        </div>
+
+        {% if team_members %}
+            <div class="about-team-grid">
+                {% for member in team_members %}
+                    <article class="about-team-card">
+
+                        <div class="about-team-card__media">
+                            {% if member.photo %}
+                                <img
+                                    src="{{ member.photo.url }}"
+                                    alt="{{ member.photo_alt_text|default:member.full_name }}"
+                                    loading="lazy"
+                                >
+                            {% else %}
+                                <div class="about-team-card__placeholder">
+                                    <span>
+                                        {{ member.full_name|slice:":1" }}
+                                    </span>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="about-team-card__body">
+                            <span class="about-team-card__role">
+                                {{ member.role }}
+                            </span>
+
+                            <h3>
+                                {{ member.full_name }}
+                            </h3>
+
+                            {% if member.short_bio %}
+                                <p>
+                                    {{ member.short_bio }}
+                                </p>
+                            {% endif %}
+
+                            {% if member.linkedin_url %}
+                                <a
+                                    href="{{ member.linkedin_url }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    View LinkedIn
+                                    <span>→</span>
+                                </a>
+                            {% endif %}
+                        </div>
+
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="about-team-empty">
+                <div>
+                    <span class="eyebrow">
+                        Team profiles
+                    </span>
+
+                    <h3>
+                        WorldLink team profiles will appear here.
+                    </h3>
+
+                    <p>
+                        Add team names, roles, biographies and photographs
+                        from the Django administration panel.
+                    </p>
+                </div>
+
+                <a
+                    class="button button--secondary"
+                    href="/admin/"
+                >
+                    Add team members
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+
+
+<!-- ======================================================
+     TECHNOLOGY ECOSYSTEM
+     ====================================================== -->
+
+{% if partners %}
+<section class="about-partners">
+    <div class="container">
+
+        <div class="about-partners__heading">
+            <div>
+                <span class="eyebrow">
+                    Technology ecosystem
+                </span>
+
+                <h2>
+                    Technologies selected according to each project.
+                </h2>
+            </div>
+
+            <p>
+                We evaluate compatibility, reliability, performance and
+                support requirements before recommending equipment or
+                technology platforms.
+            </p>
+        </div>
+
+        <div class="about-partner-grid">
+            {% for partner in partners %}
+                {% if partner.website_url %}
+                    <a
+                        class="about-partner-card"
+                        href="{{ partner.website_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Visit {{ partner.name }}"
+                    >
+                        {% if partner.logo %}
+                            <img
+                                src="{{ partner.logo.url }}"
+                                alt="{{ partner.logo_alt_text|default:partner.name }}"
+                                loading="lazy"
+                            >
+                        {% else %}
+                            <strong>
+                                {{ partner.name }}
+                            </strong>
+                        {% endif %}
+
+                        <span>
+                            {{ partner.get_partner_type_display }}
+                        </span>
+                    </a>
+                {% else %}
+                    <div class="about-partner-card">
+                        {% if partner.logo %}
+                            <img
+                                src="{{ partner.logo.url }}"
+                                alt="{{ partner.logo_alt_text|default:partner.name }}"
+                                loading="lazy"
+                            >
+                        {% else %}
+                            <strong>
+                                {{ partner.name }}
+                            </strong>
+                        {% endif %}
+
+                        <span>
+                            {{ partner.get_partner_type_display }}
+                        </span>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+
+<!-- ======================================================
+     FINAL CTA
+     ====================================================== -->
+
+<section class="about-final-cta">
+    <div class="container">
+        <div class="about-final-cta__panel">
+
+            <div>
+                <span class="eyebrow">
+                    Work with WorldLink
+                </span>
+
+                <h2>
+                    Let us design a solution around your actual requirements.
+                </h2>
+
+                <p>
+                    Tell us what needs to be protected, connected,
+                    automated or improved, and our team will help you
+                    identify the right next step.
+                </p>
+            </div>
+
+            <div class="about-final-cta__actions">
+                <a
+                    class="button button--light"
+                    href="{% url 'enquiries:contact' %}"
+                >
+                    Request a quotation
+                </a>
+
+                {% if site_settings.primary_phone %}
+                    <a
+                        class="about-final-cta__phone"
+                        href="tel:{{ site_settings.primary_phone|cut:' '|cut:'-'|cut:'('|cut:')' }}"
+                    >
+                        <small>
+                            Speak with our team
+                        </small>
+
+                        <strong>
+                            {{ site_settings.primary_phone }}
+                        </strong>
+                    </a>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

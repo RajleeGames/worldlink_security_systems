@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Projects | WorldLink Security Systems{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container page-hero__inner"><span class="eyebrow">Our work</span><h1>Technology projects delivered for real environments.</h1><p>Selected installations and systems across security, networks, automation and software.</p></div></section>
+<section class="section"><div class="container">{% if projects %}<div class="project-grid">{% for project in projects %}<article class="project-card"><a href="{{ project.get_absolute_url }}" class="project-card__media">{% if project.cover_image %}<img src="{{ project.cover_image.url }}" alt="{{ project.title }}">{% else %}<div class="media-placeholder">WL / Project</div>{% endif %}</a><div class="project-card__body"><span>{{ project.category }}{% if project.location %} · {{ project.location }}{% endif %}</span><h2><a href="{{ project.get_absolute_url }}">{{ project.title }}</a></h2><p>{{ project.summary }}</p></div></article>{% endfor %}</div>{% else %}<div class="empty-showcase"><div><h2>Your project portfolio starts here.</h2><p>Add real installation photographs and case studies through Django admin.</p></div><a class="button button--secondary" href="/admin/">Open admin</a></div>{% endif %}</div></section>
+{% endblock %}

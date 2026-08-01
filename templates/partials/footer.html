@@ -1,0 +1,763 @@
+<footer class="site-footer">
+    <div
+        class="footer-top-line"
+        aria-hidden="true"
+    ></div>
+
+    <!-- =====================================================
+         FOOTER CTA
+         ===================================================== -->
+
+    <div class="container">
+        <section
+            class="footer-cta"
+            aria-labelledby="footer-cta-title"
+        >
+            <div class="footer-cta__content">
+                <span class="footer-cta__label">
+                    WorldLink Security Systems
+                </span>
+
+                <h2 id="footer-cta-title">
+                    Protect, connect and modernize your organization.
+                </h2>
+
+                <p>
+                    Speak with our team about security systems, networking,
+                    software development and intelligent business solutions.
+                </p>
+            </div>
+
+            <div class="footer-cta__actions">
+                <a
+                    class="footer-button footer-button--primary"
+                    href="{% url 'enquiries:contact' %}"
+                >
+                    Request a quotation
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="M5 12h14"></path>
+                        <path d="m13 6 6 6-6 6"></path>
+                    </svg>
+                </a>
+
+                {% if site_settings.primary_phone %}
+                    <a
+                        class="footer-button footer-button--secondary"
+                        href="tel:{{ site_settings.primary_phone|cut:' '|cut:'-'|cut:'('|cut:')' }}"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2
+                                19.79 19.79 0 0 1-8.63-3.07
+                                19.5 19.5 0 0 1-6-6
+                                19.79 19.79 0 0 1-3.07-8.67
+                                A2 2 0 0 1 4.11 2h3
+                                a2 2 0 0 1 2 1.72
+                                c.13.96.36 1.9.68 2.8
+                                a2 2 0 0 1-.45 2.11
+                                L8.07 9.9a16 16 0 0 0 6 6
+                                l1.27-1.27a2 2 0 0 1 2.11-.45
+                                c.9.32 1.84.55 2.8.68
+                                A2 2 0 0 1 22 16.92z"
+                            ></path>
+                        </svg>
+
+                        Call our team
+                    </a>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+
+
+    <!-- =====================================================
+         MAIN FOOTER
+         ===================================================== -->
+
+    <div class="container footer-main">
+
+        <!-- Company information -->
+        <div class="footer-brand">
+            <a
+                class="footer-brand__link"
+                href="{% url 'pages:home' %}"
+                aria-label="{{ site_settings.company_name|default:'WorldLink Security Systems' }} home"
+            >
+                {% if site_settings.logo %}
+                    <img
+                        class="footer-brand__logo"
+                        src="{{ site_settings.logo.url }}"
+                        alt="{{ site_settings.company_name|default:'WorldLink Security Systems' }}"
+                        loading="lazy"
+                    >
+                {% else %}
+                    <span
+                        class="footer-brand__mark"
+                        aria-hidden="true"
+                    >
+                        WL
+                    </span>
+
+                    <span class="footer-brand__name">
+                        <strong>
+                            WorldLink
+                        </strong>
+
+                        <small>
+                            Security Systems
+                        </small>
+                    </span>
+                {% endif %}
+            </a>
+
+            <p class="footer-brand__description">
+                {{ site_settings.short_description|default:"Professional security, networking, communication and software solutions for homes, businesses and institutions." }}
+            </p>
+
+            {% if site_settings.tagline %}
+                <p class="footer-brand__tagline">
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+
+                    {{ site_settings.tagline }}
+                </p>
+            {% endif %}
+
+            <ul class="footer-trust-list">
+                <li>
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="9"
+                        ></circle>
+
+                        <path d="m8.5 12 2.2 2.2 4.8-4.8"></path>
+                    </svg>
+
+                    Professional installation
+                </li>
+
+                <li>
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="9"
+                        ></circle>
+
+                        <path d="m8.5 12 2.2 2.2 4.8-4.8"></path>
+                    </svg>
+
+                    Reliable technical support
+                </li>
+
+                <li>
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="9"
+                        ></circle>
+
+                        <path d="m8.5 12 2.2 2.2 4.8-4.8"></path>
+                    </svg>
+
+                    Solutions designed for your needs
+                </li>
+            </ul>
+
+
+            <!-- Social media -->
+            <div class="footer-socials">
+                {% if site_settings.facebook_url %}
+                    <a
+                        href="{{ site_settings.facebook_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WorldLink on Facebook"
+                        title="Facebook"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3.2l.8-4H14V7a1 1 0 0 1 1-1h3z"
+                            ></path>
+                        </svg>
+                    </a>
+                {% endif %}
+
+                {% if site_settings.instagram_url %}
+                    <a
+                        href="{{ site_settings.instagram_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WorldLink on Instagram"
+                        title="Instagram"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <rect
+                                x="3"
+                                y="3"
+                                width="18"
+                                height="18"
+                                rx="5"
+                            ></rect>
+
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="4"
+                            ></circle>
+
+                            <circle
+                                cx="17.5"
+                                cy="6.5"
+                                r="1"
+                            ></circle>
+                        </svg>
+                    </a>
+                {% endif %}
+
+                {% if site_settings.linkedin_url %}
+                    <a
+                        href="{{ site_settings.linkedin_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WorldLink on LinkedIn"
+                        title="LinkedIn"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <rect
+                                x="3"
+                                y="9"
+                                width="4"
+                                height="12"
+                            ></rect>
+
+                            <path
+                                d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"
+                            ></path>
+
+                            <path
+                                d="M11 21V9h4v1.8c1-1.4 2.3-2.1 4-2.1
+                                3 0 4 2 4 5.2V21h-4v-6.3
+                                c0-1.7-.6-2.7-2-2.7
+                                -1.4 0-2 1-2 2.7V21z"
+                            ></path>
+                        </svg>
+                    </a>
+                {% endif %}
+
+                {% if site_settings.tiktok_url %}
+                    <a
+                        href="{{ site_settings.tiktok_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WorldLink on TikTok"
+                        title="TikTok"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path d="M14 3v10.5a4.5 4.5 0 1 1-4-4.47"></path>
+                            <path d="M14 3c.5 3 2.4 4.8 5 5"></path>
+                        </svg>
+                    </a>
+                {% endif %}
+
+                {% if site_settings.youtube_url %}
+                    <a
+                        href="{{ site_settings.youtube_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WorldLink on YouTube"
+                        title="YouTube"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M21 8.2a3 3 0 0 0-2.1-2.1
+                                C17.1 5.6 12 5.6 12 5.6
+                                s-5.1 0-6.9.5A3 3 0 0 0 3 8.2
+                                31 31 0 0 0 2.5 12
+                                a31 31 0 0 0 .5 3.8
+                                3 3 0 0 0 2.1 2.1
+                                c1.8.5 6.9.5 6.9.5
+                                s5.1 0 6.9-.5
+                                a3 3 0 0 0 2.1-2.1
+                                31 31 0 0 0 .5-3.8
+                                31 31 0 0 0-.5-3.8z"
+                            ></path>
+
+                            <path d="m10 9 5 3-5 3z"></path>
+                        </svg>
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+
+        <!-- Company links -->
+        <div class="footer-column">
+            <h2 class="footer-title">
+                Company
+            </h2>
+
+            <nav
+                class="footer-links"
+                aria-label="Company links"
+            >
+                <a href="{% url 'pages:about' %}">
+                    <span>About WorldLink</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <a href="{% url 'projects:list' %}">
+                    <span>Our projects</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <a href="{% url 'products:list' %}">
+                    <span>Software products</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <a href="{% url 'insights:list' %}">
+                    <span>News and insights</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <a href="{% url 'services:list' %}">
+                    <span>All services</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <a href="{% url 'enquiries:contact' %}">
+                    <span>Contact us</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <a href="{% url 'portal:login' %}">
+                    <span>Staff Portal</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+            </nav>
+        </div>
+
+
+        <!-- Services -->
+        <div class="footer-column">
+            <h2 class="footer-title">
+                Our expertise
+            </h2>
+
+            <nav
+                class="footer-links"
+                aria-label="Service links"
+            >
+                <a href="{% url 'services:list' %}">
+                    <span>CCTV and surveillance</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <a href="{% url 'services:list' %}">
+                    <span>Access control</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <a href="{% url 'services:list' %}">
+                    <span>Electric fence</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <a href="{% url 'services:list' %}">
+                    <span>Networking and fibre</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <a href="{% url 'services:list' %}">
+                    <span>Software development</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+
+                <a href="{% url 'services:list' %}">
+                    <span>GPS and automation</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </a>
+            </nav>
+        </div>
+
+
+        <!-- Contact and newsletter -->
+        <div class="footer-column footer-column--contact">
+            <h2 class="footer-title">
+                Contact
+            </h2>
+
+            <address class="footer-contact">
+
+                {% if site_settings.address %}
+                    <div class="footer-contact__item">
+                        <span class="footer-contact__icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"
+                                ></path>
+
+                                <circle
+                                    cx="12"
+                                    cy="10"
+                                    r="2.5"
+                                ></circle>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <small>
+                                Office location
+                            </small>
+
+                            <span>
+                                {{ site_settings.address }}
+                            </span>
+                        </div>
+                    </div>
+                {% endif %}
+
+
+                {% if site_settings.primary_phone %}
+                    <div class="footer-contact__item">
+                        <span class="footer-contact__icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2
+                                    19.79 19.79 0 0 1-8.63-3.07
+                                    19.5 19.5 0 0 1-6-6
+                                    19.79 19.79 0 0 1-3.07-8.67
+                                    A2 2 0 0 1 4.11 2h3
+                                    a2 2 0 0 1 2 1.72
+                                    c.13.96.36 1.9.68 2.8
+                                    a2 2 0 0 1-.45 2.11
+                                    L8.07 9.9a16 16 0 0 0 6 6
+                                    l1.27-1.27a2 2 0 0 1 2.11-.45
+                                    c.9.32 1.84.55 2.8.68
+                                    A2 2 0 0 1 22 16.92z"
+                                ></path>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <small>
+                                Call us
+                            </small>
+
+                            <a href="tel:{{ site_settings.primary_phone|cut:' '|cut:'-'|cut:'('|cut:')' }}">
+                                {{ site_settings.primary_phone }}
+                            </a>
+
+                            {% if site_settings.secondary_phone %}
+                                <a href="tel:{{ site_settings.secondary_phone|cut:' '|cut:'-'|cut:'('|cut:')' }}">
+                                    {{ site_settings.secondary_phone }}
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endif %}
+
+
+                {% if site_settings.email %}
+                    <div class="footer-contact__item">
+                        <span class="footer-contact__icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <rect
+                                    x="3"
+                                    y="5"
+                                    width="18"
+                                    height="14"
+                                    rx="2"
+                                ></rect>
+
+                                <path d="m3 7 9 6 9-6"></path>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <small>
+                                Email
+                            </small>
+
+                            <a href="mailto:{{ site_settings.email }}">
+                                {{ site_settings.email }}
+                            </a>
+                        </div>
+                    </div>
+                {% endif %}
+
+
+                {% if site_settings.working_hours %}
+                    <div class="footer-contact__item">
+                        <span class="footer-contact__icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="9"
+                                ></circle>
+
+                                <path d="M12 7v5l3 2"></path>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <small>
+                                Working hours
+                            </small>
+
+                            <span>
+                                {{ site_settings.working_hours }}
+                            </span>
+                        </div>
+                    </div>
+                {% endif %}
+            </address>
+
+
+            <!-- Newsletter -->
+            <div
+                class="footer-newsletter"
+                id="newsletter"
+            >
+                <span class="footer-newsletter__label">
+                    Newsletter
+                </span>
+
+                <h3>
+                    Stay informed.
+                </h3>
+
+                <p>
+                    Receive practical security, networking and software
+                    updates from WorldLink.
+                </p>
+
+                <form
+                    class="footer-newsletter__form"
+                    method="post"
+                    action="{% url 'core:newsletter_subscribe' %}"
+                >
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="source"
+                        value="footer"
+                    >
+
+                    <label
+                        class="sr-only"
+                        for="footer-newsletter-email"
+                    >
+                        Email address
+                    </label>
+
+                    <div class="footer-newsletter__field">
+                        <span
+                            class="footer-newsletter__icon"
+                            aria-hidden="true"
+                        >
+                            <svg viewBox="0 0 24 24">
+                                <rect
+                                    x="3"
+                                    y="5"
+                                    width="18"
+                                    height="14"
+                                    rx="2"
+                                ></rect>
+
+                                <path d="m3 7 9 6 9-6"></path>
+                            </svg>
+                        </span>
+
+                        <input
+                            id="footer-newsletter-email"
+                            type="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            maxlength="254"
+                            required
+                        >
+
+                        <button type="submit">
+                            Subscribe
+                        </button>
+                    </div>
+                </form>
+
+                <small class="footer-newsletter__note">
+                    Useful updates only. No unnecessary emails.
+                </small>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         FOOTER BOTTOM
+         ===================================================== -->
+
+    <div class="footer-divider"></div>
+
+    <div class="container footer-bottom">
+        <p>
+            © {% now "Y" %}
+            {{ site_settings.company_name|default:"WorldLink Security Systems" }}.
+            All rights reserved.
+        </p>
+
+        <div class="footer-bottom__links">
+            <a href="{% url 'pages:privacy' %}">
+                Privacy policy
+            </a>
+
+            <span aria-hidden="true"></span>
+
+            <a href="{% url 'insights:list' %}">
+                Insights
+            </a>
+
+            <span aria-hidden="true"></span>
+
+            <a href="{% url 'enquiries:contact' %}">
+                Support
+            </a>
+        </div>
+
+        <p class="footer-bottom__specialties">
+            Security · Networking · Software
+        </p>
+    </div>
+</footer>

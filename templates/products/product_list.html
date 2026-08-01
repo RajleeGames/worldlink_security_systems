@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Software Products | WorldLink Security Systems
+{% endblock %}
+
+{% block meta_description %}
+Explore WorldLink business, education, hospitality, healthcare and custom software products.
+{% endblock %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'css/pages/products.css' %}"
+>
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================================
+     PAGE HERO
+     ===================================================== -->
+
+<section class="software-hero">
+    <div class="container software-hero__inner">
+        <div class="software-hero__content">
+            <span class="software-eyebrow">
+                WorldLink Software
+            </span>
+
+            <h1>
+                Clear systems for real daily operations.
+            </h1>
+
+            <p>
+                Professional software for retail, education,
+                hospitality, healthcare and specialised
+                organisational workflows.
+            </p>
+        </div>
+
+        <div class="software-hero__meta">
+            <div>
+                <strong>
+                    Business focused
+                </strong>
+
+                <span>
+                    Designed around real operational needs.
+                </span>
+            </div>
+
+            <div>
+                <strong>
+                    Scalable
+                </strong>
+
+                <span>
+                    Built for small teams and growing organisations.
+                </span>
+            </div>
+
+            <div>
+                <strong>
+                    Supported
+                </strong>
+
+                <span>
+                    Deployment, training and technical assistance.
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================================
+     SOFTWARE CATALOGUE
+     ===================================================== -->
+
+<section class="software-catalogue">
+    <div class="container">
+
+        <div class="software-catalogue__heading">
+            <div>
+                <span class="software-section-label">
+                    Our products
+                </span>
+
+                <h2>
+                    Software designed around how organisations work.
+                </h2>
+            </div>
+
+            <p>
+                Each product combines a clean interface with practical
+                tools for managing records, teams, transactions and
+                daily operations.
+            </p>
+        </div>
+
+
+        {% if products %}
+            <div class="software-grid">
+                {% for product in products %}
+                    <article
+                        class="software-card"
+                        id="{{ product.slug|default:'' }}"
+                    >
+                        <!-- Product screenshot -->
+                        <a
+                            class="software-card__media"
+                            href="{{ product.get_absolute_url }}"
+                            aria-label="View {{ product.name }}"
+                        >
+                            {% if product.screenshot %}
+                                <img
+                                    src="{{ product.screenshot.url }}"
+                                    alt="{{ product.name }} software interface"
+                                    loading="lazy"
+                                >
+                            {% else %}
+                                <div
+                                    class="software-preview"
+                                    aria-hidden="true"
+                                >
+                                    <div class="software-preview__sidebar">
+                                        <span class="software-preview__logo"></span>
+
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+
+                                    <div class="software-preview__workspace">
+                                        <div class="software-preview__topbar">
+                                            <span></span>
+
+                                            <div>
+                                                <i></i>
+                                                <i></i>
+                                            </div>
+                                        </div>
+
+                                        <div class="software-preview__title">
+                                            <span></span>
+                                            <small></small>
+                                        </div>
+
+                                        <div class="software-preview__stats">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                        </div>
+
+                                        <div class="software-preview__table">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endif %}
+
+                            <span class="software-card__view">
+                                View product
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M5 12h14"></path>
+                                    <path d="m13 6 6 6-6 6"></path>
+                                </svg>
+                            </span>
+                        </a>
+
+
+                        <!-- Product information -->
+                        <div class="software-card__body">
+                            <div class="software-card__meta">
+                                <span>
+                                    {{ product.category.name|default:product.eyebrow|default:"WorldLink Software" }}
+                                </span>
+
+                                <small>
+                                    WL / {{ forloop.counter|stringformat:"02d" }}
+                                </small>
+                            </div>
+
+                            <h2>
+                                <a href="{{ product.get_absolute_url }}">
+                                    {{ product.name }}
+                                </a>
+                            </h2>
+
+                            <p>
+                                {{ product.short_description }}
+                            </p>
+
+                            <div class="software-card__footer">
+                                <a
+                                    class="software-card__link"
+                                    href="{{ product.get_absolute_url }}"
+                                >
+                                    Explore product
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M5 12h14"></path>
+                                        <path d="m13 6 6 6-6 6"></path>
+                                    </svg>
+                                </a>
+
+                                <span>
+                                    WorldLink Software
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+
+        {% else %}
+            <div class="software-empty">
+                <div class="software-empty__mark">
+                    WL
+                </div>
+
+                <div>
+                    <span>
+                        Software catalogue
+                    </span>
+
+                    <h2>
+                        No products have been published yet.
+                    </h2>
+
+                    <p>
+                        Add software products through Django administration
+                        or run the WorldLink content seed command.
+                    </p>
+                </div>
+
+                <a
+                    class="software-empty__button"
+                    href="/admin/"
+                >
+                    Open administration
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+
+
+<!-- =====================================================
+     CUSTOM SOFTWARE CTA
+     ===================================================== -->
+
+<section class="software-custom">
+    <div class="container software-custom__inner">
+        <div>
+            <span>
+                Custom software development
+            </span>
+
+            <h2>
+                Need a system designed specifically for your organisation?
+            </h2>
+
+            <p>
+                We design custom platforms around your workflow,
+                users, branches, reports and operational requirements.
+            </p>
+        </div>
+
+        <a
+            class="software-custom__button"
+            href="{% url 'enquiries:contact' %}"
+        >
+            Discuss your project
+
+            <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+            >
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+            </svg>
+        </a>
+    </div>
+</section>
+
+{% endblock %}

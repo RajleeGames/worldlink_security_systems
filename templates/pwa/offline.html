@@ -1,0 +1,63 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <meta
+        name="robots"
+        content="noindex,nofollow"
+    >
+
+    <meta
+        name="theme-color"
+        content="#07111f"
+    >
+
+    <title>
+        Offline | WorldLink Security Systems
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/error-pages.css' %}"
+    >
+</head>
+
+<body class="system-page">
+    <main class="system-card">
+        <img
+            class="system-card__logo"
+            src="{% static 'seo/icon-192.png' %}"
+            alt="WorldLink Security Systems"
+        >
+
+        <span class="system-card__code">
+            OFFLINE
+        </span>
+
+        <h1>
+            No internet connection.
+        </h1>
+
+        <p>
+            The connection is currently unavailable.
+            Reconnect and refresh this page to continue
+            using the WorldLink website.
+        </p>
+
+        <button
+            class="system-button"
+            type="button"
+            onclick="window.location.reload()"
+        >
+            Try again
+        </button>
+    </main>
+</body>
+</html>

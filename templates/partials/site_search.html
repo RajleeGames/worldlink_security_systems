@@ -1,0 +1,579 @@
+<!-- =====================================================
+     WORLDLINK PREMIUM SITE SEARCH
+     ===================================================== -->
+
+<div
+    class="wl-search-layer"
+    id="wl-site-search"
+    aria-hidden="true"
+    hidden
+>
+    <button
+        class="wl-search-layer__backdrop"
+        type="button"
+        data-search-close
+        aria-label="Close website search"
+    ></button>
+
+    <section
+        class="wl-search-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wl-search-title"
+    >
+        <div class="container wl-search-panel__inner">
+
+            <!-- Search field -->
+            <div class="wl-search-main">
+                <div class="wl-search-field">
+                    <svg
+                        class="wl-search-field__icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <circle
+                            cx="11"
+                            cy="11"
+                            r="7"
+                        ></circle>
+
+                        <path d="m20 20-4-4"></path>
+                    </svg>
+
+                    <label
+                        class="sr-only"
+                        for="wl-site-search-input"
+                        id="wl-search-title"
+                    >
+                        Search WorldLink website
+                    </label>
+
+                    <input
+                        id="wl-site-search-input"
+                        type="search"
+                        placeholder="Search services, software, projects or support"
+                        autocomplete="off"
+                        autocapitalize="none"
+                        spellcheck="false"
+                    >
+
+                    <span
+                        class="wl-search-field__shortcut"
+                        aria-hidden="true"
+                    >
+                        Ctrl K
+                    </span>
+
+                    <button
+                        class="wl-search-field__close"
+                        type="button"
+                        data-search-close
+                        aria-label="Close search"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path d="M6 6l12 12"></path>
+                            <path d="M18 6 6 18"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- Popular searches -->
+            <div class="wl-search-popular">
+                <span class="wl-search-popular__label">
+                    Popular searches
+                </span>
+
+                <div class="wl-search-chips">
+                    <button
+                        type="button"
+                        data-search-chip="CCTV"
+                    >
+                        CCTV
+                    </button>
+
+                    <button
+                        type="button"
+                        data-search-chip="Networking"
+                    >
+                        Networking
+                    </button>
+
+                    <button
+                        type="button"
+                        data-search-chip="RetailLink"
+                    >
+                        RetailLink ERP
+                    </button>
+
+                    <button
+                        type="button"
+                        data-search-chip="SchoolLink"
+                    >
+                        SchoolLink
+                    </button>
+
+                    <button
+                        type="button"
+                        data-search-chip="GPS tracking"
+                    >
+                        GPS tracking
+                    </button>
+
+                    <button
+                        type="button"
+                        data-search-chip="Contact"
+                    >
+                        Contact
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- Recent searches -->
+            <div
+                class="wl-search-recent"
+                id="wl-search-recent"
+                hidden
+            >
+                <div class="wl-search-recent__header">
+                    <span>
+                        Recent searches
+                    </span>
+
+                    <button
+                        id="wl-search-clear-recent"
+                        type="button"
+                    >
+                        Clear
+                    </button>
+                </div>
+
+                <div
+                    class="wl-search-recent__items"
+                    id="wl-search-recent-items"
+                ></div>
+            </div>
+
+
+            <!-- Results heading -->
+            <div class="wl-search-results-heading">
+                <span id="wl-search-section-title">
+                    Explore WorldLink
+                </span>
+
+                <small id="wl-search-count">
+                    Services, software and company pages
+                </small>
+            </div>
+
+
+            <!-- Search result groups -->
+            <div
+                class="wl-search-results"
+                id="wl-site-search-results"
+            >
+
+                <!-- Services -->
+                <section
+                    class="wl-search-group"
+                    data-search-group
+                >
+                    <div class="wl-search-group__title">
+                        <span>
+                            01
+                        </span>
+
+                        <h2>
+                            Services
+                        </h2>
+                    </div>
+
+                    <div class="wl-search-group__links">
+                        <a
+                            href="{% url 'services:list' %}?category=security"
+                            data-search-item
+                            data-search-keywords="security systems cctv cameras surveillance alarm access control biometric electric fence perimeter protection"
+                        >
+                            <span>
+                                <strong>
+                                    Security systems
+                                </strong>
+
+                                <small>
+                                    CCTV, alarms, access control and perimeter protection.
+                                </small>
+                            </span>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14"></path>
+                                <path d="m13 6 6 6-6 6"></path>
+                            </svg>
+                        </a>
+
+                        <a
+                            href="{% url 'services:list' %}?category=networking"
+                            data-search-item
+                            data-search-keywords="networking network wifi internet fibre fiber structured cabling router switch infrastructure"
+                        >
+                            <span>
+                                <strong>
+                                    Networking infrastructure
+                                </strong>
+
+                                <small>
+                                    Structured cabling, fibre, Wi-Fi and network equipment.
+                                </small>
+                            </span>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14"></path>
+                                <path d="m13 6 6 6-6 6"></path>
+                            </svg>
+                        </a>
+
+                        <a
+                            href="{% url 'services:list' %}?category=automation"
+                            data-search-item
+                            data-search-keywords="automation gps tracking vehicle tracking automatic gates barriers remote control"
+                        >
+                            <span>
+                                <strong>
+                                    Automation and tracking
+                                </strong>
+
+                                <small>
+                                    GPS tracking, automatic gates and control systems.
+                                </small>
+                            </span>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14"></path>
+                                <path d="m13 6 6 6-6 6"></path>
+                            </svg>
+                        </a>
+
+                        <a
+                            href="{% url 'services:list' %}?category=software"
+                            data-search-item
+                            data-search-keywords="software development erp websites applications mobile apps custom systems"
+                        >
+                            <span>
+                                <strong>
+                                    Software development
+                                </strong>
+
+                                <small>
+                                    ERP systems, websites, mobile apps and custom platforms.
+                                </small>
+                            </span>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14"></path>
+                                <path d="m13 6 6 6-6 6"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </section>
+
+
+                <!-- Software -->
+                <section
+                    class="wl-search-group"
+                    data-search-group
+                >
+                    <div class="wl-search-group__title">
+                        <span>
+                            02
+                        </span>
+
+                        <h2>
+                            Software
+                        </h2>
+                    </div>
+
+                    <div class="wl-search-group__links">
+                        <a
+                            href="{% url 'products:list' %}#retaillink-erp"
+                            data-search-item
+                            data-search-keywords="retaillink retail link erp pos shop supermarket wholesale sales inventory stock purchases debts reports"
+                        >
+                            <span>
+                                <strong>
+                                    RetailLink ERP
+                                </strong>
+
+                                <small>
+                                    Retail, wholesale, inventory, sales and reporting.
+                                </small>
+                            </span>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14"></path>
+                                <path d="m13 6 6 6-6 6"></path>
+                            </svg>
+                        </a>
+
+                        <a
+                            href="{% url 'products:list' %}#schoollink-academy"
+                            data-search-item
+                            data-search-keywords="schoollink school academy education students teachers fees results academics"
+                        >
+                            <span>
+                                <strong>
+                                    SchoolLink Academy
+                                </strong>
+
+                                <small>
+                                    Students, fees, academics and school administration.
+                                </small>
+                            </span>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14"></path>
+                                <path d="m13 6 6 6-6 6"></path>
+                            </svg>
+                        </a>
+
+                        <a
+                            href="{% url 'products:list' %}#restaurantlink"
+                            data-search-item
+                            data-search-keywords="restaurantlink restaurant hospitality kitchen orders tables food stock"
+                        >
+                            <span>
+                                <strong>
+                                    RestaurantLink
+                                </strong>
+
+                                <small>
+                                    Tables, orders, kitchen workflow and stock management.
+                                </small>
+                            </span>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14"></path>
+                                <path d="m13 6 6 6-6 6"></path>
+                            </svg>
+                        </a>
+
+                        <a
+                            href="{% url 'products:list' %}#hospital-management"
+                            data-search-item
+                            data-search-keywords="hospital management healthcare patients appointments pharmacy billing"
+                        >
+                            <span>
+                                <strong>
+                                    Hospital Management
+                                </strong>
+
+                                <small>
+                                    Patients, appointments, pharmacy and billing.
+                                </small>
+                            </span>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14"></path>
+                                <path d="m13 6 6 6-6 6"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </section>
+
+
+                <!-- Company -->
+                <section
+                    class="wl-search-group"
+                    data-search-group
+                >
+                    <div class="wl-search-group__title">
+                        <span>
+                            03
+                        </span>
+
+                        <h2>
+                            Company
+                        </h2>
+                    </div>
+
+                    <div class="wl-search-group__links">
+                        <a
+                            href="{% url 'projects:list' %}"
+                            data-search-item
+                            data-search-keywords="projects portfolio installations completed work case studies"
+                        >
+                            <span>
+                                <strong>
+                                    Projects
+                                </strong>
+
+                                <small>
+                                    Security, networking and software project experience.
+                                </small>
+                            </span>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14"></path>
+                                <path d="m13 6 6 6-6 6"></path>
+                            </svg>
+                        </a>
+
+                        <a
+                            href="{% url 'insights:list' %}"
+                            data-search-item
+                            data-search-keywords="insights news articles blog guides updates"
+                        >
+                            <span>
+                                <strong>
+                                    Insights
+                                </strong>
+
+                                <small>
+                                    News, technical guides and company updates.
+                                </small>
+                            </span>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14"></path>
+                                <path d="m13 6 6 6-6 6"></path>
+                            </svg>
+                        </a>
+
+                        <a
+                            href="{% url 'pages:about' %}"
+                            data-search-item
+                            data-search-keywords="about worldlink company team mission vision values profile"
+                        >
+                            <span>
+                                <strong>
+                                    About WorldLink
+                                </strong>
+
+                                <small>
+                                    Our company, technical direction and values.
+                                </small>
+                            </span>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14"></path>
+                                <path d="m13 6 6 6-6 6"></path>
+                            </svg>
+                        </a>
+
+                        <a
+                            href="{% url 'enquiries:contact' %}"
+                            data-search-item
+                            data-search-keywords="contact worldlink quotation quote support office address phone email location"
+                        >
+                            <span>
+                                <strong>
+                                    Contact WorldLink
+                                </strong>
+
+                                <small>
+                                    Request a quotation or talk with our team.
+                                </small>
+                            </span>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14"></path>
+                                <path d="m13 6 6 6-6 6"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </section>
+            </div>
+
+
+            <!-- Empty result -->
+            <div
+                class="wl-search-empty"
+                id="wl-site-search-empty"
+                hidden
+            >
+                <span class="wl-search-empty__icon">
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <circle
+                            cx="11"
+                            cy="11"
+                            r="7"
+                        ></circle>
+
+                        <path d="m20 20-4-4"></path>
+                    </svg>
+                </span>
+
+                <strong>
+                    No matching page found
+                </strong>
+
+                <p>
+                    Try CCTV, networking, RetailLink, SchoolLink,
+                    GPS tracking, projects or contact.
+                </p>
+
+                <a href="{% url 'enquiries:contact' %}">
+                    Contact our team
+                </a>
+            </div>
+
+
+            <!-- Search footer -->
+            <footer class="wl-search-footer">
+                <span>
+                    Use ↑ and ↓ to navigate
+                </span>
+
+                <span>
+                    Press Enter to open
+                </span>
+
+                <span>
+                    Esc to close
+                </span>
+            </footer>
+        </div>
+    </section>
+</div>

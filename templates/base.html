@@ -1,0 +1,355 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>
+        {% block title %}
+            {{ page_title|default:site_settings.company_name|default:"WorldLink Security Systems" }}
+        {% endblock %}
+    </title>
+
+    <!-- SEO, canonical URL, Open Graph, Twitter cards,
+         browser icons, structured data and analytics -->
+    {% include "partials/seo_head.html" %}
+
+    <!-- Enable JavaScript-specific loader styling -->
+    <script>
+        document.documentElement.classList.add("js");
+    </script>
+
+
+    <!-- =====================================================
+         GLOBAL STYLES
+         ===================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/tokens.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/base.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/layout.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/components.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/site-ui.css' %}"
+    >
+
+    <!-- Loader and search styles -->
+    <link
+        rel="stylesheet"
+        href="{% static 'css/site-extras.css' %}"
+    >
+
+    {% block extra_css %}{% endblock %}
+
+
+    <!-- =====================================================
+         GLOBAL JAVASCRIPT
+         ===================================================== -->
+
+    <script
+        src="{% static 'js/app.js' %}"
+        defer
+    ></script>
+
+    <script
+        src="{% static 'js/site-ui.js' %}"
+        defer
+    ></script>
+
+    <!-- Loader, search and dropdown-hover functionality -->
+    <script
+        src="{% static 'js/site-extras.js' %}"
+        defer
+    ></script>
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- =====================================================
+         WORLDLINK PAGE LOADER
+         ===================================================== -->
+
+    <div
+        class="wl-page-loader"
+        id="wl-page-loader"
+        role="status"
+        aria-label="Loading WorldLink Security Systems"
+    >
+        <div class="wl-page-loader__content">
+            {% if site_settings.logo %}
+                <img
+                    src="{{ site_settings.logo.url }}"
+                    alt=""
+                    aria-hidden="true"
+                >
+            {% else %}
+                <span
+                    class="wl-page-loader__mark"
+                    aria-hidden="true"
+                >
+                    WL
+                </span>
+            {% endif %}
+
+            <div
+                class="wl-page-loader__line"
+                aria-hidden="true"
+            >
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         ACCESSIBILITY SKIP LINK
+         ===================================================== -->
+
+    <a
+        class="skip-link"
+        href="#main-content"
+    >
+        Skip to content
+    </a>
+
+
+    <!-- =====================================================
+         SITE HEADER
+         ===================================================== -->
+
+    {% include "partials/header.html" %}
+
+
+    <!-- =====================================================
+         SITE SEARCH OVERLAY
+         ===================================================== -->
+
+    {% include "partials/site_search.html" %}
+
+
+    <!-- =====================================================
+         DJANGO MESSAGES
+         ===================================================== -->
+
+    {% if messages %}
+        <div
+            class="flash-stack container"
+            aria-live="polite"
+            aria-atomic="true"
+        >
+            {% for message in messages %}
+                <div
+                    class="flash-message{% if message.tags %} flash-message--{{ message.tags }}{% endif %}"
+                >
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+    <!-- =====================================================
+         PAGE CONTENT
+         ===================================================== -->
+
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+
+    <!-- =====================================================
+         SITE FOOTER
+         ===================================================== -->
+
+    {% include "partials/footer.html" %}
+
+
+    <!-- =====================================================
+         WHATSAPP CHAT
+         ===================================================== -->
+
+    <aside
+        class="whatsapp-widget"
+        id="whatsapp-widget"
+        data-phone="{{ site_settings.whatsapp_number|default:'255780850748' }}"
+    >
+        <div
+            class="whatsapp-panel"
+            id="whatsapp-panel"
+            role="dialog"
+            aria-modal="false"
+            aria-labelledby="whatsapp-panel-title"
+            hidden
+        >
+            <header class="whatsapp-panel__header">
+                <div class="whatsapp-panel__identity">
+                    <span class="whatsapp-panel__avatar">
+                        {% if site_settings.logo %}
+                            <img
+                                src="{{ site_settings.logo.url }}"
+                                alt=""
+                                aria-hidden="true"
+                            >
+                        {% else %}
+                            WL
+                        {% endif %}
+
+                        <span
+                            class="whatsapp-panel__online"
+                            aria-hidden="true"
+                        ></span>
+                    </span>
+
+                    <div>
+                        <strong id="whatsapp-panel-title">
+                            WorldLink Support
+                        </strong>
+
+                        <span>
+                            Typically replies during working hours
+                        </span>
+                    </div>
+                </div>
+
+                <button
+                    class="whatsapp-panel__close"
+                    id="whatsapp-close"
+                    type="button"
+                    aria-label="Close WhatsApp chat"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="M6 6l12 12"></path>
+                        <path d="M18 6 6 18"></path>
+                    </svg>
+                </button>
+            </header>
+
+            <div class="whatsapp-panel__body">
+                <div class="whatsapp-message">
+                    <span class="whatsapp-message__sender">
+                        WorldLink
+                    </span>
+
+                    <p>
+                        Hello. Tell us which service you need and your
+                        project location. Our team will assist you.
+                    </p>
+
+                    <small>
+                        Security · Networking · Software
+                    </small>
+                </div>
+
+                <form
+                    class="whatsapp-form"
+                    id="whatsapp-form"
+                >
+                    <label
+                        class="sr-only"
+                        for="whatsapp-message"
+                    >
+                        Write your WhatsApp message
+                    </label>
+
+                    <textarea
+                        id="whatsapp-message"
+                        name="message"
+                        rows="3"
+                        maxlength="600"
+                        placeholder="Type your message..."
+                        autocomplete="off"
+                        required
+                    ></textarea>
+
+                    <button
+                        class="whatsapp-form__send"
+                        type="submit"
+                    >
+                        <span>
+                            Send on WhatsApp
+                        </span>
+
+                        <img
+                            src="{% static 'images/icons/whatsapp.svg' %}"
+                            alt=""
+                            aria-hidden="true"
+                        >
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <button
+            class="whatsapp-toggle"
+            id="whatsapp-toggle"
+            type="button"
+            aria-controls="whatsapp-panel"
+            aria-expanded="false"
+            aria-label="Chat with WorldLink on WhatsApp"
+            title="Chat on WhatsApp"
+        >
+            <img
+                src="{% static 'images/icons/whatsapp.svg' %}"
+                alt=""
+                aria-hidden="true"
+            >
+        </button>
+    </aside>
+
+
+    <!-- =====================================================
+         BACK TO TOP
+         ===================================================== -->
+
+    <button
+        class="back-to-top"
+        id="back-to-top"
+        type="button"
+        aria-label="Back to top"
+        title="Back to top"
+    >
+        <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+        >
+            <path d="m6 14 6-6 6 6"></path>
+        </svg>
+
+        <span>
+            Top
+        </span>
+    </button>
+
+
+    {% block extra_js %}{% endblock %}
+
+    <!-- Progressive Web App service-worker registration -->
+    {% include "partials/pwa_registration.html" %}
+</body>
+</html>

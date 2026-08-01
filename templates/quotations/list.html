@@ -1,0 +1,478 @@
+{% extends "portal/base.html" %}
+{% load static humanize %}
+
+{% block title %}
+Quotations | WorldLink Staff Portal
+{% endblock %}
+
+{% block page_title %}
+Quotations
+{% endblock %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'css/quotations.css' %}"
+>
+{% endblock %}
+
+{% block content %}
+<section class="quotation-page-heading">
+    <div>
+        <span class="quotation-eyebrow">
+            Commercial documents
+        </span>
+
+        <h1>
+            Quotations and invoices
+        </h1>
+
+        <p>
+            Create, edit, print and track professional A4
+            documents from customer enquiries.
+        </p>
+    </div>
+
+    <div class="quotation-page-heading__actions">
+        {% if profile.can_manage_quotation_defaults %}
+            <a
+                class="quotation-button quotation-button--secondary"
+                href="{% url 'quotations:defaults' %}"
+            >
+                Document defaults
+            </a>
+        {% endif %}
+
+        {% if profile.can_manage_quotations %}
+            <a
+                class="quotation-button quotation-button--primary"
+                href="{% url 'quotations:create' %}"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path d="M12 5v14"></path>
+                    <path d="M5 12h14"></path>
+                </svg>
+
+                New quotation
+            </a>
+        {% endif %}
+    </div>
+</section>
+
+
+<section class="quotation-stat-grid">
+    <a
+        href="{% url 'quotations:list' %}"
+        class="
+            quotation-stat-card
+            {% if not filters.status %}
+                is-active
+            {% endif %}
+        "
+    >
+        <span>
+            All documents
+        </span>
+
+        <strong>
+            {{ stats.all|intcomma }}
+        </strong>
+
+        <small>
+            Complete quotation register
+        </small>
+    </a>
+
+    <a
+        href="?status=draft"
+        class="
+            quotation-stat-card
+            {% if filters.status == 'draft' %}
+                is-active
+            {% endif %}
+        "
+    >
+        <span>
+            Draft
+        </span>
+
+        <strong>
+            {{ stats.draft|intcomma }}
+        </strong>
+
+        <small>
+            Still being prepared
+        </small>
+    </a>
+
+    <a
+        href="?status=sent"
+        class="
+            quotation-stat-card
+            {% if filters.status == 'sent' %}
+                is-active
+            {% endif %}
+        "
+    >
+        <span>
+            Sent
+        </span>
+
+        <strong>
+            {{ stats.sent|intcomma }}
+        </strong>
+
+        <small>
+            Waiting for customer decision
+        </small>
+    </a>
+
+    <a
+        href="?status=accepted"
+        class="
+            quotation-stat-card
+            {% if filters.status == 'accepted' %}
+                is-active
+            {% endif %}
+        "
+    >
+        <span>
+            Accepted
+        </span>
+
+        <strong>
+            {{ stats.accepted|intcomma }}
+        </strong>
+
+        <small>
+            Ready for technical work
+        </small>
+    </a>
+
+    <a
+        href="?status=expired"
+        class="
+            quotation-stat-card
+            {% if filters.status == 'expired' %}
+                is-active
+            {% endif %}
+        "
+    >
+        <span>
+            Expired
+        </span>
+
+        <strong>
+            {{ stats.expired|intcomma }}
+        </strong>
+
+        <small>
+            Validity date has passed
+        </small>
+    </a>
+</section>
+
+
+<section class="quotation-panel">
+    <form
+        class="quotation-filter-bar"
+        method="get"
+    >
+        <div class="quotation-search-field">
+            <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+            >
+                <circle
+                    cx="11"
+                    cy="11"
+                    r="7"
+                ></circle>
+
+                <path d="m20 20-4-4"></path>
+            </svg>
+
+            <input
+                type="search"
+                name="q"
+                value="{{ filters.q }}"
+                placeholder="Search number, customer, phone or project"
+                autocomplete="off"
+            >
+        </div>
+
+        <select
+            name="status"
+            aria-label="Filter by status"
+        >
+            <option value="">
+                All statuses
+            </option>
+
+            {% for value, label in status_choices %}
+                <option
+                    value="{{ value }}"
+                    {% if filters.status == value %}
+                        selected
+                    {% endif %}
+                >
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select
+            name="document_type"
+            aria-label="Filter by document type"
+        >
+            <option value="">
+                All document types
+            </option>
+
+            {% for value, label in document_type_choices %}
+                <option
+                    value="{{ value }}"
+                    {% if filters.document_type == value %}
+                        selected
+                    {% endif %}
+                >
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select
+            name="layout_type"
+            aria-label="Filter by table format"
+        >
+            <option value="">
+                All table formats
+            </option>
+
+            {% for value, label in layout_type_choices %}
+                <option
+                    value="{{ value }}"
+                    {% if filters.layout_type == value %}
+                        selected
+                    {% endif %}
+                >
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">
+            Apply filters
+        </button>
+
+        {% if filters.q or filters.status or filters.document_type or filters.layout_type %}
+            <a href="{% url 'quotations:list' %}">
+                Clear
+            </a>
+        {% endif %}
+    </form>
+
+
+    {% if page_obj.object_list %}
+        <div class="quotation-table-wrap">
+            <table class="quotation-register-table">
+                <thead>
+                    <tr>
+                        <th>
+                            Document
+                        </th>
+
+                        <th>
+                            Customer
+                        </th>
+
+                        <th>
+                            Project
+                        </th>
+
+                        <th>
+                            Issue / validity
+                        </th>
+
+                        <th>
+                            Total
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th aria-label="Actions"></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for quotation in page_obj %}
+                        <tr>
+                            <td>
+                                <a
+                                    class="quotation-number-link"
+                                    href="{% url 'quotations:detail' quotation.pk %}"
+                                >
+                                    {{ quotation.number }}
+                                </a>
+
+                                <small>
+                                    {{ quotation.get_document_type_display }}
+                                    ·
+                                    {{ quotation.get_layout_type_display }}
+                                </small>
+                            </td>
+
+                            <td>
+                                <strong>
+                                    {{ quotation.customer_display_name }}
+                                </strong>
+
+                                <small>
+                                    {{ quotation.customer_phone|default:"No phone" }}
+                                </small>
+                            </td>
+
+                            <td>
+                                <span class="quotation-project-cell">
+                                    {{ quotation.project_title }}
+                                </span>
+
+                                {% if quotation.inquiry %}
+                                    <small>
+                                        From {{ quotation.inquiry.reference }}
+                                    </small>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <strong>
+                                    {{ quotation.issue_date|date:"d M Y" }}
+                                </strong>
+
+                                <small>
+                                    {% if quotation.valid_until %}
+                                        Valid to
+                                        {{ quotation.valid_until|date:"d M Y" }}
+                                    {% else %}
+                                        No validity date
+                                    {% endif %}
+                                </small>
+                            </td>
+
+                            <td>
+                                <strong>
+                                    {{ quotation.currency }}
+                                    {{ quotation.total|floatformat:0|intcomma }}
+                                </strong>
+
+                                <small>
+                                    Balance
+                                    {{ quotation.balance_due|floatformat:0|intcomma }}
+                                </small>
+                            </td>
+
+                            <td>
+                                <span class="quotation-status quotation-status--{{ quotation.status }}">
+                                    {% if quotation.is_expired and quotation.status != 'expired' %}
+                                        Expired
+                                    {% else %}
+                                        {{ quotation.get_status_display }}
+                                    {% endif %}
+                                </span>
+                            </td>
+
+                            <td>
+                                <a
+                                    class="quotation-row-action"
+                                    href="{% url 'quotations:detail' quotation.pk %}"
+                                    aria-label="Open {{ quotation.number }}"
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="m9 18 6-6-6-6"></path>
+                                    </svg>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+
+        {% if page_obj.paginator.num_pages > 1 %}
+            <nav
+                class="quotation-pagination"
+                aria-label="Quotation pages"
+            >
+                <div>
+                    Showing
+                    {{ page_obj.start_index|intcomma }}-{{ page_obj.end_index|intcomma }}
+                    of
+                    {{ page_obj.paginator.count|intcomma }}
+                </div>
+
+                <div>
+                    {% if page_obj.has_previous %}
+                        <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}">
+                            Previous
+                        </a>
+                    {% endif %}
+
+                    <span>
+                        Page
+                        {{ page_obj.number|intcomma }}
+                        of
+                        {{ page_obj.paginator.num_pages|intcomma }}
+                    </span>
+
+                    {% if page_obj.has_next %}
+                        <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}">
+                            Next
+                        </a>
+                    {% endif %}
+                </div>
+            </nav>
+        {% endif %}
+
+    {% else %}
+        <div class="quotation-empty-state">
+            <div>
+                <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path d="M5 3h14v18H5z"></path>
+                    <path d="M8 7h8"></path>
+                    <path d="M8 11h8"></path>
+                </svg>
+            </div>
+
+            <h2>
+                No quotations found
+            </h2>
+
+            <p>
+                Create the first document or clear
+                the current filters.
+            </p>
+
+            {% if profile.can_manage_quotations %}
+                <a
+                    class="quotation-button quotation-button--primary"
+                    href="{% url 'quotations:create' %}"
+                >
+                    Create quotation
+                </a>
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

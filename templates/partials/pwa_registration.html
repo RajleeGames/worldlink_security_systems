@@ -1,0 +1,31 @@
+{% if pwa_enabled %}
+<script>
+    window.addEventListener(
+        "load",
+        function () {
+            if (!(
+                "serviceWorker"
+                in navigator
+            )) {
+                return;
+            }
+
+            navigator.serviceWorker
+                .register(
+                    "{% url 'service-worker' %}",
+                    {
+                        scope: "/",
+                    }
+                )
+                .catch(
+                    function (error) {
+                        console.warn(
+                            "WorldLink service worker registration failed:",
+                            error
+                        );
+                    }
+                );
+        }
+    );
+</script>
+{% endif %}

@@ -1,0 +1,231 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Enquiries | WorldLink Staff Portal{% endblock %}
+{% block page_title %}Enquiries{% endblock %}
+
+{% block content %}
+<section class="portal-page-heading portal-page-heading--compact">
+    <div>
+        <span>Customer requests</span>
+        <h1>Enquiry workspace</h1>
+        <p>Search, assign and follow every request submitted through the WorldLink website.</p>
+    </div>
+
+    <div class="portal-page-heading__aside">
+        <span class="portal-result-count">{{ page_obj.paginator.count }} result{{ page_obj.paginator.count|pluralize }}</span>
+    </div>
+</section>
+
+<section class="portal-mini-stat-grid">
+    <a href="{% url 'portal:inquiry_list' %}">
+        <span>All</span>
+        <strong>{{ stats.all }}</strong>
+    </a>
+    <a href="{% url 'portal:inquiry_list' %}?status=new">
+        <span>New</span>
+        <strong>{{ stats.new }}</strong>
+    </a>
+    <a href="{% url 'portal:inquiry_list' %}">
+        <span>Open</span>
+        <strong>{{ stats.open }}</strong>
+    </a>
+    <a href="{% url 'portal:inquiry_list' %}?follow_up=overdue">
+        <span>Overdue</span>
+        <strong>{{ stats.overdue }}</strong>
+    </a>
+</section>
+
+<section class="portal-filter-panel">
+    <form method="get" class="portal-filter-form">
+        <div class="portal-filter-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-4-4"></path>
+            </svg>
+            <input
+                type="search"
+                name="q"
+                value="{{ filters.q }}"
+                placeholder="Search customer, phone, email, company or location"
+                autocomplete="off"
+            >
+        </div>
+
+        <select name="status" aria-label="Status">
+            <option value="">All statuses</option>
+            {% for value, label in status_choices %}
+                <option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="service" aria-label="Service">
+            <option value="">All services</option>
+            {% for value, label in service_choices %}
+                <option value="{{ value }}" {% if filters.service == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="priority" aria-label="Priority">
+            <option value="">All priorities</option>
+            {% for value, label in priority_choices %}
+                <option value="{{ value }}" {% if filters.priority == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+
+        {% if profile.can_view_all_enquiries %}
+            <select name="assigned" aria-label="Assigned staff">
+                <option value="">All staff</option>
+                <option value="unassigned" {% if filters.assigned == 'unassigned' %}selected{% endif %}>Unassigned</option>
+                {% for staff in staff_members %}
+                    <option value="{{ staff.user_id }}" {% if filters.assigned == staff.user_id|stringformat:'s' %}selected{% endif %}>
+                        {{ staff.display_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        {% endif %}
+
+        <select name="follow_up" aria-label="Follow-up">
+            <option value="">Any follow-up</option>
+            <option value="overdue" {% if filters.follow_up == 'overdue' %}selected{% endif %}>Overdue</option>
+            <option value="today" {% if filters.follow_up == 'today' %}selected{% endif %}>Today</option>
+            <option value="upcoming" {% if filters.follow_up == 'upcoming' %}selected{% endif %}>Upcoming</option>
+            <option value="none" {% if filters.follow_up == 'none' %}selected{% endif %}>Not scheduled</option>
+        </select>
+
+        <select name="notifications" aria-label="Notifications">
+            <option value="">Any communication</option>
+            <option value="issues" {% if filters.notifications == 'issues' %}selected{% endif %}>Has errors</option>
+            <option value="pending" {% if filters.notifications == 'pending' %}selected{% endif %}>Pending</option>
+        </select>
+
+        <button type="submit">Apply filters</button>
+        <a href="{% url 'portal:inquiry_list' %}">Reset</a>
+    </form>
+</section>
+
+<section class="portal-panel portal-enquiry-list-panel">
+    {% if page_obj.object_list %}
+        <div class="portal-table-wrap portal-desktop-enquiries">
+            <table class="portal-enquiry-table">
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Request</th>
+                        <th>Assignment</th>
+                        <th>Follow-up</th>
+                        <th>Communication</th>
+                        <th>Workflow</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for inquiry in page_obj %}
+                        <tr>
+                            <td>
+                                <a class="portal-table-customer" href="{% url 'portal:inquiry_detail' inquiry.pk %}">
+                                    <strong>{{ inquiry.name }}</strong>
+                                    <small>{{ inquiry.reference }} · {{ inquiry.phone }}</small>
+                                </a>
+                            </td>
+                            <td>
+                                <strong>{{ inquiry.get_service_display }}</strong>
+                                <small>
+                                    {% if inquiry.company %}{{ inquiry.company }} · {% endif %}
+                                    {{ inquiry.location|default:"Location not provided" }}
+                                </small>
+                            </td>
+                            <td>
+                                <strong>{{ inquiry.assigned_name }}</strong>
+                                <small>{{ inquiry.created_at|date:"d M Y, H:i" }}</small>
+                            </td>
+                            <td>
+                                {% if inquiry.follow_up_at %}
+                                    <strong class="{% if inquiry.is_overdue %}portal-text-danger{% endif %}">
+                                        {{ inquiry.follow_up_at|date:"d M Y" }}
+                                    </strong>
+                                    <small>{{ inquiry.follow_up_at|date:"H:i" }}</small>
+                                {% else %}
+                                    <span class="portal-text-muted">Not scheduled</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="portal-communication-dots" aria-label="Communication status">
+                                    <span class="{% if inquiry.team_email_sent_at %}is-complete{% endif %}" title="Team email">TE</span>
+                                    <span class="{% if not inquiry.email %}is-na{% elif inquiry.customer_email_sent_at %}is-complete{% endif %}" title="Customer email">CE</span>
+                                    <span class="{% if inquiry.sms_sent_at %}is-complete{% endif %}" title="Team SMS">TS</span>
+                                    <span class="{% if inquiry.customer_sms_sent_at %}is-complete{% endif %}" title="Customer SMS">CS</span>
+                                </div>
+                                {% if inquiry.has_notification_error %}
+                                    <small class="portal-text-danger">Needs review</small>
+                                {% else %}
+                                    <small>Notification status</small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="portal-status portal-status--{{ inquiry.status }}">{{ inquiry.get_status_display }}</span>
+                                <span class="portal-priority portal-priority--{{ inquiry.priority }}">{{ inquiry.get_priority_display }}</span>
+                            </td>
+                            <td>
+                                <a class="portal-row-action" href="{% url 'portal:inquiry_detail' inquiry.pk %}" aria-label="Open {{ inquiry.reference }}">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="portal-mobile-enquiries">
+            {% for inquiry in page_obj %}
+                <a class="portal-enquiry-mobile-card" href="{% url 'portal:inquiry_detail' inquiry.pk %}">
+                    <div class="portal-enquiry-mobile-card__top">
+                        <div>
+                            <span>{{ inquiry.reference }}</span>
+                            <strong>{{ inquiry.name }}</strong>
+                        </div>
+                        <span class="portal-priority portal-priority--{{ inquiry.priority }}">{{ inquiry.get_priority_display }}</span>
+                    </div>
+
+                    <p>{{ inquiry.get_service_display }} · {{ inquiry.location|default:"Location not provided" }}</p>
+
+                    <div class="portal-enquiry-mobile-card__meta">
+                        <span>{{ inquiry.assigned_name }}</span>
+                        <span class="portal-status portal-status--{{ inquiry.status }}">{{ inquiry.get_status_display }}</span>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+            <nav class="portal-pagination" aria-label="Enquiry pages">
+                <div>
+                    Showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ page_obj.paginator.count }}
+                </div>
+
+                <div class="portal-pagination__controls">
+                    {% if page_obj.has_previous %}
+                        <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+                    {% else %}
+                        <span>Previous</span>
+                    {% endif %}
+
+                    <strong>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</strong>
+
+                    {% if page_obj.has_next %}
+                        <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+                    {% else %}
+                        <span>Next</span>
+                    {% endif %}
+                </div>
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="portal-empty-state portal-empty-state--large">
+            <span>No matching enquiries</span>
+            <strong>Try changing the search or filters.</strong>
+            <a href="{% url 'portal:inquiry_list' %}">Clear all filters</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

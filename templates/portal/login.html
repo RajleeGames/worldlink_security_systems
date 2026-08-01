@@ -1,0 +1,364 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <meta
+        name="theme-color"
+        content="#07111f"
+    >
+
+    <title>
+        Staff Login | WorldLink Security Systems
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/tokens.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/base.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/portal.css' %}"
+    >
+</head>
+
+<body class="wl-login-page">
+    <main class="wl-login-layout">
+
+        <!-- =====================================================
+             LEFT IMAGE
+             ===================================================== -->
+
+        <section class="wl-login-visual">
+            {% if site_settings.portal_login_image %}
+                <img
+                    class="wl-login-visual__image"
+                    src="{{ site_settings.portal_login_image.url }}"
+                    alt="{{ site_settings.portal_login_image_alt|default:'WorldLink Security Systems office' }}"
+                >
+            {% else %}
+                <div class="wl-login-visual__placeholder"></div>
+            {% endif %}
+
+            <div
+                class="wl-login-visual__soft-overlay"
+                aria-hidden="true"
+            ></div>
+
+            <a
+                class="wl-login-visual__logo"
+                href="{% url 'pages:home' %}"
+                aria-label="Return to WorldLink Security Systems"
+            >
+                {% if site_settings.logo %}
+                    <span class="wl-login-visual__logo-box">
+                        <img
+                            src="{{ site_settings.logo.url }}"
+                            alt="{{ site_settings.company_name|default:'WorldLink Security Systems' }}"
+                        >
+                    </span>
+                {% else %}
+                    <span class="wl-login-visual__fallback-logo">
+                        <strong>
+                            WorldLink
+                        </strong>
+
+                        <small>
+                            Security Systems
+                        </small>
+                    </span>
+                {% endif %}
+            </a>
+        </section>
+
+
+        <!-- =====================================================
+             RIGHT LOGIN FORM
+             ===================================================== -->
+
+        <section class="wl-login-form-panel">
+            <div class="wl-login-form-wrap">
+
+                <div class="wl-login-mobile-logo">
+                    <a href="{% url 'pages:home' %}">
+                        {% if site_settings.logo %}
+                            <img
+                                src="{{ site_settings.logo.url }}"
+                                alt="{{ site_settings.company_name|default:'WorldLink Security Systems' }}"
+                            >
+                        {% else %}
+                            <span>
+                                WL
+                            </span>
+
+                            <strong>
+                                WorldLink
+                            </strong>
+                        {% endif %}
+                    </a>
+                </div>
+
+
+                <div class="wl-login-heading">
+                    <span>
+                        WorldLink Staff Portal
+                    </span>
+
+                    <h1>
+                        Sign in to continue.
+                    </h1>
+
+                    <p>
+                        Manage enquiries, quotations, customer
+                        communication and technical work.
+                    </p>
+                </div>
+
+
+                {% if messages %}
+                    <div
+                        class="wl-login-messages"
+                        aria-live="polite"
+                    >
+                        {% for message in messages %}
+                            <div class="wl-login-message">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+
+                <form
+                    class="wl-login-form"
+                    method="post"
+                    novalidate
+                >
+                    {% csrf_token %}
+
+                    {% if next %}
+                        <input
+                            type="hidden"
+                            name="next"
+                            value="{{ next }}"
+                        >
+                    {% endif %}
+
+
+                    {% if form.non_field_errors %}
+                        <div class="wl-login-form-error">
+                            {% for error in form.non_field_errors %}
+                                <span>
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+
+                    <div class="wl-login-field">
+                        <label for="{{ form.identifier.id_for_label }}">
+                            {{ form.identifier.label }}
+                        </label>
+
+                        <div class="wl-login-input-wrap">
+                            <span
+                                class="wl-login-input-icon"
+                                aria-hidden="true"
+                            >
+                                <svg viewBox="0 0 24 24">
+                                    <circle
+                                        cx="12"
+                                        cy="8"
+                                        r="4"
+                                    ></circle>
+
+                                    <path
+                                        d="M4 21a8 8 0 0 1 16 0"
+                                    ></path>
+                                </svg>
+                            </span>
+
+                            {{ form.identifier }}
+                        </div>
+
+                        {% if form.identifier.errors %}
+                            <div class="wl-login-field-errors">
+                                {% for error in form.identifier.errors %}
+                                    <span>
+                                        {{ error }}
+                                    </span>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+
+                    <div class="wl-login-field">
+                        <div class="wl-login-label-row">
+                            <label for="{{ form.password.id_for_label }}">
+                                {{ form.password.label }}
+                            </label>
+
+                            <button
+                                class="wl-login-password-toggle"
+                                id="portal-password-toggle"
+                                type="button"
+                                aria-controls="{{ form.password.id_for_label }}"
+                            >
+                                Show password
+                            </button>
+                        </div>
+
+                        <div class="wl-login-input-wrap">
+                            <span
+                                class="wl-login-input-icon"
+                                aria-hidden="true"
+                            >
+                                <svg viewBox="0 0 24 24">
+                                    <rect
+                                        x="5"
+                                        y="10"
+                                        width="14"
+                                        height="11"
+                                        rx="2"
+                                    ></rect>
+
+                                    <path
+                                        d="M8 10V7a4 4 0 0 1 8 0v3"
+                                    ></path>
+                                </svg>
+                            </span>
+
+                            {{ form.password }}
+                        </div>
+
+                        {% if form.password.errors %}
+                            <div class="wl-login-field-errors">
+                                {% for error in form.password.errors %}
+                                    <span>
+                                        {{ error }}
+                                    </span>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+
+                    <div class="wl-login-options">
+                        <label class="wl-login-checkbox">
+                            {{ form.remember_me }}
+
+                            <span>
+                                Keep me signed in
+                            </span>
+                        </label>
+
+                        <a href="mailto:{{ site_settings.email|default:'info@worldlinksecurity.co.tz' }}">
+                            Need access?
+                        </a>
+                    </div>
+
+
+                    <button
+                        class="wl-login-submit"
+                        type="submit"
+                    >
+                        <span>
+                            Sign in
+                        </span>
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path d="M5 12h14"></path>
+                            <path d="m13 6 6 6-6 6"></path>
+                        </svg>
+                    </button>
+                </form>
+
+
+                <div class="wl-login-help">
+                    <p>
+                        Forgotten your password or unable to access
+                        your staff account?
+                    </p>
+
+                    <a href="mailto:{{ site_settings.email|default:'info@worldlinksecurity.co.tz' }}">
+                        Contact the system administrator
+                    </a>
+                </div>
+
+
+                <footer class="wl-login-footer">
+                    <a href="{% url 'pages:home' %}">
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path d="m15 18-6-6 6-6"></path>
+                        </svg>
+
+                        Return to public website
+                    </a>
+
+                    <span>
+                        Staff access only
+                    </span>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+
+    <script>
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+                const button = document.getElementById(
+                    "portal-password-toggle"
+                );
+
+                const input = document.getElementById(
+                    "{{ form.password.id_for_label }}"
+                );
+
+                if (!button || !input) {
+                    return;
+                }
+
+                button.addEventListener(
+                    "click",
+                    function () {
+                        const isHidden =
+                            input.type === "password";
+
+                        input.type = isHidden
+                            ? "text"
+                            : "password";
+
+                        button.textContent = isHidden
+                            ? "Hide password"
+                            : "Show password";
+
+                        input.focus();
+                    }
+                );
+            }
+        );
+    </script>
+</body>
+</html>

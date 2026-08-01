@@ -1,0 +1,129 @@
+:root {
+    --system-navy: #07111f;
+    --system-text: #172033;
+    --system-muted: #667386;
+    --system-line: #e3e8ee;
+    --system-blue: #147eb8;
+    --system-white: #ffffff;
+    --system-soft: #f4f7f9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    color-scheme: light;
+}
+
+body {
+    margin: 0;
+    font-family:
+        Inter,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+}
+
+.system-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px;
+    background: var(--system-soft);
+    color: var(--system-text);
+}
+
+.system-card {
+    width: min(560px, 100%);
+    padding: clamp(34px, 6vw, 64px);
+    border: 1px solid var(--system-line);
+    border-radius: 22px;
+    background: var(--system-white);
+    box-shadow:
+        0 24px 70px
+        rgba(7, 17, 31, 0.08);
+    text-align: center;
+}
+
+.system-card__logo {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 28px;
+    object-fit: contain;
+}
+
+.system-card__code {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--system-blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.system-card h1 {
+    margin: 0;
+    color: var(--system-navy);
+    font-size: clamp(30px, 6vw, 48px);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+}
+
+.system-card p {
+    max-width: 440px;
+    margin: 20px auto 0;
+    color: var(--system-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.system-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.system-button,
+.system-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.system-button {
+    padding: 0 18px;
+    border: 0;
+    background: var(--system-navy);
+    color: var(--system-white);
+    cursor: pointer;
+}
+
+.system-link {
+    color: var(--system-blue);
+}
+
+@media (max-width: 520px) {
+    .system-page {
+        padding: 16px;
+    }
+
+    .system-card {
+        padding: 34px 22px;
+        border-radius: 16px;
+    }
+
+    .system-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 8px;
+    }
+}

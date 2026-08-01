@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy | WorldLink Security Systems{% endblock %}
+{% block content %}
+<section class="page-hero page-hero--compact">
+    <div class="container page-hero__inner">
+        <span class="eyebrow">Legal</span>
+        <h1>Privacy policy</h1>
+        <p>This starter text should be reviewed and replaced with your final company privacy policy before launch.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container prose prose--narrow">
+        <h2>Information we collect</h2>
+        <p>We may collect contact and project information that you submit through our enquiry forms so we can respond to your request.</p>
+        <h2>How we use information</h2>
+        <p>Information is used to communicate with you, prepare proposals, provide services and improve our customer support.</p>
+        <h2>Contact</h2>
+        <p>Questions about this policy can be sent to {{ site_settings.email }}.</p>
+    </div>
+</section>
+{% endblock %}

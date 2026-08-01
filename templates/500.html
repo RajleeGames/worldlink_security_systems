@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Server Error | WorldLink{% endblock %}
+{% block content %}<section class="section success-section"><div class="container success-card"><span class="eyebrow">Server error</span><h1>Something went wrong.</h1><p>Please try again or contact WorldLink directly.</p><a class="button button--primary" href="{% url 'pages:home' %}">Return home</a></div></section>{% endblock %}

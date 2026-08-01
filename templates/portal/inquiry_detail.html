@@ -1,0 +1,297 @@
+{% extends "portal/base.html" %}
+
+{% block title %}{{ inquiry.reference }} | WorldLink Staff Portal{% endblock %}
+{% block page_title %}Enquiry details{% endblock %}
+
+{% block content %}
+<section class="portal-record-heading">
+    <div>
+        <a class="portal-back-link" href="{% url 'portal:inquiry_list' %}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+            Back to enquiries
+        </a>
+
+        <div class="portal-record-heading__identity">
+            <span>{{ inquiry.reference }}</span>
+            <h1>{{ inquiry.name }}</h1>
+            <p>
+                {{ inquiry.get_service_display }}
+                {% if inquiry.company %} · {{ inquiry.company }}{% endif %}
+                {% if inquiry.location %} · {{ inquiry.location }}{% endif %}
+            </p>
+        </div>
+    </div>
+
+    <div class="portal-record-heading__badges">
+        {% if profile.can_manage_quotations %}
+            <div class="portal-contact-actions">
+                <a href="{% url 'quotations:create' %}?inquiry={{ inquiry.pk }}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"></path><path d="M8 7h8"></path><path d="M8 11h8"></path><path d="M12 15v4"></path><path d="M10 17h4"></path></svg>
+                    Create quotation
+                </a>
+            </div>
+        {% endif %}
+        <span class="portal-priority portal-priority--{{ inquiry.priority }}">{{ inquiry.get_priority_display }} priority</span>
+        <span class="portal-status portal-status--{{ inquiry.status }}">{{ inquiry.get_status_display }}</span>
+    </div>
+</section>
+
+<section class="portal-record-layout">
+    <div class="portal-record-main">
+        <article class="portal-record-card portal-customer-card">
+            <header class="portal-record-card__header">
+                <div>
+                    <span>Customer</span>
+                    <h2>Contact information</h2>
+                </div>
+
+                <div class="portal-contact-actions">
+                    <a href="tel:{{ inquiry.phone }}">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.8a2 2 0 0 1-.45 2.11L8.07 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.32 1.84.55 2.8.68A2 2 0 0 1 22 16.92z"></path></svg>
+                        Call
+                    </a>
+                    <a href="https://wa.me/{{ inquiry.whatsapp_phone }}" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.7 8.7 0 0 1-3.7-.9L3 20.5 4.5 15A8.4 8.4 0 1 1 21 11.5z"></path><path d="M8.5 8.2c.5 2.7 2.4 4.6 5 5"></path></svg>
+                        WhatsApp
+                    </a>
+                    {% if inquiry.email %}
+                        <a href="mailto:{{ inquiry.email }}">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                            Email
+                        </a>
+                    {% endif %}
+                </div>
+            </header>
+
+            <div class="portal-customer-details">
+                <div>
+                    <span>Phone</span>
+                    <strong>{{ inquiry.phone }}</strong>
+                </div>
+                <div>
+                    <span>Email</span>
+                    <strong>{{ inquiry.email|default:"Not provided" }}</strong>
+                </div>
+                <div>
+                    <span>Company</span>
+                    <strong>{{ inquiry.company|default:"Not provided" }}</strong>
+                </div>
+                <div>
+                    <span>Location</span>
+                    <strong>{{ inquiry.location|default:"Not provided" }}</strong>
+                </div>
+            </div>
+        </article>
+
+        <article class="portal-record-card">
+            <header class="portal-record-card__header">
+                <div>
+                    <span>Customer request</span>
+                    <h2>Project details</h2>
+                </div>
+                <small>Received {{ inquiry.created_at|date:"d M Y, H:i" }}</small>
+            </header>
+
+            <div class="portal-customer-message">{{ inquiry.message|linebreaksbr }}</div>
+        </article>
+
+        <article class="portal-record-card">
+            <header class="portal-record-card__header">
+                <div>
+                    <span>Internal record</span>
+                    <h2>Activity timeline</h2>
+                </div>
+            </header>
+
+            {% if profile.can_add_enquiry_notes %}
+                <form class="portal-note-form" method="post" action="{% url 'portal:inquiry_add_note' inquiry.pk %}">
+                    {% csrf_token %}
+                    <label for="{{ note_form.note.id_for_label }}">Add an internal note</label>
+                    {{ note_form.note }}
+                    <div>
+                        <small>Visible only to WorldLink staff.</small>
+                        <button type="submit">Add note</button>
+                    </div>
+                </form>
+            {% endif %}
+
+            <div class="portal-timeline">
+                {% for activity in activities %}
+                    <article class="portal-timeline__item portal-timeline__item--{{ activity.activity_type }}">
+                        <span class="portal-timeline__marker"></span>
+                        <div>
+                            <div class="portal-timeline__heading">
+                                <strong>{{ activity.title }}</strong>
+                                <time>{{ activity.created_at|date:"d M Y, H:i" }}</time>
+                            </div>
+                            {% if activity.detail %}
+                                <p>{{ activity.detail|linebreaksbr }}</p>
+                            {% endif %}
+                            <small>{{ activity.actor_name }}</small>
+                        </div>
+                    </article>
+                {% empty %}
+                    <div class="portal-empty-state">
+                        <strong>No activity recorded yet</strong>
+                        <p>Workflow updates and internal notes will appear here.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </article>
+    </div>
+
+    <aside class="portal-record-sidebar">
+        {% if profile.can_manage_enquiries %}
+            <article class="portal-record-card portal-workflow-card">
+                <header class="portal-record-card__header">
+                    <div>
+                        <span>Workflow</span>
+                        <h2>Manage enquiry</h2>
+                    </div>
+                </header>
+
+                <form method="post" action="{% url 'portal:inquiry_update' inquiry.pk %}" class="portal-workflow-form">
+                    {% csrf_token %}
+
+                    <div class="portal-workflow-field">
+                        <label for="{{ update_form.status.id_for_label }}">Status</label>
+                        {{ update_form.status }}
+                    </div>
+
+                    <div class="portal-workflow-field">
+                        <label for="{{ update_form.priority.id_for_label }}">Priority</label>
+                        {{ update_form.priority }}
+                    </div>
+
+                    <div class="portal-workflow-field">
+                        <label for="{{ update_form.assigned_to.id_for_label }}">Assigned staff</label>
+                        {{ update_form.assigned_to }}
+                    </div>
+
+                    <div class="portal-workflow-field">
+                        <label for="{{ update_form.follow_up_at.id_for_label }}">Next follow-up</label>
+                        {{ update_form.follow_up_at }}
+                    </div>
+
+                    <button type="submit">Save workflow</button>
+                </form>
+
+                {% if inquiry.status == 'new' %}
+                    <form method="post" action="{% url 'portal:inquiry_mark_contacted' inquiry.pk %}" class="portal-secondary-form-action">
+                        {% csrf_token %}
+                        <button type="submit">Mark customer as contacted</button>
+                    </form>
+                {% endif %}
+            </article>
+        {% else %}
+            <article class="portal-record-card portal-readonly-workflow">
+                <header class="portal-record-card__header">
+                    <div>
+                        <span>Workflow</span>
+                        <h2>Current assignment</h2>
+                    </div>
+                </header>
+                <dl>
+                    <div><dt>Status</dt><dd>{{ inquiry.get_status_display }}</dd></div>
+                    <div><dt>Priority</dt><dd>{{ inquiry.get_priority_display }}</dd></div>
+                    <div><dt>Assigned</dt><dd>{{ inquiry.assigned_name }}</dd></div>
+                    <div><dt>Follow-up</dt><dd>{{ inquiry.follow_up_at|date:"d M Y, H:i"|default:"Not scheduled" }}</dd></div>
+                </dl>
+            </article>
+        {% endif %}
+
+        {% if profile.can_view_quotations %}
+            <article class="portal-record-card">
+                <header class="portal-record-card__header">
+                    <div>
+                        <span>Commercial documents</span>
+                        <h2>Quotations</h2>
+                    </div>
+                    {% if profile.can_manage_quotations %}
+                        <a href="{% url 'quotations:create' %}?inquiry={{ inquiry.pk }}">Create</a>
+                    {% endif %}
+                </header>
+
+                <div class="portal-progress-list">
+                    {% for quotation in inquiry.quotations.all %}
+                        <article>
+                            <div>
+                                <a href="{% url 'quotations:detail' quotation.pk %}">{{ quotation.number }}</a>
+                                <small>{{ quotation.get_document_type_display }} · {{ quotation.get_status_display }}</small>
+                            </div>
+                            <strong>{{ quotation.currency }} {{ quotation.total|floatformat:0 }}</strong>
+                        </article>
+                    {% empty %}
+                        <div class="portal-empty-state">
+                            <strong>No quotation created</strong>
+                            <p>Create a quotation directly from this enquiry.</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </article>
+        {% endif %}
+
+        <article class="portal-record-card">
+            <header class="portal-record-card__header">
+                <div>
+                    <span>Communication</span>
+                    <h2>Delivery status</h2>
+                </div>
+            </header>
+
+            <div class="portal-delivery-list">
+                <div class="{% if inquiry.team_email_sent_at %}is-complete{% endif %}">
+                    <span>WorldLink email</span>
+                    <strong>{% if inquiry.team_email_sent_at %}Sent{% else %}Pending{% endif %}</strong>
+                    <small>{{ inquiry.team_email_sent_at|date:"d M Y, H:i"|default:"Not sent" }}</small>
+                </div>
+                <div class="{% if not inquiry.email %}is-na{% elif inquiry.customer_email_sent_at %}is-complete{% endif %}">
+                    <span>Customer email</span>
+                    <strong>{% if not inquiry.email %}Not provided{% elif inquiry.customer_email_sent_at %}Sent{% else %}Pending{% endif %}</strong>
+                    <small>{{ inquiry.customer_email_sent_at|date:"d M Y, H:i"|default:"Not sent" }}</small>
+                </div>
+                <div class="{% if inquiry.sms_sent_at %}is-complete{% endif %}">
+                    <span>WorldLink SMS</span>
+                    <strong>{% if inquiry.sms_sent_at %}Sent{% else %}Pending{% endif %}</strong>
+                    <small>{{ inquiry.sms_sent_at|date:"d M Y, H:i"|default:"Not sent" }}</small>
+                </div>
+                <div class="{% if inquiry.customer_sms_sent_at %}is-complete{% endif %}">
+                    <span>Customer SMS</span>
+                    <strong>{% if inquiry.customer_sms_sent_at %}Sent{% else %}Pending{% endif %}</strong>
+                    <small>{{ inquiry.customer_sms_sent_at|date:"d M Y, H:i"|default:"Not sent" }}</small>
+                </div>
+            </div>
+
+            {% if inquiry.notification_error %}
+                <div class="portal-notification-error">
+                    <strong>Notification issue</strong>
+                    <p>{{ inquiry.notification_error|linebreaksbr }}</p>
+                </div>
+            {% endif %}
+
+            {% if profile.can_manage_enquiries %}
+                <form method="post" action="{% url 'portal:inquiry_retry_notifications' inquiry.pk %}" class="portal-secondary-form-action">
+                    {% csrf_token %}
+                    <button type="submit">Retry missing notifications</button>
+                </form>
+            {% endif %}
+        </article>
+
+        <article class="portal-record-card portal-record-meta">
+            <header class="portal-record-card__header">
+                <div>
+                    <span>Record</span>
+                    <h2>Enquiry information</h2>
+                </div>
+            </header>
+            <dl>
+                <div><dt>Reference</dt><dd>{{ inquiry.reference }}</dd></div>
+                <div><dt>Created</dt><dd>{{ inquiry.created_at|date:"d M Y, H:i" }}</dd></div>
+                <div><dt>Updated</dt><dd>{{ inquiry.updated_at|date:"d M Y, H:i" }}</dd></div>
+                <div><dt>Last contacted</dt><dd>{{ inquiry.last_contacted_at|date:"d M Y, H:i"|default:"Not recorded" }}</dd></div>
+                <div><dt>Client IP</dt><dd>{{ inquiry.client_ip|default:"Not available" }}</dd></div>
+            </dl>
+        </article>
+    </aside>
+</section>
+{% endblock %}

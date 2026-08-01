@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} | WorldLink Projects{% endblock %}
+{% block content %}
+<section class="detail-hero"><div class="container detail-hero__grid"><div><span class="eyebrow">{{ project.category }}{% if project.location %} · {{ project.location }}{% endif %}</span><h1>{{ project.title }}</h1><p>{{ project.summary }}</p></div><div class="detail-media">{% if project.cover_image %}<img src="{{ project.cover_image.url }}" alt="{{ project.title }}">{% else %}<div class="media-placeholder">WL / Project</div>{% endif %}</div></div></section>
+<section class="section"><div class="container case-study-grid"><aside class="case-meta"><span>Category</span><strong>{{ project.category }}</strong>{% if project.location %}<span>Location</span><strong>{{ project.location }}</strong>{% endif %}{% if project.completion_date %}<span>Completed</span><strong>{{ project.completion_date|date:"F Y" }}</strong>{% endif %}</aside><div class="prose">{% if project.challenge %}<h2>The challenge</h2>{{ project.challenge|linebreaks }}{% endif %}<h2>WorldLink solution</h2>{{ project.solution|linebreaks }}{% if project.result %}<h2>The result</h2>{{ project.result|linebreaks }}{% endif %}</div></div></section>
+{% endblock %}

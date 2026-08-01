@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}
+Enquiry Received | WorldLink Security Systems
+{% endblock %}
+
+{% block content %}
+<section class="section success-section">
+    <div class="container success-card">
+        <span
+            class="success-mark"
+            aria-hidden="true"
+        >
+            ✓
+        </span>
+
+        <span class="eyebrow">
+            Enquiry received
+        </span>
+
+        <h1>
+            Thank you for contacting WorldLink.
+        </h1>
+
+        <p>
+            Your request has been saved successfully.
+            Our technical team will review the information
+            and contact you using the details you provided.
+        </p>
+
+        {% if inquiry %}
+            <div class="success-reference">
+                <span>
+                    Enquiry reference
+                </span>
+
+                <strong>
+                    {{ inquiry.reference }}
+                </strong>
+
+                <small>
+                    Keep this number when following up.
+                </small>
+            </div>
+        {% endif %}
+
+        <div class="hero-actions">
+            <a
+                class="button button--primary"
+                href="{% url 'pages:home' %}"
+            >
+                Return home
+            </a>
+
+            <a
+                class="button button--secondary"
+                href="{% url 'services:list' %}"
+            >
+                Browse services
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

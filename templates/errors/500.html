@@ -1,0 +1,72 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <meta
+        name="robots"
+        content="noindex,nofollow"
+    >
+
+    <meta
+        name="theme-color"
+        content="#07111f"
+    >
+
+    <title>
+        Temporary server problem |
+        WorldLink Security Systems
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/error-pages.css' %}"
+    >
+</head>
+
+<body class="system-page">
+    <main class="system-card">
+        <img
+            class="system-card__logo"
+            src="{% static 'seo/icon-192.png' %}"
+            alt="WorldLink Security Systems"
+        >
+
+        <span class="system-card__code">
+            500
+        </span>
+
+        <h1>
+            Something went wrong.
+        </h1>
+
+        <p>
+            The server could not complete this request.
+            The problem may be temporary, so please try
+            again shortly.
+        </p>
+
+        <div class="system-actions">
+            <a
+                class="system-button"
+                href="/"
+            >
+                Return home
+            </a>
+
+            <a
+                class="system-link"
+                href="/contact/"
+            >
+                Contact support
+            </a>
+        </div>
+    </main>
+</body>
+</html>

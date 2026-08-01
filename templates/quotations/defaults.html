@@ -1,0 +1,80 @@
+{% extends "portal/base.html" %}
+{% load static %}
+
+{% block title %}Quotation Defaults | WorldLink Staff Portal{% endblock %}
+{% block page_title %}Quotation defaults{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/quotations.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="quotation-page-heading quotation-page-heading--form">
+    <div>
+        <a class="quotation-back-link" href="{% url 'quotations:list' %}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+            Back to quotations
+        </a>
+        <span class="quotation-eyebrow">Default company information</span>
+        <h1>Quotation document defaults</h1>
+        <p>New documents copy these values. Each quotation can still be edited independently.</p>
+    </div>
+</section>
+
+<form class="quotation-defaults-form" method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        <div class="quotation-form-alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <section class="quotation-form-card">
+        <header class="quotation-form-card__header">
+            <div><span>Company identity</span><h2>Header and legal information</h2></div>
+        </header>
+        <div class="quotation-field-grid">
+            <div class="quotation-field quotation-field--full"><label for="{{ form.company_name.id_for_label }}">Company name</label>{{ form.company_name }}</div>
+            <div class="quotation-field quotation-field--full"><label for="{{ form.tagline.id_for_label }}">Service line</label>{{ form.tagline }}</div>
+            <div class="quotation-field quotation-field--full">
+                <label for="{{ form.logo.id_for_label }}">Quotation logo</label>
+                {{ form.logo }}
+                {% if defaults.logo %}<small>Current logo: {{ defaults.logo.name }}</small>{% endif %}
+            </div>
+            <div class="quotation-field"><label for="{{ form.tin.id_for_label }}">TIN</label>{{ form.tin }}</div>
+            <div class="quotation-field"><label for="{{ form.po_box.id_for_label }}">P.O. Box</label>{{ form.po_box }}</div>
+            <div class="quotation-field"><label for="{{ form.city.id_for_label }}">City</label>{{ form.city }}</div>
+        </div>
+    </section>
+
+    <section class="quotation-form-card">
+        <header class="quotation-form-card__header">
+            <div><span>Contact details</span><h2>Phones, email and address</h2></div>
+        </header>
+        <div class="quotation-field-grid">
+            <div class="quotation-field"><label for="{{ form.primary_phone.id_for_label }}">Primary phone</label>{{ form.primary_phone }}</div>
+            <div class="quotation-field"><label for="{{ form.secondary_phone.id_for_label }}">Secondary phone</label>{{ form.secondary_phone }}</div>
+            <div class="quotation-field"><label for="{{ form.other_phone.id_for_label }}">Other phone</label>{{ form.other_phone }}</div>
+            <div class="quotation-field"><label for="{{ form.email.id_for_label }}">Email</label>{{ form.email }}</div>
+            <div class="quotation-field quotation-field--wide"><label for="{{ form.address.id_for_label }}">Address</label>{{ form.address }}</div>
+        </div>
+    </section>
+
+    <section class="quotation-form-card">
+        <header class="quotation-form-card__header">
+            <div><span>Commercial defaults</span><h2>Currency, validity and terms</h2></div>
+        </header>
+        <div class="quotation-field-grid">
+            <div class="quotation-field"><label for="{{ form.default_currency.id_for_label }}">Default currency</label>{{ form.default_currency }}</div>
+            <div class="quotation-field"><label for="{{ form.default_validity_days.id_for_label }}">Validity days</label>{{ form.default_validity_days }}</div>
+            <div class="quotation-field quotation-field--full"><label for="{{ form.default_payment_note.id_for_label }}">Default balance note</label>{{ form.default_payment_note }}</div>
+            <div class="quotation-field quotation-field--full"><label for="{{ form.default_terms.id_for_label }}">Default terms</label>{{ form.default_terms }}<small>Enter one condition per line.</small></div>
+            <div class="quotation-field quotation-field--full"><label for="{{ form.approval_statement.id_for_label }}">Approval statement</label>{{ form.approval_statement }}</div>
+        </div>
+    </section>
+
+    <div class="quotation-defaults-actions">
+        <a class="quotation-button quotation-button--secondary" href="{% url 'quotations:list' %}">Cancel</a>
+        <button class="quotation-button quotation-button--primary" type="submit">Save defaults</button>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}{{ product.seo_title|default:product.name }} | WorldLink{% endblock %}
+{% block meta_description %}{{ product.seo_description|default:product.short_description }}{% endblock %}
+{% block content %}
+<section class="detail-hero detail-hero--product">
+    <div class="container detail-hero__grid">
+        <div>
+            <span class="eyebrow">{{ product.category.name|default:product.eyebrow|default:"WorldLink software" }}</span>
+            <h1>{{ product.name }}</h1>
+            <p>{{ product.short_description }}</p>
+            <div class="hero-actions">
+                <a class="button button--primary" href="{% url 'enquiries:contact' %}">{{ product.primary_button_label }}</a>
+                {% if product.demo_url %}
+                    <a class="button button--secondary" href="{{ product.demo_url }}" target="_blank" rel="noopener">Open demo</a>
+                {% elif product.secondary_button_url %}
+                    <a class="button button--secondary" href="{{ product.secondary_button_url }}">{{ product.secondary_button_label }}</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="detail-media product-detail-screen">
+            {% if product.hero_image %}
+                <img src="{{ product.hero_image.url }}" alt="{{ product.name }}">
+            {% elif product.screenshot %}
+                <img src="{{ product.screenshot.url }}" alt="{{ product.name }} interface">
+            {% else %}
+                <div class="product-screen product-screen--large">
+                    <div class="screen-sidebar"></div>
+                    <div class="screen-content"><span></span><span></span><span></span></div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container content-grid">
+        <div>
+            <span class="eyebrow">Product overview</span>
+            <h2>Software shaped around the way your team works.</h2>
+        </div>
+        <div class="prose">{{ product.overview|linebreaks }}</div>
+    </div>
+</section>
+
+{% if product.target_points or product.benefit_points %}
+<section class="section section--soft">
+    <div class="container detail-columns">
+        {% if product.target_points %}
+            <article class="detail-list-panel">
+                <span class="eyebrow">Best for</span>
+                <h2>Organisations this product can support.</h2>
+                <ul class="check-list">
+                    {% for point in product.target_points %}<li>{{ point.text }}</li>{% endfor %}
+                </ul>
+            </article>
+        {% endif %}
+
+        {% if product.benefit_points %}
+            <article class="detail-list-panel">
+                <span class="eyebrow">Business value</span>
+                <h2>Designed to make operations clearer.</h2>
+                <ul class="check-list">
+                    {% for point in product.benefit_points %}<li>{{ point.text }}</li>{% endfor %}
+                </ul>
+            </article>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+{% if product.feature_points %}
+<section class="section">
+    <div class="container">
+        <div class="section-heading section-heading--split">
+            <div><span class="eyebrow">Main features</span><h2>Important functions in one connected platform.</h2></div>
+            <p>Final modules and access levels are configured according to the selected product edition and customer requirements.</p>
+        </div>
+        <div class="feature-point-grid">
+            {% for point in product.feature_points %}
+                <article><span>{{ forloop.counter|stringformat:"02d" }}</span><p>{{ point.text }}</p></article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if product.deployment_points or product.support_information %}
+<section class="section section--dark">
+    <div class="container detail-columns detail-columns--dark">
+        {% if product.deployment_points %}
+            <article class="detail-list-panel">
+                <span class="eyebrow">Deployment options</span>
+                <h2>Configured for the operating environment.</h2>
+                <ul class="check-list check-list--light">
+                    {% for point in product.deployment_points %}<li>{{ point.text }}</li>{% endfor %}
+                </ul>
+            </article>
+        {% endif %}
+        {% if product.support_information %}
+            <article class="detail-list-panel">
+                <span class="eyebrow">Implementation and support</span>
+                <h2>Support beyond the installation day.</h2>
+                <div class="prose prose--light">{{ product.support_information|linebreaks }}</div>
+            </article>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+{% if product.images.all %}
+<section class="section">
+    <div class="container">
+        <div class="section-heading"><span class="eyebrow">Product gallery</span><h2>Interface and implementation views.</h2></div>
+        <div class="media-gallery">
+            {% for item in product.images.all %}
+                <figure>
+                    <img src="{{ item.image.url }}" alt="{{ item.alt_text|default:item.title|default:product.name }}">
+                    {% if item.title %}<figcaption>{{ item.title }}</figcaption>{% endif %}
+                </figure>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="cta-section">
+    <div class="container cta-panel">
+        <div><span class="eyebrow">Explore {{ product.name }}</span><h2>Discuss the right setup for your organisation.</h2></div>
+        <div class="cta-panel__actions">
+            <a class="button button--light" href="{% url 'enquiries:contact' %}">{{ product.primary_button_label }}</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

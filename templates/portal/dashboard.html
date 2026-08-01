@@ -1,0 +1,477 @@
+{% extends "portal/base.html" %}
+{% load humanize %}
+
+{% block title %}
+Dashboard | WorldLink Staff Portal
+{% endblock %}
+
+{% block page_title %}
+Overview
+{% endblock %}
+
+{% block content %}
+<section class="portal-page-heading">
+    <div>
+        <span>
+            {{ today|date:"l, d F Y" }}
+        </span>
+
+        <h1>
+            Welcome, {{ profile.display_name }}.
+        </h1>
+
+        <p>
+            Review customer activity and continue
+            the work assigned to your role.
+        </p>
+    </div>
+
+    <div class="portal-page-heading__aside">
+        <span class="portal-online-status">
+            <i></i>
+            Portal online
+        </span>
+
+        {% if profile.can_view_enquiries %}
+            <a
+                class="portal-primary-action"
+                href="{% url 'portal:inquiry_list' %}"
+            >
+                Open enquiries
+
+                <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path d="M5 12h14"></path>
+                    <path d="m13 6 6 6-6 6"></path>
+                </svg>
+            </a>
+        {% endif %}
+    </div>
+</section>
+
+
+{% if profile.can_view_enquiries %}
+    <section class="portal-stat-grid">
+        <a
+            class="portal-stat-card"
+            href="{% url 'portal:inquiry_list' %}?status=new"
+        >
+            <div>
+                <span>
+                    New enquiries
+                </span>
+
+                <small>
+                    Waiting for first contact
+                </small>
+            </div>
+
+            <strong>
+                {{ inquiry_stats.new|intcomma }}
+            </strong>
+        </a>
+
+        <a
+            class="portal-stat-card"
+            href="{% url 'portal:inquiry_list' %}"
+        >
+            <div>
+                <span>
+                    Open enquiries
+                </span>
+
+                <small>
+                    Active customer requests
+                </small>
+            </div>
+
+            <strong>
+                {{ inquiry_stats.open|intcomma }}
+            </strong>
+        </a>
+
+        <a
+            class="portal-stat-card"
+            href="{% url 'portal:inquiry_list' %}?follow_up=overdue"
+        >
+            <div>
+                <span>
+                    Overdue follow-ups
+                </span>
+
+                <small>
+                    Require staff attention
+                </small>
+            </div>
+
+            <strong>
+                {{ inquiry_stats.overdue|intcomma }}
+            </strong>
+        </a>
+
+        <a
+            class="portal-stat-card"
+            href="{% url 'portal:inquiry_list' %}?notifications=issues"
+        >
+            <div>
+                <span>
+                    Notification issues
+                </span>
+
+                <small>
+                    Email or SMS requiring review
+                </small>
+            </div>
+
+            <strong>
+                {{ inquiry_stats.notification_errors|intcomma }}
+            </strong>
+        </a>
+    </section>
+
+
+    <section class="portal-dashboard-grid">
+        <article class="portal-panel portal-panel--large">
+            <header class="portal-panel__header">
+                <div>
+                    <span>
+                        Customer activity
+                    </span>
+
+                    <h2>
+                        Recent enquiries
+                    </h2>
+                </div>
+
+                <a href="{% url 'portal:inquiry_list' %}">
+                    View all
+                </a>
+            </header>
+
+            {% if recent_inquiries %}
+                <div class="portal-table-wrap">
+                    <table class="portal-table portal-dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Customer
+                                </th>
+
+                                <th>
+                                    Service
+                                </th>
+
+                                <th>
+                                    Assigned
+                                </th>
+
+                                <th>
+                                    Follow-up
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for inquiry in recent_inquiries %}
+                                <tr>
+                                    <td>
+                                        <a
+                                            class="portal-table-customer"
+                                            href="{% url 'portal:inquiry_detail' inquiry.pk %}"
+                                        >
+                                            <strong>
+                                                {{ inquiry.name }}
+                                            </strong>
+
+                                            <small>
+                                                {{ inquiry.reference }}
+                                                ·
+                                                {{ inquiry.phone }}
+                                            </small>
+                                        </a>
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            {{ inquiry.get_service_display }}
+                                        </strong>
+
+                                        <small>
+                                            {{ inquiry.location|default:"Location not provided" }}
+                                        </small>
+                                    </td>
+
+                                    <td>
+                                        {{ inquiry.assigned_name }}
+                                    </td>
+
+                                    <td>
+                                        {% if inquiry.follow_up_at %}
+                                            <span class="{% if inquiry.is_overdue %}portal-text-danger{% endif %}">
+                                                {{ inquiry.follow_up_at|date:"d M, H:i" }}
+                                            </span>
+                                        {% else %}
+                                            <span class="portal-text-muted">
+                                                Not scheduled
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        <span class="portal-status portal-status--{{ inquiry.status }}">
+                                            {{ inquiry.get_status_display }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <a
+                                            class="portal-row-action"
+                                            href="{% url 'portal:inquiry_detail' inquiry.pk %}"
+                                            aria-label="Open {{ inquiry.reference }}"
+                                        >
+                                            <svg
+                                                viewBox="0 0 24 24"
+                                                aria-hidden="true"
+                                            >
+                                                <path d="m9 18 6-6-6-6"></path>
+                                            </svg>
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            {% else %}
+                <div class="portal-empty-state">
+                    <strong>
+                        No enquiries yet
+                    </strong>
+
+                    <p>
+                        New website enquiries will appear here.
+                    </p>
+                </div>
+            {% endif %}
+        </article>
+
+
+        <aside class="portal-panel">
+            <header class="portal-panel__header">
+                <div>
+                    <span>
+                        Pipeline
+                    </span>
+
+                    <h2>
+                        Current workflow
+                    </h2>
+                </div>
+            </header>
+
+            <div class="portal-pipeline-list">
+                {% for item in pipeline %}
+                    <a href="{% url 'portal:inquiry_list' %}?status={{ item.key }}">
+                        <span>
+                            {{ item.label }}
+                        </span>
+
+                        <strong>
+                            {{ item.count|intcomma }}
+                        </strong>
+                    </a>
+                {% endfor %}
+            </div>
+
+            <div class="portal-operational-summary">
+                <span>
+                    Today
+                </span>
+
+                <div>
+                    <strong>
+                        {{ inquiry_stats.today|intcomma }}
+                    </strong>
+
+                    <small>
+                        Enquiries received
+                    </small>
+                </div>
+
+                <div>
+                    <strong>
+                        {{ inquiry_stats.assigned_to_me|intcomma }}
+                    </strong>
+
+                    <small>
+                        Assigned to you
+                    </small>
+                </div>
+            </div>
+        </aside>
+    </section>
+
+
+    {% if profile.can_view_quotations %}
+        <section
+            class="portal-panel"
+            style="margin-top: 18px;"
+        >
+            <header class="portal-panel__header">
+                <div>
+                    <span>
+                        Commercial documents
+                    </span>
+
+                    <h2>
+                        Recent quotations
+                    </h2>
+                </div>
+
+                <a href="{% url 'quotations:list' %}">
+                    View all
+                </a>
+            </header>
+
+            {% if recent_quotations %}
+                <div class="portal-table-wrap">
+                    <table class="portal-table portal-dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Number
+                                </th>
+
+                                <th>
+                                    Customer
+                                </th>
+
+                                <th>
+                                    Project
+                                </th>
+
+                                <th>
+                                    Total
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for quotation in recent_quotations %}
+                                <tr>
+                                    <td>
+                                        <a
+                                            class="portal-table-customer"
+                                            href="{% url 'quotations:detail' quotation.pk %}"
+                                        >
+                                            <strong>
+                                                {{ quotation.number }}
+                                            </strong>
+
+                                            <small>
+                                                {{ quotation.get_document_type_display }}
+                                            </small>
+                                        </a>
+                                    </td>
+
+                                    <td>
+                                        {{ quotation.customer_display_name }}
+                                    </td>
+
+                                    <td>
+                                        {{ quotation.project_title }}
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            {{ quotation.currency }}
+                                            {{ quotation.total|floatformat:0|intcomma }}
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        <span class="portal-status quotation-status--{{ quotation.status }}">
+                                            {{ quotation.get_status_display }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <a
+                                            class="portal-row-action"
+                                            href="{% url 'quotations:detail' quotation.pk %}"
+                                            aria-label="Open {{ quotation.number }}"
+                                        >
+                                            <svg
+                                                viewBox="0 0 24 24"
+                                                aria-hidden="true"
+                                            >
+                                                <path d="m9 18 6-6-6-6"></path>
+                                            </svg>
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            {% else %}
+                <div class="portal-empty-state">
+                    <strong>
+                        No quotations yet
+                    </strong>
+
+                    <p>
+                        Create a quotation from an enquiry
+                        or from the quotations page.
+                    </p>
+                </div>
+            {% endif %}
+        </section>
+    {% endif %}
+
+{% else %}
+    <section class="portal-role-workspace">
+        <article>
+            <span>
+                Your role
+            </span>
+
+            <h2>
+                {{ profile.get_role_display }}
+            </h2>
+
+            {% if profile.can_manage_content %}
+                <p>
+                    Manage services, software products, projects
+                    and insights from the website administration area.
+                </p>
+
+                <a href="/admin/">
+                    Open website content
+                </a>
+            {% else %}
+                <p>
+                    Your assigned work will appear here when
+                    the related workflow is connected.
+                </p>
+            {% endif %}
+        </article>
+    </section>
+{% endif %}
+{% endblock %}

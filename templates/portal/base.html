@@ -1,0 +1,267 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07111f">
+
+    <title>
+        {% block title %}Staff Portal | WorldLink Security Systems{% endblock %}
+    </title>
+
+    <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/portal.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="portal-body">
+    <div class="portal-shell">
+        <aside class="portal-sidebar" id="portal-sidebar">
+            <div class="portal-sidebar__top">
+                <a class="portal-sidebar__brand" href="{% url 'portal:dashboard' %}">
+                    {% if site_settings.logo %}
+                        <img
+                            src="{{ site_settings.logo.url }}"
+                            alt="{{ site_settings.company_name|default:'WorldLink Security Systems' }}"
+                        >
+                    {% else %}
+                        <span>WL</span>
+                        <div>
+                            <strong>WorldLink</strong>
+                            <small>Staff Portal</small>
+                        </div>
+                    {% endif %}
+                </a>
+
+                <button
+                    class="portal-sidebar__close"
+                    id="portal-sidebar-close"
+                    type="button"
+                    aria-label="Close sidebar"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 6l12 12"></path>
+                        <path d="M18 6 6 18"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="portal-navigation" aria-label="Staff portal navigation">
+                <span class="portal-navigation__label">Workspace</span>
+
+                <a
+                    class="portal-navigation__link {% if active_portal_section == 'dashboard' %}is-active{% endif %}"
+                    href="{% url 'portal:dashboard' %}"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+                    <span>Overview</span>
+                </a>
+
+                {% if profile.can_view_enquiries %}
+                    <a
+                        class="portal-navigation__link {% if active_portal_section == 'enquiries' %}is-active{% endif %}"
+                        href="{% url 'portal:inquiry_list' %}"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                            <path d="m4 7 8 6 8-6"></path>
+                        </svg>
+                        <span>Enquiries</span>
+                    </a>
+                {% endif %}
+
+                {% if profile.can_view_quotations %}
+                    <a
+                        class="portal-navigation__link {% if active_portal_section == 'quotations' %}is-active{% endif %}"
+                        href="{% url 'quotations:list' %}"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 3h14v18H5z"></path>
+                            <path d="M8 7h8"></path>
+                            <path d="M8 11h8"></path>
+                            <path d="M8 15h5"></path>
+                        </svg>
+                        <span>Quotations</span>
+                    </a>
+                {% endif %}
+
+                {% if profile.can_manage_technical_work %}
+                    <span class="portal-navigation__link is-coming" aria-disabled="true">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M14 6 4 16l4 4L18 10"></path>
+                            <path d="m13 7 4 4"></path>
+                            <path d="m15 3 6 6"></path>
+                        </svg>
+                        <span>Technical work</span>
+                        <small>Next</small>
+                    </span>
+                {% endif %}
+
+                {% if profile.can_manage_content or profile.can_manage_staff %}
+                    <span class="portal-navigation__label">Administration</span>
+                {% endif %}
+
+                {% if profile.can_manage_content %}
+                    <a class="portal-navigation__link" href="/admin/">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M3 12h18"></path>
+                            <path d="M12 3a15 15 0 0 1 0 18"></path>
+                        </svg>
+                        <span>Website content</span>
+                    </a>
+                {% endif %}
+
+                {% if profile.can_manage_staff %}
+                    <a class="portal-navigation__link" href="{% url 'admin:portal_staffprofile_changelist' %}">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="9" cy="8" r="3"></circle>
+                            <path d="M3 20v-2a6 6 0 0 1 12 0v2"></path>
+                            <path d="M17 8h4"></path>
+                            <path d="M19 6v4"></path>
+                        </svg>
+                        <span>Staff accounts</span>
+                    </a>
+                {% endif %}
+            </nav>
+
+            <div class="portal-sidebar__footer">
+                <div class="portal-user-card">
+                    {% if profile.profile_photo %}
+                        <img src="{{ profile.profile_photo.url }}" alt="">
+                    {% else %}
+                        <span>{{ profile.initials }}</span>
+                    {% endif %}
+
+                    <div>
+                        <strong>{{ profile.display_name }}</strong>
+                        <small>{{ profile.get_role_display }}</small>
+                    </div>
+                </div>
+
+                <a
+                    class="portal-public-site-link"
+                    href="{% url 'pages:home' %}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Open public website
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 17 17 7"></path>
+                        <path d="M8 7h9v9"></path>
+                    </svg>
+                </a>
+            </div>
+        </aside>
+
+        <div class="portal-sidebar-overlay" id="portal-sidebar-overlay" hidden></div>
+
+        <div class="portal-main">
+            <header class="portal-topbar">
+                <button
+                    class="portal-menu-button"
+                    id="portal-menu-button"
+                    type="button"
+                    aria-controls="portal-sidebar"
+                    aria-expanded="false"
+                    aria-label="Open portal navigation"
+                >
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div class="portal-topbar__title">
+                    <span>WorldLink Operations</span>
+                    <strong>{% block page_title %}Staff Portal{% endblock %}</strong>
+                </div>
+
+                <div class="portal-topbar__actions">
+                    <span class="portal-role-badge">{{ profile.get_role_display }}</span>
+
+                    <form method="post" action="{% url 'portal:logout' %}">
+                        {% csrf_token %}
+                        <button class="portal-logout-button" type="submit">
+                            Sign out
+                        </button>
+                    </form>
+                </div>
+            </header>
+
+            {% if messages %}
+                <div class="portal-flash-stack" aria-live="polite">
+                    {% for message in messages %}
+                        <div class="portal-flash-message portal-flash-message--{{ message.tags|default:'info' }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <main class="portal-content">
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const sidebar = document.getElementById("portal-sidebar");
+            const openButton = document.getElementById("portal-menu-button");
+            const closeButton = document.getElementById("portal-sidebar-close");
+            const overlay = document.getElementById("portal-sidebar-overlay");
+
+            if (!sidebar || !openButton || !closeButton || !overlay) {
+                return;
+            }
+
+            function openSidebar() {
+                overlay.hidden = false;
+                requestAnimationFrame(function () {
+                    sidebar.classList.add("is-open");
+                    overlay.classList.add("is-visible");
+                });
+                openButton.setAttribute("aria-expanded", "true");
+                document.body.classList.add("portal-menu-open");
+            }
+
+            function closeSidebar() {
+                sidebar.classList.remove("is-open");
+                overlay.classList.remove("is-visible");
+                openButton.setAttribute("aria-expanded", "false");
+                document.body.classList.remove("portal-menu-open");
+                window.setTimeout(function () {
+                    overlay.hidden = true;
+                }, 180);
+            }
+
+            openButton.addEventListener("click", openSidebar);
+            closeButton.addEventListener("click", closeSidebar);
+            overlay.addEventListener("click", closeSidebar);
+
+            sidebar.querySelectorAll("a").forEach(function (link) {
+                link.addEventListener("click", function () {
+                    if (window.innerWidth <= 850) {
+                        closeSidebar();
+                    }
+                });
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    closeSidebar();
+                }
+            });
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

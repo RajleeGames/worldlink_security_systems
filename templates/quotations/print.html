@@ -1,0 +1,148 @@
+{% load static quotation_tags %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ quotation.number }} | {{ quotation.document_title }}</title>
+    <link rel="stylesheet" href="{% static 'css/quotation-print.css' %}">
+</head>
+<body>
+    <div class="print-toolbar">
+        <button type="button" onclick="window.print()">Print A4</button>
+        <a href="{% url 'quotations:pdf' quotation.pk %}">Download PDF</a>
+        <a href="{% url 'quotations:detail' quotation.pk %}">Return to portal</a>
+    </div>
+
+    <main class="quotation-paper">
+        <header class="paper-header">
+            <div class="paper-header__logo">
+                {% if quotation.company_logo %}
+                    <img src="{{ quotation.company_logo.url }}" alt="">
+                {% elif defaults.logo %}
+                    <img src="{{ defaults.logo.url }}" alt="">
+                {% else %}
+                    <span>WL</span>
+                {% endif %}
+            </div>
+
+            <div class="paper-header__identity">
+                <h1>{{ quotation.company_name }}</h1>
+                {% if quotation.company_tagline %}<p>{{ quotation.company_tagline }}</p>{% endif %}
+                <h2>{{ quotation.document_title }}</h2>
+            </div>
+
+            <div class="paper-header__balance"></div>
+        </header>
+
+        {% if quotation.company_tin %}
+            <div class="paper-tin">TIN: {{ quotation.company_tin }}</div>
+        {% endif %}
+
+        <section class="paper-contact-grid">
+            <div>
+                {% if quotation.company_po_box %}<strong>{{ quotation.company_po_box }}</strong>{% endif %}
+                {% if quotation.company_city %}<strong>{{ quotation.company_city }}</strong>{% endif %}
+                <strong>NO: {{ quotation.number }}</strong>
+            </div>
+            <div>
+                {% if quotation.company_primary_phone %}<strong>Cell: {{ quotation.company_primary_phone }}</strong>{% endif %}
+                {% if quotation.company_secondary_phone %}<strong>{{ quotation.company_secondary_phone }}</strong>{% endif %}
+                {% if quotation.company_other_phone %}<strong>{{ quotation.company_other_phone }}</strong>{% endif %}
+                {% if quotation.company_email %}<strong>E-mail: <em>{{ quotation.company_email }}</em></strong>{% endif %}
+                {% if quotation.company_address %}<strong>{{ quotation.company_address }}</strong>{% endif %}
+                <strong>Date: {{ quotation.issue_date|date:"d/m/Y" }}</strong>
+            </div>
+        </section>
+
+        <section class="paper-customer">
+            <h3>M/S: <span>{{ quotation.customer_display_name|upper }}</span></h3>
+            {% if quotation.customer_phone %}<h4>CELL: {{ quotation.customer_phone }}</h4>{% endif %}
+            {% if quotation.customer_email %}<small>{{ quotation.customer_email }}</small>{% endif %}
+        </section>
+
+        <h2 class="paper-project-title">{{ quotation.project_title|upper }}</h2>
+
+        {% if quotation.layout_type == 'service' %}
+            <table class="paper-table paper-table--service">
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>SERVICE / MODULE</th>
+                        <th>SCOPE / DESCRIPTION</th>
+                        <th><span class="paper-table-heading">AMOUNT<small>({{ quotation.currency }})</small></span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ item.title }}</td>
+                            <td>{{ item.description|linebreaksbr }}</td>
+                            <td>{{ item.amount|money:quotation.currency }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <table class="paper-table">
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>ITEM / SERVICE NAME</th>
+                        <th>DESCRIPTION</th>
+                        <th>QTY</th>
+                        <th><span class="paper-table-heading">UNIT PRICE<small>({{ quotation.currency }})</small></span></th>
+                        <th><span class="paper-table-heading">TOTAL PRICE<small>({{ quotation.currency }})</small></span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ item.title }}</td>
+                            <td>{{ item.description|linebreaksbr }}</td>
+                            <td>{% if item.line_type == 'service' %}—{% else %}{{ item.quantity|plain_number }}{% endif %}</td>
+                            <td>{% if item.line_type == 'service' %}—{% else %}{{ item.unit_price|money:quotation.currency }}{% endif %}</td>
+                            <td>{{ item.amount|money:quotation.currency }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+
+        <table class="paper-summary">
+            <tbody>
+                <tr>
+                    <th>N.B</th>
+                    <td><strong>PAYMENT RECEIVED</strong></td>
+                    <td>{{ quotation.payment_received|money:quotation.currency }}</td>
+                </tr>
+                <tr>
+                    <th></th>
+                    <td><strong>PAYMENT BALANCE DUE</strong> <span>{{ quotation.payment_note }}</span></td>
+                    <td>{{ quotation.balance_due|money:quotation.currency }}</td>
+                </tr>
+                <tr>
+                    <th></th>
+                    <td class="paper-summary__total-label">TOTAL</td>
+                    <td>{{ quotation.total|money:quotation.currency }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <section class="paper-terms">
+            <h3>Terms &amp; Conditions</h3>
+            <ol>
+                {% for term in quotation.terms_list %}<li>{{ term }}</li>{% endfor %}
+            </ol>
+        </section>
+
+        <section class="paper-approval">
+            <strong>{{ quotation.approval_statement }}</strong>
+            <div><span>Client Name:</span><i></i></div>
+            <div><span>Signature:</span><i></i></div>
+        </section>
+    </main>
+</body>
+</html>

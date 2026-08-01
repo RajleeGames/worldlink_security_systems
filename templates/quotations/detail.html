@@ -1,0 +1,818 @@
+{% extends "portal/base.html" %}
+{% load static humanize %}
+
+{% block title %}
+{{ quotation.number }} | WorldLink Staff Portal
+{% endblock %}
+
+{% block page_title %}
+Quotation details
+{% endblock %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'css/quotations.css' %}"
+>
+{% endblock %}
+
+{% block content %}
+<section class="quotation-page-heading quotation-page-heading--detail">
+    <div>
+        <a
+            class="quotation-back-link"
+            href="{% url 'quotations:list' %}"
+        >
+            <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+            >
+                <path d="m15 18-6-6 6-6"></path>
+            </svg>
+
+            Back to quotations
+        </a>
+
+        <div class="quotation-detail-title">
+            <span>
+                {{ quotation.number }}
+            </span>
+
+            <h1>
+                {{ quotation.customer_display_name }}
+            </h1>
+
+            <p>
+                {{ quotation.project_title }}
+            </p>
+        </div>
+    </div>
+
+    <div class="quotation-detail-actions">
+        <span class="quotation-status quotation-status--{{ quotation.status }}">
+            {% if quotation.is_expired and quotation.status != 'expired' %}
+                Expired
+            {% else %}
+                {{ quotation.get_status_display }}
+            {% endif %}
+        </span>
+
+        <a
+            class="quotation-button quotation-button--secondary"
+            href="{% url 'quotations:print' quotation.pk %}"
+            target="_blank"
+            rel="noopener"
+        >
+            Print preview
+        </a>
+
+        <a
+            class="quotation-button quotation-button--primary"
+            href="{% url 'quotations:pdf' quotation.pk %}"
+        >
+            Download PDF
+        </a>
+
+        {% if profile.can_manage_quotations %}
+            <a
+                class="quotation-button quotation-button--secondary"
+                href="{% url 'quotations:update' quotation.pk %}"
+            >
+                Edit
+            </a>
+        {% endif %}
+    </div>
+</section>
+
+
+<section class="quotation-detail-summary">
+    <article>
+        <span>
+            Document
+        </span>
+
+        <strong>
+            {{ quotation.get_document_type_display }}
+        </strong>
+
+        <small>
+            {{ quotation.get_layout_type_display }}
+        </small>
+    </article>
+
+    <article>
+        <span>
+            Issue date
+        </span>
+
+        <strong>
+            {{ quotation.issue_date|date:"d M Y" }}
+        </strong>
+
+        <small>
+            {% if quotation.valid_until %}
+                Valid until
+                {{ quotation.valid_until|date:"d M Y" }}
+            {% else %}
+                No validity date
+            {% endif %}
+        </small>
+    </article>
+
+    <article>
+        <span>
+            Total
+        </span>
+
+        <strong>
+            {{ quotation.currency }}
+            {{ quotation.total|floatformat:0|intcomma }}
+        </strong>
+
+        <small>
+            Payment received
+            {{ quotation.payment_received|floatformat:0|intcomma }}
+        </small>
+    </article>
+
+    <article>
+        <span>
+            Balance due
+        </span>
+
+        <strong>
+            {{ quotation.currency }}
+            {{ quotation.balance_due|floatformat:0|intcomma }}
+        </strong>
+
+        <small>
+            {{ quotation.items.count|intcomma }}
+            line{{ quotation.items.count|pluralize }}
+        </small>
+    </article>
+</section>
+
+
+<section class="quotation-detail-layout">
+    <div class="quotation-detail-main">
+        <article class="quotation-detail-card">
+            <header class="quotation-detail-card__header">
+                <div>
+                    <span>
+                        Customer
+                    </span>
+
+                    <h2>
+                        Billing and project information
+                    </h2>
+                </div>
+
+                {% if quotation.inquiry %}
+                    <a href="{% url 'portal:inquiry_detail' quotation.inquiry.pk %}">
+                        {{ quotation.inquiry.reference }}
+                    </a>
+                {% endif %}
+            </header>
+
+            <div class="quotation-customer-grid">
+                <div>
+                    <span>
+                        Contact name
+                    </span>
+
+                    <strong>
+                        {{ quotation.customer_name }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>
+                        Company
+                    </span>
+
+                    <strong>
+                        {{ quotation.customer_company|default:"Not provided" }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>
+                        Phone
+                    </span>
+
+                    <strong>
+                        {{ quotation.customer_phone|default:"Not provided" }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>
+                        Email
+                    </span>
+
+                    <strong>
+                        {{ quotation.customer_email|default:"Not provided" }}
+                    </strong>
+                </div>
+
+                <div class="quotation-customer-grid__full">
+                    <span>
+                        Address / project location
+                    </span>
+
+                    <strong>
+                        {{ quotation.customer_address|default:"Not provided" }}
+                    </strong>
+                </div>
+
+                <div class="quotation-customer-grid__full">
+                    <span>
+                        Project title
+                    </span>
+
+                    <strong>
+                        {{ quotation.project_title }}
+                    </strong>
+                </div>
+            </div>
+        </article>
+
+
+        <article class="quotation-detail-card">
+            <header class="quotation-detail-card__header">
+                <div>
+                    <span>
+                        Commercial scope
+                    </span>
+
+                    <h2>
+                        {% if quotation.layout_type == 'service' %}
+                            Services and deliverables
+                        {% else %}
+                            Items and services
+                        {% endif %}
+                    </h2>
+                </div>
+
+                <small>
+                    {{ quotation.currency }}
+                </small>
+            </header>
+
+            <div class="quotation-detail-table-wrap">
+                {% if quotation.layout_type == 'service' %}
+                    <table class="quotation-detail-table quotation-detail-table--service">
+                        <thead>
+                            <tr>
+                                <th>
+                                    S/N
+                                </th>
+
+                                <th>
+                                    Service / module
+                                </th>
+
+                                <th>
+                                    Scope / description
+                                </th>
+
+                                <th>
+                                    Amount
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in items %}
+                                <tr>
+                                    <td>
+                                        {{ forloop.counter }}
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            {{ item.title }}
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        {{ item.description|linebreaksbr }}
+                                    </td>
+
+                                    <td>
+                                        {{ item.amount|floatformat:0|intcomma }}
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4">
+                                        No quotation lines added.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                {% else %}
+                    <table class="quotation-detail-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    S/N
+                                </th>
+
+                                <th>
+                                    Item / service
+                                </th>
+
+                                <th>
+                                    Description
+                                </th>
+
+                                <th>
+                                    Qty
+                                </th>
+
+                                <th>
+                                    Unit price
+                                </th>
+
+                                <th>
+                                    Total
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in items %}
+                                <tr>
+                                    <td>
+                                        {{ forloop.counter }}
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            {{ item.title }}
+                                        </strong>
+
+                                        <small>
+                                            {{ item.get_line_type_display }}
+                                        </small>
+                                    </td>
+
+                                    <td>
+                                        {{ item.description|linebreaksbr }}
+                                    </td>
+
+                                    <td>
+                                        {% if item.line_type == 'service' %}
+                                            —
+                                        {% else %}
+                                            {{ item.quantity|floatformat:-2 }}
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if item.line_type == 'service' %}
+                                            —
+                                        {% else %}
+                                            {{ item.unit_price|floatformat:0|intcomma }}
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {{ item.amount|floatformat:0|intcomma }}
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="6">
+                                        No quotation lines added.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% endif %}
+            </div>
+
+
+            <div class="quotation-payment-summary">
+                <div>
+                    <span>
+                        Payment received
+                    </span>
+
+                    <strong>
+                        {{ quotation.currency }}
+                        {{ quotation.payment_received|floatformat:0|intcomma }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>
+                        Balance due
+                    </span>
+
+                    <strong>
+                        {{ quotation.currency }}
+                        {{ quotation.balance_due|floatformat:0|intcomma }}
+                    </strong>
+                </div>
+
+                <div class="is-total">
+                    <span>
+                        Total
+                    </span>
+
+                    <strong>
+                        {{ quotation.currency }}
+                        {{ quotation.total|floatformat:0|intcomma }}
+                    </strong>
+                </div>
+            </div>
+
+
+            {% if quotation.payment_note %}
+                <div class="quotation-payment-note">
+                    <strong>
+                        Payment note
+                    </strong>
+
+                    <p>
+                        {{ quotation.payment_note }}
+                    </p>
+                </div>
+            {% endif %}
+        </article>
+
+
+        <article class="quotation-detail-card">
+            <header class="quotation-detail-card__header">
+                <div>
+                    <span>
+                        Terms
+                    </span>
+
+                    <h2>
+                        Terms and conditions
+                    </h2>
+                </div>
+            </header>
+
+            <ol class="quotation-terms-list">
+                {% for term in quotation.terms_list %}
+                    <li>
+                        {{ term }}
+                    </li>
+                {% empty %}
+                    <li>
+                        No terms were added.
+                    </li>
+                {% endfor %}
+            </ol>
+
+            {% if quotation.approval_statement %}
+                <div class="quotation-approval-statement">
+                    {{ quotation.approval_statement }}
+                </div>
+            {% endif %}
+        </article>
+
+
+        <article class="quotation-detail-card">
+            <header class="quotation-detail-card__header">
+                <div>
+                    <span>
+                        Internal history
+                    </span>
+
+                    <h2>
+                        Quotation activity
+                    </h2>
+                </div>
+            </header>
+
+            <form
+                class="quotation-note-form"
+                method="post"
+                action="{% url 'quotations:add_note' quotation.pk %}"
+            >
+                {% csrf_token %}
+
+                <label for="{{ note_form.note.id_for_label }}">
+                    Add internal note
+                </label>
+
+                {{ note_form.note }}
+
+                <div>
+                    <small>
+                        Visible only to WorldLink staff.
+                    </small>
+
+                    <button type="submit">
+                        Add note
+                    </button>
+                </div>
+            </form>
+
+            <div class="quotation-timeline">
+                {% for activity in activities %}
+                    <article>
+                        <span></span>
+
+                        <div>
+                            <header>
+                                <strong>
+                                    {{ activity.title }}
+                                </strong>
+
+                                <time>
+                                    {{ activity.created_at|date:"d M Y, H:i" }}
+                                </time>
+                            </header>
+
+                            {% if activity.detail %}
+                                <p>
+                                    {{ activity.detail|linebreaksbr }}
+                                </p>
+                            {% endif %}
+
+                            <small>
+                                {{ activity.actor_name }}
+                            </small>
+                        </div>
+                    </article>
+                {% empty %}
+                    <div class="quotation-empty-inline">
+                        No activity recorded yet.
+                    </div>
+                {% endfor %}
+            </div>
+        </article>
+    </div>
+
+
+    <aside class="quotation-detail-sidebar">
+        {% if profile.can_manage_quotations %}
+            <article class="quotation-detail-card quotation-status-card">
+                <header class="quotation-detail-card__header">
+                    <div>
+                        <span>
+                            Workflow
+                        </span>
+
+                        <h2>
+                            Document status
+                        </h2>
+                    </div>
+                </header>
+
+                <div class="quotation-status-actions">
+                    {% if quotation.status != 'draft' %}
+                        <form
+                            method="post"
+                            action="{% url 'quotations:set_status' quotation.pk 'draft' %}"
+                        >
+                            {% csrf_token %}
+
+                            <button type="submit">
+                                Move to draft
+                            </button>
+                        </form>
+                    {% endif %}
+
+                    {% if quotation.status != 'sent' %}
+                        <form
+                            method="post"
+                            action="{% url 'quotations:set_status' quotation.pk 'sent' %}"
+                        >
+                            {% csrf_token %}
+
+                            <button
+                                class="is-primary"
+                                type="submit"
+                            >
+                                Mark as sent
+                            </button>
+                        </form>
+                    {% endif %}
+
+                    {% if quotation.status != 'accepted' %}
+                        <form
+                            method="post"
+                            action="{% url 'quotations:set_status' quotation.pk 'accepted' %}"
+                        >
+                            {% csrf_token %}
+
+                            <button
+                                class="is-success"
+                                type="submit"
+                            >
+                                Mark accepted
+                            </button>
+                        </form>
+                    {% endif %}
+
+                    {% if quotation.status != 'rejected' %}
+                        <form
+                            method="post"
+                            action="{% url 'quotations:set_status' quotation.pk 'rejected' %}"
+                        >
+                            {% csrf_token %}
+
+                            <button type="submit">
+                                Mark rejected
+                            </button>
+                        </form>
+                    {% endif %}
+
+                    {% if quotation.status != 'cancelled' %}
+                        <form
+                            method="post"
+                            action="{% url 'quotations:set_status' quotation.pk 'cancelled' %}"
+                        >
+                            {% csrf_token %}
+
+                            <button
+                                class="is-danger"
+                                type="submit"
+                            >
+                                Cancel document
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+
+                {% if quotation.status == 'accepted' %}
+                    <div class="quotation-next-work-note">
+                        <span>
+                            Next workflow
+                        </span>
+
+                        <strong>
+                            Ready for technical work
+                        </strong>
+
+                        <p>
+                            The accepted quotation can become
+                            a technical job in the next portal module.
+                        </p>
+                    </div>
+                {% endif %}
+            </article>
+        {% endif %}
+
+
+        <article class="quotation-detail-card">
+            <header class="quotation-detail-card__header">
+                <div>
+                    <span>
+                        Company header
+                    </span>
+
+                    <h2>
+                        Document identity
+                    </h2>
+                </div>
+            </header>
+
+            <dl class="quotation-meta-list">
+                <div>
+                    <dt>
+                        Company
+                    </dt>
+
+                    <dd>
+                        {{ quotation.company_name }}
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>
+                        TIN
+                    </dt>
+
+                    <dd>
+                        {{ quotation.company_tin|default:"Not set" }}
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>
+                        Email
+                    </dt>
+
+                    <dd>
+                        {{ quotation.company_email|default:"Not set" }}
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>
+                        Phone
+                    </dt>
+
+                    <dd>
+                        {{ quotation.company_primary_phone|default:"Not set" }}
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>
+                        Address
+                    </dt>
+
+                    <dd>
+                        {{ quotation.company_address|default:"Not set" }}
+                    </dd>
+                </div>
+            </dl>
+        </article>
+
+
+        <article class="quotation-detail-card">
+            <header class="quotation-detail-card__header">
+                <div>
+                    <span>
+                        Record
+                    </span>
+
+                    <h2>
+                        System information
+                    </h2>
+                </div>
+            </header>
+
+            <dl class="quotation-meta-list">
+                <div>
+                    <dt>
+                        Created
+                    </dt>
+
+                    <dd>
+                        {{ quotation.created_at|date:"d M Y, H:i" }}
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>
+                        Updated
+                    </dt>
+
+                    <dd>
+                        {{ quotation.updated_at|date:"d M Y, H:i" }}
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>
+                        Created by
+                    </dt>
+
+                    <dd>
+                        {% if quotation.created_by %}
+                            {{ quotation.created_by.get_full_name|default:quotation.created_by.username }}
+                        {% else %}
+                            System
+                        {% endif %}
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>
+                        Sent
+                    </dt>
+
+                    <dd>
+                        {{ quotation.sent_at|date:"d M Y, H:i"|default:"Not marked sent" }}
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>
+                        Accepted
+                    </dt>
+
+                    <dd>
+                        {{ quotation.accepted_at|date:"d M Y, H:i"|default:"Not accepted" }}
+                    </dd>
+                </div>
+            </dl>
+
+            {% if quotation.internal_note %}
+                <div class="quotation-internal-note">
+                    <strong>
+                        Internal note
+                    </strong>
+
+                    <p>
+                        {{ quotation.internal_note|linebreaksbr }}
+                    </p>
+                </div>
+            {% endif %}
+        </article>
+    </aside>
+</section>
+{% endblock %}

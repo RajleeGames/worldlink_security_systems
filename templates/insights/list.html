@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Insights | WorldLink Security Systems
+{% endblock %}
+
+{% block meta_description %}
+Security, networking, software and technology guidance from WorldLink Security Systems.
+{% endblock %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'css/pages/insights.css' %}"
+>
+{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container page-hero__inner">
+        <span class="eyebrow">
+            WorldLink insights
+        </span>
+
+        <h1>
+            Practical knowledge for safer and better-connected operations.
+        </h1>
+
+        <p>
+            Security guidance, networking advice, software updates,
+            project knowledge and company news.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if categories %}
+            <nav
+                class="insight-filters"
+                aria-label="Insight categories"
+            >
+                <a
+                    href="{% url 'insights:list' %}"
+                    {% if not active_category %}
+                        class="is-active"
+                    {% endif %}
+                >
+                    All
+                </a>
+
+                {% for category in categories %}
+                    <a
+                        href="{% url 'insights:list' %}?category={{ category.slug }}"
+                        {% if active_category == category.slug %}
+                            class="is-active"
+                        {% endif %}
+                    >
+                        {{ category.name }}
+                    </a>
+                {% endfor %}
+            </nav>
+        {% endif %}
+
+        {% if posts %}
+            <div class="insight-page-grid">
+                {% for post in posts %}
+                    <article class="insight-page-card">
+                        <a
+                            class="insight-page-card__media"
+                            href="{{ post.get_absolute_url }}"
+                        >
+                            {% if post.cover_image %}
+                                <img
+                                    src="{{ post.cover_image.url }}"
+                                    alt="{{ post.cover_alt_text|default:post.title }}"
+                                    loading="lazy"
+                                >
+                            {% else %}
+                                <span>
+                                    WorldLink Insights
+                                </span>
+                            {% endif %}
+                        </a>
+
+                        <div class="insight-page-card__body">
+                            <div class="insight-page-card__meta">
+                                {% if post.category %}
+                                    <span>
+                                        {{ post.category.name }}
+                                    </span>
+                                {% endif %}
+
+                                <time>
+                                    {{ post.published_at|date:"d M Y" }}
+                                </time>
+                            </div>
+
+                            <h2>
+                                <a href="{{ post.get_absolute_url }}">
+                                    {{ post.title }}
+                                </a>
+                            </h2>
+
+                            <p>
+                                {{ post.excerpt }}
+                            </p>
+
+                            <a
+                                class="text-link"
+                                href="{{ post.get_absolute_url }}"
+                            >
+                                Read article
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-showcase">
+                <div>
+                    <span class="eyebrow">
+                        Content coming soon
+                    </span>
+
+                    <h2>
+                        New WorldLink insights will appear here.
+                    </h2>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

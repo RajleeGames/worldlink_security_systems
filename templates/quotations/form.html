@@ -1,0 +1,397 @@
+{% extends "portal/base.html" %}
+{% load static %}
+
+{% block title %}{{ form_title }} | WorldLink Staff Portal{% endblock %}
+{% block page_title %}Quotations{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/quotations.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="quotation-page-heading quotation-page-heading--form">
+    <div>
+        <a class="quotation-back-link" href="{% if quotation %}{% url 'quotations:detail' quotation.pk %}{% else %}{% url 'quotations:list' %}{% endif %}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+            Back
+        </a>
+        <span class="quotation-eyebrow">A4 commercial document</span>
+        <h1>{{ form_title }}</h1>
+        <p>{{ form_subtitle }}</p>
+    </div>
+
+    {% if quotation %}
+        <div class="quotation-form-reference">
+            <span>Document number</span>
+            <strong>{{ quotation.number }}</strong>
+        </div>
+    {% endif %}
+</section>
+
+<form
+    class="quotation-editor"
+    method="post"
+    enctype="multipart/form-data"
+    data-quotation-editor
+    novalidate
+>
+    {% csrf_token %}
+    {% if inquiry %}
+        <input type="hidden" name="inquiry_id" value="{{ inquiry.pk }}">
+    {% endif %}
+
+    {% if form.non_field_errors or formset.non_form_errors %}
+        <div class="quotation-form-alert">
+            {% for error in form.non_field_errors %}<span>{{ error }}</span>{% endfor %}
+            {% for error in formset.non_form_errors %}<span>{{ error }}</span>{% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="quotation-editor-layout">
+        <div class="quotation-editor-main">
+            <section class="quotation-form-card">
+                <header class="quotation-form-card__header">
+                    <div>
+                        <span>Document setup</span>
+                        <h2>Type and dates</h2>
+                    </div>
+                    <small>The document title remains editable.</small>
+                </header>
+
+                <div class="quotation-field-grid quotation-field-grid--five">
+                    <div class="quotation-field">
+                        <label for="{{ form.document_type.id_for_label }}">{{ form.document_type.label }}</label>
+                        {{ form.document_type }}
+                        {% for error in form.document_type.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="quotation-field quotation-field--wide">
+                        <label for="{{ form.layout_type.id_for_label }}">{{ form.layout_type.label }}</label>
+                        {{ form.layout_type }}
+                        {% for error in form.layout_type.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="quotation-field">
+                        <label for="{{ form.issue_date.id_for_label }}">{{ form.issue_date.label }}</label>
+                        {{ form.issue_date }}
+                        {% for error in form.issue_date.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="quotation-field">
+                        <label for="{{ form.valid_until.id_for_label }}">{{ form.valid_until.label }}</label>
+                        {{ form.valid_until }}
+                        {% for error in form.valid_until.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="quotation-field">
+                        <label for="{{ form.currency.id_for_label }}">{{ form.currency.label }}</label>
+                        {{ form.currency }}
+                        {% for error in form.currency.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                </div>
+            </section>
+
+            <section class="quotation-form-card">
+                <header class="quotation-form-card__header">
+                    <div>
+                        <span>Customer and project</span>
+                        <h2>Who the quotation is for</h2>
+                    </div>
+                    {% if inquiry %}
+                        <a href="{% url 'portal:inquiry_detail' inquiry.pk %}">{{ inquiry.reference }}</a>
+                    {% endif %}
+                </header>
+
+                <div class="quotation-field-grid">
+                    <div class="quotation-field">
+                        <label for="{{ form.customer_name.id_for_label }}">{{ form.customer_name.label }}</label>
+                        {{ form.customer_name }}
+                        {% for error in form.customer_name.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="quotation-field">
+                        <label for="{{ form.customer_company.id_for_label }}">{{ form.customer_company.label }}</label>
+                        {{ form.customer_company }}
+                        {% for error in form.customer_company.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="quotation-field">
+                        <label for="{{ form.customer_phone.id_for_label }}">{{ form.customer_phone.label }}</label>
+                        {{ form.customer_phone }}
+                        {% for error in form.customer_phone.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="quotation-field">
+                        <label for="{{ form.customer_email.id_for_label }}">{{ form.customer_email.label }}</label>
+                        {{ form.customer_email }}
+                        {% for error in form.customer_email.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="quotation-field quotation-field--full">
+                        <label for="{{ form.customer_address.id_for_label }}">{{ form.customer_address.label }}</label>
+                        {{ form.customer_address }}
+                        {% for error in form.customer_address.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="quotation-field quotation-field--full">
+                        <label for="{{ form.project_title.id_for_label }}">{{ form.project_title.label }}</label>
+                        {{ form.project_title }}
+                        {% for error in form.project_title.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                </div>
+            </section>
+
+            <section class="quotation-form-card quotation-lines-card">
+                <header class="quotation-form-card__header">
+                    <div>
+                        <span>Quotation table</span>
+                        <h2>Items, services and project scope</h2>
+                    </div>
+                    <button class="quotation-add-line" type="button" data-add-line>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+                        Add row
+                    </button>
+                </header>
+
+                {{ formset.management_form }}
+
+                <div class="quotation-line-head" data-line-head>
+                    <span class="quotation-line-head__type">Type</span>
+                    <span>Name and description</span>
+                    <span class="quotation-line-head__quantity">Qty</span>
+                    <span class="quotation-line-head__unit">Unit price</span>
+                    <span class="quotation-line-head__amount">Amount</span>
+                    <span></span>
+                </div>
+
+                <div class="quotation-lines" data-lines>
+                    {% for item_form in formset %}
+                        <article class="quotation-line" data-line-form>
+                            {{ item_form.id }}
+                            {{ item_form.position }}
+                            <div class="quotation-line__type" data-line-type-wrap>
+                                <label for="{{ item_form.line_type.id_for_label }}">Line type</label>
+                                {{ item_form.line_type }}
+                                {% for error in item_form.line_type.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                            </div>
+                            <div class="quotation-line__content">
+                                <div class="quotation-field">
+                                    <label for="{{ item_form.title.id_for_label }}">Name</label>
+                                    {{ item_form.title }}
+                                    {% for error in item_form.title.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                                </div>
+                                <div class="quotation-field">
+                                    <label for="{{ item_form.description.id_for_label }}">Description / scope</label>
+                                    {{ item_form.description }}
+                                    {% for error in item_form.description.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                                </div>
+                            </div>
+                            <div class="quotation-line__quantity" data-item-field>
+                                <label for="{{ item_form.quantity.id_for_label }}">Qty</label>
+                                {{ item_form.quantity }}
+                                {% for error in item_form.quantity.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                            </div>
+                            <div class="quotation-line__unit" data-item-field>
+                                <label for="{{ item_form.unit_price.id_for_label }}">Unit price</label>
+                                {{ item_form.unit_price }}
+                                {% for error in item_form.unit_price.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                            </div>
+                            <div class="quotation-line__amount" data-service-field>
+                                <label for="{{ item_form.amount.id_for_label }}">Amount</label>
+                                {{ item_form.amount }}
+                                {% for error in item_form.amount.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                                <strong data-line-total>0</strong>
+                            </div>
+                            <div class="quotation-line__remove">
+                                <div class="quotation-delete-control">
+                                    {{ item_form.DELETE }}
+                                </div>
+                                <button type="button" data-remove-line aria-label="Remove row">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M6 7l1 14h10l1-14"></path><path d="M9 7V4h6v3"></path></svg>
+                                </button>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+
+                <template id="quotation-empty-line-template">
+                    <article class="quotation-line" data-line-form>
+                        {{ formset.empty_form.id }}
+                        {{ formset.empty_form.position }}
+                        <div class="quotation-line__type" data-line-type-wrap>
+                            <label for="{{ formset.empty_form.line_type.id_for_label }}">Line type</label>
+                            {{ formset.empty_form.line_type }}
+                        </div>
+                        <div class="quotation-line__content">
+                            <div class="quotation-field">
+                                <label for="{{ formset.empty_form.title.id_for_label }}">Name</label>
+                                {{ formset.empty_form.title }}
+                            </div>
+                            <div class="quotation-field">
+                                <label for="{{ formset.empty_form.description.id_for_label }}">Description / scope</label>
+                                {{ formset.empty_form.description }}
+                            </div>
+                        </div>
+                        <div class="quotation-line__quantity" data-item-field>
+                            <label for="{{ formset.empty_form.quantity.id_for_label }}">Qty</label>
+                            {{ formset.empty_form.quantity }}
+                        </div>
+                        <div class="quotation-line__unit" data-item-field>
+                            <label for="{{ formset.empty_form.unit_price.id_for_label }}">Unit price</label>
+                            {{ formset.empty_form.unit_price }}
+                        </div>
+                        <div class="quotation-line__amount" data-service-field>
+                            <label for="{{ formset.empty_form.amount.id_for_label }}">Amount</label>
+                            {{ formset.empty_form.amount }}
+                            <strong data-line-total>0</strong>
+                        </div>
+                        <div class="quotation-line__remove">
+                            <div class="quotation-delete-control">{{ formset.empty_form.DELETE }}</div>
+                            <button type="button" data-remove-line aria-label="Remove row">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M6 7l1 14h10l1-14"></path><path d="M9 7V4h6v3"></path></svg>
+                            </button>
+                        </div>
+                    </article>
+                </template>
+
+                <div class="quotation-live-total">
+                    <span>Estimated document total</span>
+                    <strong><small data-currency-label>TZS</small> <b data-grand-total>0</b></strong>
+                </div>
+            </section>
+
+            <section class="quotation-form-card">
+                <header class="quotation-form-card__header">
+                    <div>
+                        <span>Payment and conditions</span>
+                        <h2>Summary and client approval</h2>
+                    </div>
+                </header>
+
+                <div class="quotation-field-grid">
+                    <div class="quotation-field">
+                        <label for="{{ form.payment_received.id_for_label }}">{{ form.payment_received.label }}</label>
+                        {{ form.payment_received }}
+                        {% for error in form.payment_received.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="quotation-field quotation-field--wide">
+                        <label for="{{ form.payment_note.id_for_label }}">{{ form.payment_note.label }}</label>
+                        {{ form.payment_note }}
+                        {% for error in form.payment_note.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="quotation-field quotation-field--full">
+                        <label for="{{ form.terms.id_for_label }}">Terms and conditions</label>
+                        {{ form.terms }}
+                        <small>Enter one condition per line. Numbers are added automatically in the PDF.</small>
+                        {% for error in form.terms.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="quotation-field quotation-field--full">
+                        <label for="{{ form.approval_statement.id_for_label }}">{{ form.approval_statement.label }}</label>
+                        {{ form.approval_statement }}
+                        {% for error in form.approval_statement.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                    <div class="quotation-field quotation-field--full">
+                        <label for="{{ form.internal_note.id_for_label }}">{{ form.internal_note.label }}</label>
+                        {{ form.internal_note }}
+                        <small>This note does not appear on the customer PDF.</small>
+                        {% for error in form.internal_note.errors %}<small class="quotation-field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                </div>
+            </section>
+
+            <details class="quotation-form-card quotation-company-details">
+                <summary>
+                    <div>
+                        <span>Company header</span>
+                        <strong>Edit WorldLink details for this document</strong>
+                    </div>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+
+                <div class="quotation-company-details__body">
+                    <p>
+                        These fields are copied from the default quotation settings. Editing them changes only this document.
+                    </p>
+
+                    <div class="quotation-field-grid">
+                        <div class="quotation-field quotation-field--full">
+                            <label for="{{ form.company_name.id_for_label }}">Company name</label>
+                            {{ form.company_name }}
+                        </div>
+                        <div class="quotation-field quotation-field--full">
+                            <label for="{{ form.company_tagline.id_for_label }}">{{ form.company_tagline.label }}</label>
+                            {{ form.company_tagline }}
+                        </div>
+                        <div class="quotation-field quotation-field--full">
+                            <label for="{{ form.company_logo.id_for_label }}">Logo override</label>
+                            {{ form.company_logo }}
+                            {% if quotation and quotation.company_logo %}
+                                <small>Current document logo: {{ quotation.company_logo.name }}</small>
+                            {% endif %}
+                        </div>
+                        <div class="quotation-field">
+                            <label for="{{ form.company_tin.id_for_label }}">{{ form.company_tin.label }}</label>
+                            {{ form.company_tin }}
+                        </div>
+                        <div class="quotation-field">
+                            <label for="{{ form.company_po_box.id_for_label }}">{{ form.company_po_box.label }}</label>
+                            {{ form.company_po_box }}
+                        </div>
+                        <div class="quotation-field">
+                            <label for="{{ form.company_city.id_for_label }}">{{ form.company_city.label }}</label>
+                            {{ form.company_city }}
+                        </div>
+                        <div class="quotation-field">
+                            <label for="{{ form.company_primary_phone.id_for_label }}">{{ form.company_primary_phone.label }}</label>
+                            {{ form.company_primary_phone }}
+                        </div>
+                        <div class="quotation-field">
+                            <label for="{{ form.company_secondary_phone.id_for_label }}">{{ form.company_secondary_phone.label }}</label>
+                            {{ form.company_secondary_phone }}
+                        </div>
+                        <div class="quotation-field">
+                            <label for="{{ form.company_other_phone.id_for_label }}">{{ form.company_other_phone.label }}</label>
+                            {{ form.company_other_phone }}
+                        </div>
+                        <div class="quotation-field">
+                            <label for="{{ form.company_email.id_for_label }}">{{ form.company_email.label }}</label>
+                            {{ form.company_email }}
+                        </div>
+                        <div class="quotation-field quotation-field--wide">
+                            <label for="{{ form.company_address.id_for_label }}">{{ form.company_address.label }}</label>
+                            {{ form.company_address }}
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <aside class="quotation-editor-sidebar">
+            <div class="quotation-save-card">
+                <span>Document actions</span>
+                <h2>{% if quotation %}Update document{% else %}Save new document{% endif %}</h2>
+                <p>The PDF uses the same A4 structure as the WorldLink paper format.</p>
+
+                <button class="quotation-button quotation-button--primary quotation-button--full" type="submit">
+                    {% if quotation %}Save changes{% else %}Create quotation{% endif %}
+                </button>
+
+                <a class="quotation-button quotation-button--secondary quotation-button--full" href="{% if quotation %}{% url 'quotations:detail' quotation.pk %}{% else %}{% url 'quotations:list' %}{% endif %}">
+                    Cancel
+                </a>
+            </div>
+
+            <div class="quotation-format-help">
+                <span>Table behaviour</span>
+                <article>
+                    <strong>Equipment / installation</strong>
+                    <p>Item, description, quantity, unit price and total.</p>
+                </article>
+                <article>
+                    <strong>Software / service</strong>
+                    <p>Service or module, scope description and one amount. No quantity or unit price columns.</p>
+                </article>
+                <article>
+                    <strong>Mixed</strong>
+                    <p>Use equipment and service rows inside the same document.</p>
+                </article>
+            </div>
+        </aside>
+    </div>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/quotations.js' %}"></script>
+{% endblock %}

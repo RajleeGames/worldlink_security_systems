@@ -1,0 +1,13 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Access Denied | WorldLink Staff Portal{% endblock %}
+{% block page_title %}Access denied{% endblock %}
+
+{% block content %}
+<section class="portal-forbidden">
+    <span>403</span>
+    <h1>This area is not available for your role.</h1>
+    <p>Your account is active, but you do not have permission to access this section.</p>
+    <a href="{% url 'portal:dashboard' %}">Return to dashboard</a>
+</section>
+{% endblock %}
