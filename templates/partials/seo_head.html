@@ -15,10 +15,25 @@
     href="{{ canonical_url }}"
 >
 
+
+{# ========================================================= #}
+{# SITE / BRAND IDENTITY                                     #}
+{# ========================================================= #}
+
 <meta
     property="og:site_name"
-    content="{{ site_settings.company_name|default:'WorldLink Security Systems' }}"
+    content="WorldLink Security Systems"
 >
+
+<meta
+    name="application-name"
+    content="WorldLink Security Systems"
+>
+
+
+{# ========================================================= #}
+{# OPEN GRAPH                                                #}
+{# ========================================================= #}
 
 <meta
     property="og:title"
@@ -60,6 +75,11 @@
     content="en_TZ"
 >
 
+
+{# ========================================================= #}
+{# TWITTER / X                                               #}
+{# ========================================================= #}
+
 <meta
     name="twitter:card"
     content="summary_large_image"
@@ -80,6 +100,11 @@
     content="{{ page_og_image_url|default:default_og_image_url }}"
 >
 
+
+{# ========================================================= #}
+{# BROWSER / PWA                                             #}
+{# ========================================================= #}
+
 <meta
     name="theme-color"
     content="#07111f"
@@ -88,11 +113,6 @@
 <meta
     name="color-scheme"
     content="light"
->
-
-<meta
-    name="application-name"
-    content="WorldLink"
 >
 
 <meta
@@ -107,13 +127,18 @@
 
 <meta
     name="apple-mobile-web-app-title"
-    content="WorldLink"
+    content="WorldLink Security Systems"
 >
 
 <link
     rel="manifest"
     href="{% url 'web-manifest' %}"
 >
+
+
+{# ========================================================= #}
+{# FAVICONS                                                  #}
+{# ========================================================= #}
 
 <link
     rel="icon"
@@ -140,6 +165,11 @@
     href="{% static 'seo/apple-touch-icon.png' %}"
 >
 
+
+{# ========================================================= #}
+{# GOOGLE VERIFICATION                                       #}
+{# ========================================================= #}
+
 {% if google_site_verification %}
     <meta
         name="google-site-verification"
@@ -147,8 +177,40 @@
     >
 {% endif %}
 
+
+{# ========================================================= #}
+{# ORGANIZATION STRUCTURED DATA                              #}
+{# ========================================================= #}
+
 <script type="application/ld+json">
 {{ organization_schema_json }}
 </script>
+
+
+{# ========================================================= #}
+{# WEBSITE / GOOGLE SITE NAME STRUCTURED DATA                #}
+{# Only output on the homepage                               #}
+{# ========================================================= #}
+
+{% if request.path == '/' %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://worldlinksecurity.co.tz/#website",
+    "url": "https://worldlinksecurity.co.tz/",
+    "name": "WorldLink Security Systems",
+    "alternateName": [
+        "WorldLink",
+        "WORLDLINK SECURITY SYSTEMS"
+    ]
+}
+</script>
+{% endif %}
+
+
+{# ========================================================= #}
+{# ANALYTICS                                                 #}
+{# ========================================================= #}
 
 {% include "partials/analytics.html" %}
