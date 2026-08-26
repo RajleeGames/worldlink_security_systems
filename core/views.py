@@ -4,6 +4,8 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect
 from django.views.decorators.http import require_POST
 
+from core.models import NewsletterSubscriber
+
 
 @require_POST
 def newsletter_subscribe(
@@ -25,44 +27,83 @@ def newsletter_subscribe(
         or "website"
     ).strip()
 
+    # Prevent values longer than the model field.
+    source = source[:40] or "website"
+
+    redirect_to = request.META.get(
+        "HTTP_REFERER",
+        "/",
+    )
+
     if not email:
         messages.error(
             request,
             "Please enter your email address.",
         )
+
         return redirect(
-            request.META.get(
-                "HTTP_REFERER",
-                "/",
-            )
+            redirect_to,
         )
 
     try:
         validate_email(
             email,
         )
+
     except Exception:
         messages.error(
             request,
             "Please enter a valid email address.",
         )
+
         return redirect(
-            request.META.get(
-                "HTTP_REFERER",
-                "/",
-            )
+            redirect_to,
         )
 
-    # Temporary safe behaviour until the newsletter model is added.
-    # The form will work without crashing the public website.
+    subscriber, created = (
+        NewsletterSubscriber.objects.get_or_create(
+            email=email,
+            defaults={
+                "source": source,
+                "is_active": True,
+            },
+        )
+    )
+
+    if created:
+        messages.success(
+            request,
+            "Thank you for subscribing.",
+        )
+
+        return redirect(
+            redirect_to,
+        )
+
+    changed = False
+
+    if not subscriber.is_active:
+        subscriber.is_active = True
+        changed = True
+
+    if source and subscriber.source != source:
+        subscriber.source = source
+        changed = True
+
+    if changed:
+        subscriber.save(
+            update_fields=[
+                "source",
+                "is_active",
+                "updated_at",
+            ]
+        )
+
     messages.success(
         request,
-        "Thank you. Your email has been received.",
+        "You're already subscribed. Thank you.",
     )
 
     return redirect(
-        request.META.get(
-            "HTTP_REFERER",
-            "/",
-        )
+        redirect_to,
     )

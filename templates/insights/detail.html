@@ -10,78 +10,98 @@
 {% endblock %}
 
 {% block extra_css %}
-<link
-    rel="stylesheet"
-    href="{% static 'css/pages/insights.css' %}"
->
+<link rel="stylesheet" href="{% static 'css/pages/insights.css' %}">
 {% endblock %}
 
 {% block content %}
-<article>
+<article class="insight-detail">
+
+    <!-- ==================================================
+         ARTICLE HERO
+         ================================================== -->
     <header class="insight-detail-hero">
-        <div class="container insight-detail-hero__inner">
-            {% if post.category %}
-                <span class="eyebrow">
-                    {{ post.category.name }}
-                </span>
-            {% endif %}
+        <canvas class="insight-detail-hero__network" data-insights-network aria-hidden="true"></canvas>
 
-            <h1>
-                {{ post.title }}
-            </h1>
+        <div class="container insight-detail-hero__grid">
+            <div class="insight-detail-hero__inner">
+                {% if post.category %}
+                <span class="eyebrow">{{ post.category.name }}</span>
+                {% endif %}
 
-            <p>
-                {{ post.excerpt }}
-            </p>
+                <h1>{{ post.title }}</h1>
 
-            <div class="insight-detail-meta">
-                <span>
-                    {{ post.author_name }}
-                </span>
+                <p>{{ post.excerpt }}</p>
 
-                <time datetime="{{ post.published_at|date:'Y-m-d' }}">
-                    {{ post.published_at|date:"d M Y" }}
-                </time>
+                <div class="insight-detail-meta">
+                    {% if post.author_name %}
+                    <span>{{ post.author_name }}</span>
+                    {% endif %}
 
-                <span>
-                    {{ post.estimated_reading_minutes }} min read
-                </span>
+                    <time datetime="{{ post.published_at|date:'Y-m-d' }}">
+                        {{ post.published_at|date:"d M Y" }}
+                    </time>
+
+                    {% if post.estimated_reading_minutes %}
+                    <span>{{ post.estimated_reading_minutes }} min read</span>
+                    {% endif %}
+                </div>
             </div>
+
+            <div class="insight-detail-hero__visual" aria-hidden="true"></div>
         </div>
     </header>
 
     {% if post.cover_image %}
-        <div class="container insight-detail-cover">
+    <div class="container insight-detail-cover">
+        <div class="insight-detail-cover__frame">
             <img
                 src="{{ post.cover_image.url }}"
                 alt="{{ post.cover_alt_text|default:post.title }}"
             >
         </div>
+    </div>
     {% endif %}
 
-    <section class="section">
+    <!-- ==================================================
+         ARTICLE CONTENT
+         ================================================== -->
+    <section class="section insight-detail-section">
         <div class="container insight-detail-layout">
             <div class="insight-detail-content prose">
                 {{ post.content|linebreaks }}
             </div>
 
             <aside class="insight-detail-aside">
-                <span>
-                    Need professional assistance?
-                </span>
+                <span>Professional assistance</span>
+                <h2>Discuss your project with WorldLink.</h2>
+                <p>
+                    Need help applying this guidance to a real security,
+                    networking or software requirement?
+                </p>
 
-                <h2>
-                    Discuss your project with WorldLink.
-                </h2>
-
-                <a
-                    class="button button--primary"
-                    href="{% url 'enquiries:contact' %}"
-                >
+                <a class="button button--primary" href="{% url 'enquiries:contact' %}">
                     Contact our team
                 </a>
             </aside>
         </div>
     </section>
+
+    <!-- ==================================================
+         BACK LINK
+         ================================================== -->
+    <section class="insight-detail-back">
+        <div class="container">
+            <a href="{% url 'insights:list' %}">
+                <span aria-hidden="true">←</span>
+                Back to all insights
+            </a>
+        </div>
+    </section>
+
 </article>
+{% endblock %}
+
+{% block extra_js %}
+{{ block.super }}
+<script src="{% static 'js/insights.js' %}" defer></script>
 {% endblock %}

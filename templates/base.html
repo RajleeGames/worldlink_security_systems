@@ -15,11 +15,10 @@
         {% endblock %}
     </title>
 
-    <!-- SEO, canonical URL, Open Graph, Twitter cards,
-         browser icons, structured data and analytics -->
+    <!-- SEO, canonical URL, social cards, icons and structured data -->
     {% include "partials/seo_head.html" %}
 
-    <!-- Enable JavaScript-specific loader styling -->
+    <!-- JS-aware styling without waiting for deferred scripts -->
     <script>
         document.documentElement.classList.add("js");
     </script>
@@ -27,6 +26,7 @@
 
     <!-- =====================================================
          GLOBAL STYLES
+         Keep this order. Page CSS loads after the global shell.
          ===================================================== -->
 
     <link
@@ -49,44 +49,42 @@
         href="{% static 'css/components.css' %}"
     >
 
+    <!-- Header, mobile navigation, WhatsApp and scroll progress -->
     <link
         rel="stylesheet"
         href="{% static 'css/site-ui.css' %}"
     >
 
-    <!-- Loader and search styles -->
+    <!-- Page loader and website search -->
     <link
         rel="stylesheet"
         href="{% static 'css/site-extras.css' %}"
     >
 
     {% block extra_css %}{% endblock %}
+    {% block extra_head %}{% endblock %}
 
 
     <!-- =====================================================
          GLOBAL JAVASCRIPT
-         ===================================================== -->
+         site-ui.js owns the navigation, WhatsApp, scroll progress
+         and the already-approved footer network animation.
 
-    <script
-        src="{% static 'js/app.js' %}"
-        defer
-    ></script>
+         site-extras.js owns only the loader and website search.
+         ===================================================== -->
 
     <script
         src="{% static 'js/site-ui.js' %}"
         defer
     ></script>
 
-    <!-- Loader, search and dropdown-hover functionality -->
     <script
         src="{% static 'js/site-extras.js' %}"
         defer
     ></script>
-
-    {% block extra_head %}{% endblock %}
 </head>
 
-<body>
+<body class="{% block body_class %}{% endblock %}">
 
     <!-- =====================================================
          WORLDLINK PAGE LOADER
@@ -96,9 +94,11 @@
         class="wl-page-loader"
         id="wl-page-loader"
         role="status"
+        aria-live="polite"
         aria-label="Loading WorldLink Security Systems"
     >
         <div class="wl-page-loader__content">
+
             {% if site_settings.logo %}
                 <img
                     src="{{ site_settings.logo.url }}"
@@ -120,12 +120,13 @@
             >
                 <span></span>
             </div>
+
         </div>
     </div>
 
 
     <!-- =====================================================
-         ACCESSIBILITY SKIP LINK
+         ACCESSIBILITY
          ===================================================== -->
 
     <a
@@ -137,14 +138,15 @@
 
 
     <!-- =====================================================
-         SITE HEADER
+         HEADER
          ===================================================== -->
 
     {% include "partials/header.html" %}
 
 
     <!-- =====================================================
-         SITE SEARCH OVERLAY
+         WEBSITE SEARCH
+         Existing partial remains unchanged.
          ===================================================== -->
 
     {% include "partials/site_search.html" %}
@@ -181,14 +183,15 @@
 
 
     <!-- =====================================================
-         SITE FOOTER
+         FOOTER
+         Keep your approved footer.html unchanged.
          ===================================================== -->
 
     {% include "partials/footer.html" %}
 
 
     <!-- =====================================================
-         WHATSAPP CHAT
+         WHATSAPP SUPPORT
          ===================================================== -->
 
     <aside
@@ -202,10 +205,13 @@
             role="dialog"
             aria-modal="false"
             aria-labelledby="whatsapp-panel-title"
+            aria-hidden="true"
             hidden
         >
             <header class="whatsapp-panel__header">
+
                 <div class="whatsapp-panel__identity">
+
                     <span class="whatsapp-panel__avatar">
                         {% if site_settings.logo %}
                             <img
@@ -229,9 +235,10 @@
                         </strong>
 
                         <span>
-                            Typically replies during working hours
+                            Security · Networking · Software
                         </span>
                     </div>
+
                 </div>
 
                 <button
@@ -248,23 +255,59 @@
                         <path d="M18 6 6 18"></path>
                     </svg>
                 </button>
+
             </header>
 
+
             <div class="whatsapp-panel__body">
+
+                <div class="whatsapp-panel__status">
+                    <span
+                        class="whatsapp-panel__status-dot"
+                        aria-hidden="true"
+                    ></span>
+
+                    <span>
+                        Usually replies during working hours
+                    </span>
+                </div>
+
+
                 <div class="whatsapp-message">
                     <span class="whatsapp-message__sender">
                         WorldLink
                     </span>
 
                     <p>
-                        Hello. Tell us which service you need and your
-                        project location. Our team will assist you.
+                        Hello. Tell us the service you need and your
+                        project location. We will guide the next step.
                     </p>
 
                     <small>
-                        Security · Networking · Software
+                        You can also choose a quick message below.
                     </small>
                 </div>
+
+
+                <div
+                    class="whatsapp-quick-actions"
+                    aria-label="Quick WhatsApp messages"
+                >
+                    <button
+                        type="button"
+                        data-whatsapp-template="Hello WorldLink, I would like a quotation. My project is located at "
+                    >
+                        Request quotation
+                    </button>
+
+                    <button
+                        type="button"
+                        data-whatsapp-template="Hello WorldLink, I need technical support for "
+                    >
+                        Technical support
+                    </button>
+                </div>
+
 
                 <form
                     class="whatsapp-form"
@@ -287,23 +330,33 @@
                         required
                     ></textarea>
 
-                    <button
-                        class="whatsapp-form__send"
-                        type="submit"
-                    >
-                        <span>
-                            Send on WhatsApp
-                        </span>
+                    <div class="whatsapp-form__footer">
 
-                        <img
-                            src="{% static 'images/icons/whatsapp.svg' %}"
-                            alt=""
-                            aria-hidden="true"
+                        <small>
+                            Opens securely in WhatsApp
+                        </small>
+
+                        <button
+                            class="whatsapp-form__send"
+                            type="submit"
                         >
-                    </button>
+                            <span>
+                                Send
+                            </span>
+
+                            <img
+                                src="{% static 'images/icons/whatsapp.svg' %}"
+                                alt=""
+                                aria-hidden="true"
+                            >
+                        </button>
+
+                    </div>
                 </form>
+
             </div>
         </div>
+
 
         <button
             class="whatsapp-toggle"
@@ -314,17 +367,36 @@
             aria-label="Chat with WorldLink on WhatsApp"
             title="Chat on WhatsApp"
         >
-            <img
-                src="{% static 'images/icons/whatsapp.svg' %}"
-                alt=""
+            <span
+                class="whatsapp-toggle__icon whatsapp-toggle__icon--whatsapp"
                 aria-hidden="true"
             >
+                <img
+                    src="{% static 'images/icons/whatsapp.svg' %}"
+                    alt=""
+                >
+            </span>
+
+            <span
+                class="whatsapp-toggle__icon whatsapp-toggle__icon--close"
+                aria-hidden="true"
+            >
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 6l12 12"></path>
+                    <path d="M18 6 6 18"></path>
+                </svg>
+            </span>
+
+            <span class="sr-only">
+                Open WhatsApp support
+            </span>
         </button>
     </aside>
 
 
     <!-- =====================================================
-         BACK TO TOP
+         SCROLL-PROGRESS / BACK TO TOP
+         Ring fills as the page is scrolled.
          ===================================================== -->
 
     <button
@@ -335,14 +407,39 @@
         title="Back to top"
     >
         <svg
-            viewBox="0 0 24 24"
+            class="back-to-top__ring"
+            viewBox="0 0 48 48"
             aria-hidden="true"
         >
-            <path d="m6 14 6-6 6 6"></path>
+            <circle
+                class="back-to-top__track"
+                cx="24"
+                cy="24"
+                r="20"
+                pathLength="100"
+            ></circle>
+
+            <circle
+                class="back-to-top__progress"
+                data-scroll-progress
+                cx="24"
+                cy="24"
+                r="20"
+                pathLength="100"
+            ></circle>
         </svg>
 
-        <span>
-            Top
+        <span
+            class="back-to-top__arrow"
+            aria-hidden="true"
+        >
+            <svg viewBox="0 0 24 24">
+                <path d="m6 14 6-6 6 6"></path>
+            </svg>
+        </span>
+
+        <span class="sr-only">
+            Back to top
         </span>
     </button>
 

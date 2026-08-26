@@ -1,4 +1,7 @@
-from django.core.validators import MaxValueValidator, MinValueValidator
+from django.core.validators import (
+    MaxValueValidator,
+    MinValueValidator,
+)
 from django.db import models
 
 
@@ -74,25 +77,23 @@ class SiteSettings(models.Model):
         upload_to="branding/",
         blank=True,
         null=True,
-    )  
-
-
+    )
 
     portal_login_image = models.ImageField(
-    upload_to="site/portal/",
-    blank=True,
-    null=True,
-    help_text=(
-        "Landscape image displayed on the right side "
-        "of the staff portal login page."
-    ),
-)
+        upload_to="site/portal/",
+        blank=True,
+        null=True,
+        help_text=(
+            "Landscape image displayed on the right side "
+            "of the staff portal login page."
+        ),
+    )
 
     portal_login_image_alt = models.CharField(
-       max_length=180,
-       blank=True,
-       default="WorldLink Security Systems operations",
-)
+        max_length=180,
+        blank=True,
+        default="WorldLink Security Systems operations",
+    )
 
     favicon = models.ImageField(
         upload_to="branding/",
@@ -197,6 +198,69 @@ class Partner(models.Model):
             "order",
             "name",
         ]
+
+    def __str__(self):
+        return self.name
+
+
+class Certification(models.Model):
+    name = models.CharField(
+        max_length=160,
+    )
+
+    issuer = models.CharField(
+        max_length=160,
+        blank=True,
+        help_text=(
+            "Example: Dahua Technology, Hikvision, MikroTik."
+        ),
+    )
+
+    badge = models.ImageField(
+        upload_to="certifications/",
+        help_text=(
+            "Upload a clean PNG, JPG or WebP certification "
+            "or partnership badge."
+        ),
+    )
+
+    alt_text = models.CharField(
+        max_length=180,
+        blank=True,
+        help_text=(
+            "Alternative description for the badge image."
+        ),
+    )
+
+    order = models.PositiveIntegerField(
+        default=0,
+    )
+
+    is_active = models.BooleanField(
+        default=True,
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True,
+    )
+
+    class Meta:
+        ordering = [
+            "order",
+            "name",
+        ]
+
+        verbose_name = (
+            "Certification / Partnership Badge"
+        )
+
+        verbose_name_plural = (
+            "Certification / Partnership Badges"
+        )
 
     def __str__(self):
         return self.name
@@ -361,6 +425,7 @@ class FAQ(models.Model):
             "order",
             "question",
         ]
+
         verbose_name = "FAQ"
         verbose_name_plural = "FAQs"
 

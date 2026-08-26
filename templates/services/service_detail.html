@@ -1,115 +1,633 @@
 {% extends "base.html" %}
-{% block title %}{{ service.seo_title|default:service.name }} | WorldLink{% endblock %}
-{% block meta_description %}{{ service.seo_description|default:service.short_description }}{% endblock %}
+{% load static %}
+
+{% block title %}
+{{ service.seo_title|default:service.name }} | WorldLink
+{% endblock %}
+
+{% block meta_description %}
+{{ service.seo_description|default:service.short_description }}
+{% endblock %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'css/pages/services.css' %}"
+>
+{% endblock %}
+
 {% block content %}
-<section class="detail-hero">
-    <div class="container detail-hero__grid">
-        <div>
-            <span class="eyebrow">{{ service.category.name|default:"WorldLink service" }}</span>
-            <h1>{{ service.name }}</h1>
-            <p>{{ service.short_description }}</p>
-            <a class="button button--primary" href="{% url 'enquiries:contact' %}">{{ service.primary_button_label }}</a>
-        </div>
-        <div class="detail-media">
-            {% if service.image %}
-                <img src="{{ service.image.url }}" alt="{{ service.name }}">
-            {% else %}
-                <div class="media-placeholder">WL / {{ service.name }}</div>
-            {% endif %}
-        </div>
-    </div>
-</section>
 
-<section class="section">
-    <div class="container content-grid">
-        <div><span class="eyebrow">Overview</span><h2>A solution planned around your site and operations.</h2></div>
-        <div class="prose">{{ service.overview|linebreaks }}</div>
-    </div>
-</section>
+<article class="service-detail">
 
-{% if service.included_points or service.benefit_points %}
-<section class="section section--soft">
-    <div class="container detail-columns">
-        {% if service.included_points %}
-            <article class="detail-list-panel">
-                <span class="eyebrow">What is included</span>
-                <h2>A complete implementation scope.</h2>
-                <ul class="check-list">
-                    {% for point in service.included_points %}<li>{{ point.text }}</li>{% endfor %}
-                </ul>
-            </article>
-        {% endif %}
-        {% if service.benefit_points %}
-            <article class="detail-list-panel">
-                <span class="eyebrow">Benefits</span>
-                <h2>Practical value after installation.</h2>
-                <ul class="check-list">
-                    {% for point in service.benefit_points %}<li>{{ point.text }}</li>{% endfor %}
-                </ul>
-            </article>
-        {% endif %}
-    </div>
-</section>
-{% endif %}
+    <!-- ======================================================
+         DETAIL HERO
+         ====================================================== -->
 
-{% if service.process_points %}
-<section class="section">
-    <div class="container">
-        <div class="section-heading section-heading--split">
-            <div><span class="eyebrow">Delivery process</span><h2>From requirement to supported handover.</h2></div>
-            <p>The exact process can change according to site conditions, project size, equipment availability and customer requirements.</p>
-        </div>
-        <div class="process-grid">
-            {% for point in service.process_points %}
-                <article><span>{{ forloop.counter|stringformat:"02d" }}</span><h3>{{ point.text }}</h3></article>
-            {% endfor %}
-        </div>
-    </div>
-</section>
-{% endif %}
+    <header
+        class="service-detail-hero"
+        aria-labelledby="service-detail-title"
+    >
+        <canvas
+            class="service-detail-hero__network"
+            data-services-network
+            aria-hidden="true"
+        ></canvas>
 
-{% if service.industry_points %}
-<section class="section section--dark">
-    <div class="container">
-        <div class="section-heading section-heading--light"><span class="eyebrow">Industries served</span><h2>Adapted to different operating environments.</h2></div>
-        <div class="tag-list">
-            {% for point in service.industry_points %}<span>{{ point.text }}</span>{% endfor %}
-        </div>
-    </div>
-</section>
-{% endif %}
+        <div class="container service-detail-hero__grid">
 
-{% if service.images.all %}
-<section class="section">
-    <div class="container">
-        <div class="section-heading"><span class="eyebrow">Project gallery</span><h2>Real installations and system details.</h2></div>
-        <div class="media-gallery">
-            {% for item in service.images.all %}
-                <figure>
-                    <img src="{{ item.image.url }}" alt="{{ item.alt_text|default:item.title|default:service.name }}">
-                    {% if item.title %}<figcaption>{{ item.title }}</figcaption>{% endif %}
-                </figure>
-            {% endfor %}
-        </div>
-    </div>
-</section>
-{% endif %}
+            <div class="service-detail-hero__content">
 
-{% if related_services %}
-<section class="section section--soft">
-    <div class="container">
-        <div class="section-heading"><span class="eyebrow">Related services</span><h2>Build a more complete solution.</h2></div>
-        <div class="service-grid">
-            {% for item in related_services %}
-                <article class="service-card">
-                    <div class="icon-box">{% include "partials/icon.html" with name=item.icon %}</div>
-                    <h3>{{ item.name }}</h3>
-                    <p>{{ item.short_description }}</p>
-                    <a class="text-link" href="{{ item.get_absolute_url }}">View service <span>→</span></a>
-                </article>
-            {% endfor %}
+                <a
+                    class="service-detail-hero__back"
+                    href="{% url 'services:list' %}"
+                >
+                    <span aria-hidden="true">←</span>
+                    All services
+                </a>
+
+                <span class="services-eyebrow">
+                    {{ service.category.name|default:"WorldLink service" }}
+                </span>
+
+                <h1 id="service-detail-title">
+                    {{ service.name }}
+                </h1>
+
+                <p>
+                    {{ service.short_description }}
+                </p>
+
+                <div class="service-detail-hero__actions">
+
+                    <a
+                        class="services-button services-button--dark"
+                        href="{% url 'enquiries:contact' %}"
+                    >
+                        {{ service.primary_button_label|default:"Request a quotation" }}
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <a
+                        class="services-button services-button--outline"
+                        href="#service-overview"
+                    >
+                        Explore details
+                    </a>
+
+                </div>
+
+
+                <div class="service-detail-hero__facts">
+
+                    <div>
+                        <strong>
+                            Site focused
+                        </strong>
+
+                        <span>
+                            Recommendations based on the real environment.
+                        </span>
+                    </div>
+
+                    <div>
+                        <strong>
+                            Supported
+                        </strong>
+
+                        <span>
+                            Testing, guidance and after-installation assistance.
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="service-detail-hero__media">
+
+                {% if service.image %}
+
+                    <img
+                        src="{{ service.image.url }}"
+                        alt="{{ service.name }}"
+                        fetchpriority="high"
+                    >
+
+                {% else %}
+
+                    <div class="service-detail-hero__placeholder">
+                        <span>
+                            WORLDLINK
+                        </span>
+
+                        <strong>
+                            {{ service.name }}
+                        </strong>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
         </div>
-    </div>
-</section>
-{% endif %}
+
+
+        <div class="container service-detail-quickbar">
+
+            <div>
+                <span>
+                    WorldLink service
+                </span>
+
+                <strong>
+                    Planned around the requirement.
+                </strong>
+            </div>
+
+            <div>
+                <span>
+                    Assessment
+                </span>
+
+                <small>
+                    Site and operational review
+                </small>
+            </div>
+
+            <div>
+                <span>
+                    Implementation
+                </span>
+
+                <small>
+                    Installation and configuration
+                </small>
+            </div>
+
+            <div>
+                <span>
+                    Handover
+                </span>
+
+                <small>
+                    Testing, training and support
+                </small>
+            </div>
+
+            <a href="{% url 'enquiries:contact' %}">
+                Discuss this service
+                <span aria-hidden="true">→</span>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================================
+         OVERVIEW
+         ====================================================== -->
+
+    <section
+        class="service-detail-section"
+        id="service-overview"
+    >
+        <div class="container service-detail-overview">
+
+            <div class="service-detail-overview__heading">
+                <span class="services-section-label">
+                    Overview
+                </span>
+
+                <h2>
+                    A solution planned around your site and operations.
+                </h2>
+            </div>
+
+            <div class="service-detail-copy">
+                {{ service.overview|linebreaks }}
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ======================================================
+         INCLUDED + BENEFITS
+         ====================================================== -->
+
+    {% if service.included_points or service.benefit_points %}
+
+        <section class="service-detail-section service-detail-section--soft">
+
+            <div class="container service-detail-columns">
+
+                {% if service.included_points %}
+
+                    <article class="service-detail-list">
+
+                        <span class="services-section-label">
+                            What is included
+                        </span>
+
+                        <h2>
+                            A complete implementation scope.
+                        </h2>
+
+                        <ul>
+                            {% for point in service.included_points %}
+                                <li>
+                                    <span aria-hidden="true">✓</span>
+                                    <p>{{ point.text }}</p>
+                                </li>
+                            {% endfor %}
+                        </ul>
+
+                    </article>
+
+                {% endif %}
+
+
+                {% if service.benefit_points %}
+
+                    <article class="service-detail-list">
+
+                        <span class="services-section-label">
+                            Benefits
+                        </span>
+
+                        <h2>
+                            Practical value after installation.
+                        </h2>
+
+                        <ul>
+                            {% for point in service.benefit_points %}
+                                <li>
+                                    <span aria-hidden="true">✓</span>
+                                    <p>{{ point.text }}</p>
+                                </li>
+                            {% endfor %}
+                        </ul>
+
+                    </article>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- ======================================================
+         PROCESS
+         ====================================================== -->
+
+    {% if service.process_points %}
+
+        <section class="service-detail-section">
+            <div class="container">
+
+                <div class="service-detail-heading">
+
+                    <div>
+                        <span class="services-section-label">
+                            Delivery process
+                        </span>
+
+                        <h2>
+                            From requirement to supported handover.
+                        </h2>
+                    </div>
+
+                    <p>
+                        The exact process can change according to site
+                        conditions, project size, equipment availability
+                        and customer requirements.
+                    </p>
+
+                </div>
+
+
+                <div class="service-process-grid">
+
+                    {% for point in service.process_points %}
+
+                        <article>
+                            <span>
+                                {{ forloop.counter|stringformat:"02d" }}
+                            </span>
+
+                            <h3>
+                                {{ point.text }}
+                            </h3>
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+        </section>
+
+    {% endif %}
+
+
+    <!-- ======================================================
+         INDUSTRIES
+         ====================================================== -->
+
+    {% if service.industry_points %}
+
+        <section class="service-detail-industries">
+            <div class="container">
+
+                <div class="service-detail-industries__heading">
+
+                    <div>
+                        <span class="services-section-label">
+                            Industries served
+                        </span>
+
+                        <h2>
+                            Adapted to different operating environments.
+                        </h2>
+                    </div>
+
+                    <p>
+                        Requirements differ by environment, so each
+                        installation or system is adjusted to the site,
+                        users and operating conditions.
+                    </p>
+
+                </div>
+
+
+                <div class="service-industry-list">
+
+                    {% for point in service.industry_points %}
+                        <span>
+                            {{ point.text }}
+                        </span>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+        </section>
+
+    {% endif %}
+
+
+    <!-- ======================================================
+         GALLERY
+         ====================================================== -->
+
+    {% if service.images.all %}
+
+        <section class="service-detail-section">
+            <div class="container">
+
+                <div class="service-detail-heading">
+
+                    <div>
+                        <span class="services-section-label">
+                            Project gallery
+                        </span>
+
+                        <h2>
+                            Real installations and system details.
+                        </h2>
+                    </div>
+
+                    <p>
+                        Selected views from WorldLink installation
+                        and implementation work.
+                    </p>
+
+                </div>
+
+
+                <div class="service-gallery">
+
+                    {% for item in service.images.all %}
+
+                        <figure>
+
+                            <button
+                                class="service-gallery__button"
+                                type="button"
+                                data-service-gallery-image="{{ item.image.url }}"
+                                data-service-gallery-alt="{{ item.alt_text|default:item.title|default:service.name }}"
+                                aria-label="Open image{% if item.title %}: {{ item.title }}{% endif %}"
+                            >
+                                <img
+                                    src="{{ item.image.url }}"
+                                    alt="{{ item.alt_text|default:item.title|default:service.name }}"
+                                    loading="lazy"
+                                >
+                            </button>
+
+                            {% if item.title %}
+                                <figcaption>
+                                    {{ item.title }}
+                                </figcaption>
+                            {% endif %}
+
+                        </figure>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <div
+            class="service-lightbox"
+            data-service-lightbox
+            hidden
+            aria-hidden="true"
+        >
+            <button
+                class="service-lightbox__backdrop"
+                type="button"
+                data-service-lightbox-close
+                aria-label="Close image"
+            ></button>
+
+            <div
+                class="service-lightbox__dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Service image preview"
+            >
+                <img
+                    data-service-lightbox-image
+                    src=""
+                    alt=""
+                >
+
+                <button
+                    class="service-lightbox__close"
+                    type="button"
+                    data-service-lightbox-close
+                    aria-label="Close image"
+                >
+                    ×
+                </button>
+            </div>
+        </div>
+
+    {% endif %}
+
+
+    <!-- ======================================================
+         RELATED SERVICES
+         ====================================================== -->
+
+    {% if related_services %}
+
+        <section class="service-related">
+
+            <div class="container">
+
+                <div class="service-related__heading">
+
+                    <div>
+                        <span class="services-section-label">
+                            Related services
+                        </span>
+
+                        <h2>
+                            Build a more complete solution.
+                        </h2>
+                    </div>
+
+                    <p>
+                        Combine related WorldLink capabilities where
+                        the project needs security, infrastructure,
+                        automation or software to work together.
+                    </p>
+
+                </div>
+
+
+                <div class="services-grid services-grid--related">
+
+                    {% for item in related_services %}
+
+                        <article class="services-card">
+
+                            <div class="services-card__top">
+
+                                <div class="services-card__icon">
+                                    {% include "partials/icon.html" with name=item.icon %}
+                                </div>
+
+                                <span class="services-card__index">
+                                    {{ forloop.counter|stringformat:"02d" }}
+                                </span>
+
+                            </div>
+
+                            <div class="services-card__body">
+
+                                <span class="services-card__category">
+                                    {{ item.category.name|default:"WorldLink service" }}
+                                </span>
+
+                                <h3>
+                                    <a href="{{ item.get_absolute_url }}">
+                                        {{ item.name }}
+                                    </a>
+                                </h3>
+
+                                <p>
+                                    {{ item.short_description|truncatewords:24 }}
+                                </p>
+
+                                <a
+                                    class="services-card__link"
+                                    href="{{ item.get_absolute_url }}"
+                                >
+                                    View service
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M5 12h14"></path>
+                                        <path d="m13 6 6 6-6 6"></path>
+                                    </svg>
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- ======================================================
+         FINAL CTA
+         ====================================================== -->
+
+    <section class="services-cta">
+        <div class="container">
+
+            <div class="services-cta__panel">
+
+                <div>
+                    <span class="services-section-label">
+                        Need {{ service.name }}?
+                    </span>
+
+                    <h2>
+                        Let us assess the requirement and recommend the right approach.
+                    </h2>
+
+                    <p>
+                        Tell us the location, project requirement
+                        and expected outcome.
+                    </p>
+                </div>
+
+                <a
+                    class="services-button services-button--light"
+                    href="{% url 'enquiries:contact' %}"
+                >
+                    {{ service.primary_button_label|default:"Contact WorldLink" }}
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+</article>
+
+{% endblock %}
+
+
+{% block extra_js %}
+{{ block.super }}
+
+<script
+    src="{% static 'js/services.js' %}"
+    defer
+></script>
 {% endblock %}

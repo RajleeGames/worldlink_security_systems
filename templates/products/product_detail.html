@@ -1,135 +1,582 @@
 {% extends "base.html" %}
-{% block title %}{{ product.seo_title|default:product.name }} | WorldLink{% endblock %}
-{% block meta_description %}{{ product.seo_description|default:product.short_description }}{% endblock %}
+{% load static %}
+
+{% block title %}
+{{ product.seo_title|default:product.name }} | WorldLink
+{% endblock %}
+
+{% block meta_description %}
+{{ product.seo_description|default:product.short_description }}
+{% endblock %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'css/pages/products.css' %}"
+>
+{% endblock %}
+
 {% block content %}
-<section class="detail-hero detail-hero--product">
-    <div class="container detail-hero__grid">
-        <div>
-            <span class="eyebrow">{{ product.category.name|default:product.eyebrow|default:"WorldLink software" }}</span>
-            <h1>{{ product.name }}</h1>
-            <p>{{ product.short_description }}</p>
-            <div class="hero-actions">
-                <a class="button button--primary" href="{% url 'enquiries:contact' %}">{{ product.primary_button_label }}</a>
-                {% if product.demo_url %}
-                    <a class="button button--secondary" href="{{ product.demo_url }}" target="_blank" rel="noopener">Open demo</a>
-                {% elif product.secondary_button_url %}
-                    <a class="button button--secondary" href="{{ product.secondary_button_url }}">{{ product.secondary_button_label }}</a>
+
+<article class="software-detail">
+
+    <!-- ======================================================
+         PRODUCT HERO
+         ====================================================== -->
+
+    <header
+        class="software-detail-hero"
+        aria-labelledby="software-detail-title"
+    >
+        <canvas
+            class="software-detail-hero__network"
+            data-software-network
+            aria-hidden="true"
+        ></canvas>
+
+        <div class="container software-detail-hero__grid">
+
+            <div class="software-detail-hero__content">
+
+                <a
+                    class="software-detail-hero__back"
+                    href="{% url 'products:list' %}"
+                >
+                    <span aria-hidden="true">←</span>
+                    Software products
+                </a>
+
+                <span class="software-eyebrow">
+                    {{ product.category.name|default:product.eyebrow|default:"WorldLink software" }}
+                </span>
+
+                <h1 id="software-detail-title">
+                    {{ product.name }}
+                </h1>
+
+                <p>
+                    {{ product.short_description }}
+                </p>
+
+                <div class="software-detail-hero__actions">
+
+                    <a
+                        class="software-button software-button--dark"
+                        href="{% url 'enquiries:contact' %}"
+                    >
+                        {{ product.primary_button_label|default:"Discuss this product" }}
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    {% if product.demo_url %}
+                        <a
+                            class="software-button software-button--outline"
+                            href="{{ product.demo_url }}"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            Open demo
+                        </a>
+
+                    {% elif product.secondary_button_url %}
+                        <a
+                            class="software-button software-button--outline"
+                            href="{{ product.secondary_button_url }}"
+                        >
+                            {{ product.secondary_button_label|default:"Learn more" }}
+                        </a>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="software-detail-hero__facts">
+
+                    <div>
+                        <strong>
+                            Practical setup
+                        </strong>
+
+                        <span>
+                            Configured around actual users and workflows.
+                        </span>
+                    </div>
+
+                    <div>
+                        <strong>
+                            Ongoing support
+                        </strong>
+
+                        <span>
+                            Deployment, guidance and technical assistance.
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="software-detail-hero__media">
+
+                {% if product.hero_image %}
+
+                    <img
+                        src="{{ product.hero_image.url }}"
+                        alt="{{ product.name }}"
+                        fetchpriority="high"
+                    >
+
+                {% elif product.screenshot %}
+
+                    <img
+                        src="{{ product.screenshot.url }}"
+                        alt="{{ product.name }} interface"
+                        fetchpriority="high"
+                    >
+
+                {% else %}
+
+                    <div
+                        class="software-preview software-preview--detail"
+                        aria-hidden="true"
+                    >
+                        <div class="software-preview__sidebar">
+                            <span class="software-preview__logo"></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div class="software-preview__workspace">
+                            <div class="software-preview__topbar">
+                                <span></span>
+
+                                <div>
+                                    <i></i>
+                                    <i></i>
+                                </div>
+                            </div>
+
+                            <div class="software-preview__title">
+                                <span></span>
+                                <small></small>
+                            </div>
+
+                            <div class="software-preview__stats">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <div class="software-preview__table">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+
                 {% endif %}
+
             </div>
         </div>
 
-        <div class="detail-media product-detail-screen">
-            {% if product.hero_image %}
-                <img src="{{ product.hero_image.url }}" alt="{{ product.name }}">
-            {% elif product.screenshot %}
-                <img src="{{ product.screenshot.url }}" alt="{{ product.name }} interface">
-            {% else %}
-                <div class="product-screen product-screen--large">
-                    <div class="screen-sidebar"></div>
-                    <div class="screen-content"><span></span><span></span><span></span></div>
+
+        <div class="container software-detail-quickbar">
+
+            <div>
+                <span>
+                    WorldLink Software
+                </span>
+
+                <strong>
+                    Built for real operations.
+                </strong>
+            </div>
+
+            <div>
+                <span>
+                    Workflow
+                </span>
+
+                <small>
+                    Designed around daily tasks
+                </small>
+            </div>
+
+            <div>
+                <span>
+                    Deployment
+                </span>
+
+                <small>
+                    Configuration and training
+                </small>
+            </div>
+
+            <div>
+                <span>
+                    Support
+                </span>
+
+                <small>
+                    Help after implementation
+                </small>
+            </div>
+
+            <a href="{% url 'enquiries:contact' %}">
+                Request setup
+                <span aria-hidden="true">→</span>
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- ======================================================
+         OVERVIEW
+         ====================================================== -->
+
+    <section class="software-detail-section">
+        <div class="container software-detail-overview">
+
+            <div class="software-detail-overview__heading">
+                <span class="software-section-label">
+                    Product overview
+                </span>
+
+                <h2>
+                    Software shaped around the way your team works.
+                </h2>
+            </div>
+
+            <div class="software-detail-copy">
+                {{ product.overview|linebreaks }}
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ======================================================
+         BEST FOR + VALUE
+         ====================================================== -->
+
+    {% if product.target_points or product.benefit_points %}
+
+        <section class="software-detail-section software-detail-section--soft">
+            <div class="container software-detail-columns">
+
+                {% if product.target_points %}
+
+                    <article class="software-detail-list">
+                        <span class="software-section-label">
+                            Best for
+                        </span>
+
+                        <h2>
+                            Organisations this product can support.
+                        </h2>
+
+                        <ul>
+                            {% for point in product.target_points %}
+                                <li>
+                                    <span aria-hidden="true">✓</span>
+                                    <p>{{ point.text }}</p>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </article>
+
+                {% endif %}
+
+
+                {% if product.benefit_points %}
+
+                    <article class="software-detail-list">
+                        <span class="software-section-label">
+                            Business value
+                        </span>
+
+                        <h2>
+                            Designed to make operations clearer.
+                        </h2>
+
+                        <ul>
+                            {% for point in product.benefit_points %}
+                                <li>
+                                    <span aria-hidden="true">✓</span>
+                                    <p>{{ point.text }}</p>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </article>
+
+                {% endif %}
+
+            </div>
+        </section>
+
+    {% endif %}
+
+
+    <!-- ======================================================
+         FEATURES
+         ====================================================== -->
+
+    {% if product.feature_points %}
+
+        <section class="software-detail-section">
+            <div class="container">
+
+                <div class="software-detail-heading">
+                    <div>
+                        <span class="software-section-label">
+                            Main features
+                        </span>
+
+                        <h2>
+                            Important functions in one connected platform.
+                        </h2>
+                    </div>
+
+                    <p>
+                        Final modules and access levels are configured
+                        according to the selected product edition and
+                        customer requirements.
+                    </p>
                 </div>
-            {% endif %}
+
+
+                <div class="software-feature-grid">
+
+                    {% for point in product.feature_points %}
+
+                        <article>
+                            <span>
+                                {{ forloop.counter|stringformat:"02d" }}
+                            </span>
+
+                            <p>
+                                {{ point.text }}
+                            </p>
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+            </div>
+        </section>
+
+    {% endif %}
+
+
+    <!-- ======================================================
+         DEPLOYMENT + SUPPORT
+         ====================================================== -->
+
+    {% if product.deployment_points or product.support_information %}
+
+        <section class="software-detail-support">
+            <div class="container software-detail-columns">
+
+                {% if product.deployment_points %}
+
+                    <article class="software-detail-list software-detail-list--dark">
+                        <span class="software-section-label">
+                            Deployment options
+                        </span>
+
+                        <h2>
+                            Configured for the operating environment.
+                        </h2>
+
+                        <ul>
+                            {% for point in product.deployment_points %}
+                                <li>
+                                    <span aria-hidden="true">✓</span>
+                                    <p>{{ point.text }}</p>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </article>
+
+                {% endif %}
+
+
+                {% if product.support_information %}
+
+                    <article class="software-detail-support__copy">
+                        <span class="software-section-label">
+                            Implementation and support
+                        </span>
+
+                        <h2>
+                            Support beyond the installation day.
+                        </h2>
+
+                        <div>
+                            {{ product.support_information|linebreaks }}
+                        </div>
+                    </article>
+
+                {% endif %}
+
+            </div>
+        </section>
+
+    {% endif %}
+
+
+    <!-- ======================================================
+         GALLERY
+         ====================================================== -->
+
+    {% if product.images.all %}
+
+        <section class="software-detail-section">
+            <div class="container">
+
+                <div class="software-detail-heading">
+                    <div>
+                        <span class="software-section-label">
+                            Product gallery
+                        </span>
+
+                        <h2>
+                            Interface and implementation views.
+                        </h2>
+                    </div>
+
+                    <p>
+                        Selected screens and implementation views
+                        from the product.
+                    </p>
+                </div>
+
+
+                <div class="software-gallery">
+
+                    {% for item in product.images.all %}
+
+                        <figure>
+                            <button
+                                class="software-gallery__button"
+                                type="button"
+                                data-product-gallery-image="{{ item.image.url }}"
+                                data-product-gallery-alt="{{ item.alt_text|default:item.title|default:product.name }}"
+                                aria-label="Open image{% if item.title %}: {{ item.title }}{% endif %}"
+                            >
+                                <img
+                                    src="{{ item.image.url }}"
+                                    alt="{{ item.alt_text|default:item.title|default:product.name }}"
+                                    loading="lazy"
+                                >
+                            </button>
+
+                            {% if item.title %}
+                                <figcaption>
+                                    {{ item.title }}
+                                </figcaption>
+                            {% endif %}
+                        </figure>
+
+                    {% endfor %}
+
+                </div>
+            </div>
+        </section>
+
+
+        <div
+            class="software-lightbox"
+            data-product-lightbox
+            hidden
+            aria-hidden="true"
+        >
+            <button
+                class="software-lightbox__backdrop"
+                type="button"
+                data-product-lightbox-close
+                aria-label="Close image"
+            ></button>
+
+            <div
+                class="software-lightbox__dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Product image preview"
+            >
+                <img
+                    data-product-lightbox-image
+                    src=""
+                    alt=""
+                >
+
+                <button
+                    class="software-lightbox__close"
+                    type="button"
+                    data-product-lightbox-close
+                    aria-label="Close image"
+                >
+                    ×
+                </button>
+            </div>
         </div>
-    </div>
-</section>
 
-<section class="section">
-    <div class="container content-grid">
-        <div>
-            <span class="eyebrow">Product overview</span>
-            <h2>Software shaped around the way your team works.</h2>
+    {% endif %}
+
+
+    <!-- ======================================================
+         CTA
+         ====================================================== -->
+
+    <section class="software-detail-cta">
+        <div class="container">
+
+            <div class="software-detail-cta__panel">
+
+                <div>
+                    <span class="software-section-label">
+                        Explore {{ product.name }}
+                    </span>
+
+                    <h2>
+                        Discuss the right setup for your organisation.
+                    </h2>
+
+                    <p>
+                        Tell us how your team works and what you need
+                        to manage. We can help define the right product,
+                        modules and deployment approach.
+                    </p>
+                </div>
+
+                <a
+                    class="software-button software-button--light"
+                    href="{% url 'enquiries:contact' %}"
+                >
+                    {{ product.primary_button_label|default:"Contact our team" }}
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
         </div>
-        <div class="prose">{{ product.overview|linebreaks }}</div>
-    </div>
-</section>
+    </section>
 
-{% if product.target_points or product.benefit_points %}
-<section class="section section--soft">
-    <div class="container detail-columns">
-        {% if product.target_points %}
-            <article class="detail-list-panel">
-                <span class="eyebrow">Best for</span>
-                <h2>Organisations this product can support.</h2>
-                <ul class="check-list">
-                    {% for point in product.target_points %}<li>{{ point.text }}</li>{% endfor %}
-                </ul>
-            </article>
-        {% endif %}
+</article>
 
-        {% if product.benefit_points %}
-            <article class="detail-list-panel">
-                <span class="eyebrow">Business value</span>
-                <h2>Designed to make operations clearer.</h2>
-                <ul class="check-list">
-                    {% for point in product.benefit_points %}<li>{{ point.text }}</li>{% endfor %}
-                </ul>
-            </article>
-        {% endif %}
-    </div>
-</section>
-{% endif %}
+{% endblock %}
 
-{% if product.feature_points %}
-<section class="section">
-    <div class="container">
-        <div class="section-heading section-heading--split">
-            <div><span class="eyebrow">Main features</span><h2>Important functions in one connected platform.</h2></div>
-            <p>Final modules and access levels are configured according to the selected product edition and customer requirements.</p>
-        </div>
-        <div class="feature-point-grid">
-            {% for point in product.feature_points %}
-                <article><span>{{ forloop.counter|stringformat:"02d" }}</span><p>{{ point.text }}</p></article>
-            {% endfor %}
-        </div>
-    </div>
-</section>
-{% endif %}
 
-{% if product.deployment_points or product.support_information %}
-<section class="section section--dark">
-    <div class="container detail-columns detail-columns--dark">
-        {% if product.deployment_points %}
-            <article class="detail-list-panel">
-                <span class="eyebrow">Deployment options</span>
-                <h2>Configured for the operating environment.</h2>
-                <ul class="check-list check-list--light">
-                    {% for point in product.deployment_points %}<li>{{ point.text }}</li>{% endfor %}
-                </ul>
-            </article>
-        {% endif %}
-        {% if product.support_information %}
-            <article class="detail-list-panel">
-                <span class="eyebrow">Implementation and support</span>
-                <h2>Support beyond the installation day.</h2>
-                <div class="prose prose--light">{{ product.support_information|linebreaks }}</div>
-            </article>
-        {% endif %}
-    </div>
-</section>
-{% endif %}
+{% block extra_js %}
+{{ block.super }}
 
-{% if product.images.all %}
-<section class="section">
-    <div class="container">
-        <div class="section-heading"><span class="eyebrow">Product gallery</span><h2>Interface and implementation views.</h2></div>
-        <div class="media-gallery">
-            {% for item in product.images.all %}
-                <figure>
-                    <img src="{{ item.image.url }}" alt="{{ item.alt_text|default:item.title|default:product.name }}">
-                    {% if item.title %}<figcaption>{{ item.title }}</figcaption>{% endif %}
-                </figure>
-            {% endfor %}
-        </div>
-    </div>
-</section>
-{% endif %}
-
-<section class="cta-section">
-    <div class="container cta-panel">
-        <div><span class="eyebrow">Explore {{ product.name }}</span><h2>Discuss the right setup for your organisation.</h2></div>
-        <div class="cta-panel__actions">
-            <a class="button button--light" href="{% url 'enquiries:contact' %}">{{ product.primary_button_label }}</a>
-        </div>
-    </div>
-</section>
+<script
+    src="{% static 'js/products.js' %}"
+    defer
+></script>
 {% endblock %}

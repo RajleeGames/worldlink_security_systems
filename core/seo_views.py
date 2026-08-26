@@ -327,7 +327,7 @@ def image_sitemap_xml(request):
         _absolute_url(
             request,
             static(
-                "seo/og-default.jpg"
+                "seo/og-default.png"
             ),
         )
     )

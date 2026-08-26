@@ -1,6 +1,7 @@
 from django.contrib import admin
 
 from .models import (
+    Certification,
     FAQ,
     NewsletterSubscriber,
     Partner,
@@ -63,10 +64,17 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ),
     )
 
-    def has_add_permission(self, request):
+    def has_add_permission(
+        self,
+        request,
+    ):
         return not SiteSettings.objects.exists()
 
-    def has_delete_permission(self, request, obj=None):
+    def has_delete_permission(
+        self,
+        request,
+        obj=None,
+    ):
         return False
 
 
@@ -100,6 +108,74 @@ class PartnerAdmin(admin.ModelAdmin):
     ordering = (
         "order",
         "name",
+    )
+
+
+@admin.register(Certification)
+class CertificationAdmin(admin.ModelAdmin):
+    list_display = (
+        "name",
+        "issuer",
+        "order",
+        "is_active",
+        "updated_at",
+    )
+
+    list_filter = (
+        "is_active",
+    )
+
+    list_editable = (
+        "order",
+        "is_active",
+    )
+
+    search_fields = (
+        "name",
+        "issuer",
+        "alt_text",
+    )
+
+    readonly_fields = (
+        "created_at",
+        "updated_at",
+    )
+
+    ordering = (
+        "order",
+        "name",
+    )
+
+    fieldsets = (
+        (
+            "Certification",
+            {
+                "fields": (
+                    "name",
+                    "issuer",
+                    "badge",
+                    "alt_text",
+                )
+            },
+        ),
+        (
+            "Display",
+            {
+                "fields": (
+                    "order",
+                    "is_active",
+                )
+            },
+        ),
+        (
+            "System information",
+            {
+                "fields": (
+                    "created_at",
+                    "updated_at",
+                )
+            },
+        ),
     )
 
 
@@ -175,6 +251,11 @@ class TestimonialAdmin(admin.ModelAdmin):
         "created_at",
     )
 
+    ordering = (
+        "order",
+        "-created_at",
+    )
+
 
 @admin.register(FAQ)
 class FAQAdmin(admin.ModelAdmin):
@@ -235,4 +316,8 @@ class NewsletterSubscriberAdmin(admin.ModelAdmin):
     readonly_fields = (
         "subscribed_at",
         "updated_at",
+    )
+
+    ordering = (
+        "-subscribed_at",
     )

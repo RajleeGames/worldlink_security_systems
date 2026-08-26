@@ -1,21 +1,1459 @@
 {% extends "base.html" %}
-{% block title %}Privacy Policy | WorldLink Security Systems{% endblock %}
+{% load static %}
+
+{% block title %}
+Privacy Policy | WorldLink Security Systems
+{% endblock %}
+
+{% block meta_description %}
+Privacy Policy for WorldLink Security Systems covering website enquiries,
+security-system projects, software services, CCTV and biometric support,
+data sharing, retention, security and data-subject rights.
+{% endblock %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'css/pages/privacy.css' %}"
+>
+{% endblock %}
+
 {% block content %}
-<section class="page-hero page-hero--compact">
-    <div class="container page-hero__inner">
-        <span class="eyebrow">Legal</span>
-        <h1>Privacy policy</h1>
-        <p>This starter text should be reviewed and replaced with your final company privacy policy before launch.</p>
+
+<!-- ======================================================
+     PRIVACY HERO
+     ====================================================== -->
+
+<section
+    class="privacy-hero"
+    aria-labelledby="privacy-hero-title"
+>
+    <canvas
+        class="privacy-hero__network"
+        data-privacy-network
+        aria-hidden="true"
+    ></canvas>
+
+    <div class="container privacy-hero__grid">
+
+        <div class="privacy-hero__content">
+
+            <span class="privacy-eyebrow">
+                Privacy & Data Protection
+            </span>
+
+            <h1 id="privacy-hero-title">
+                Privacy
+                <span>policy.</span>
+            </h1>
+
+            <p>
+                WorldLink Security Systems is committed to handling
+                personal data responsibly, securely and transparently.
+                This policy explains how we collect, use, store,
+                disclose and protect personal data when you interact
+                with our website, request a quotation, purchase our
+                services or receive technical support.
+            </p>
+
+            <div class="privacy-hero__meta">
+
+                <div>
+                    <span>
+                        Effective date
+                    </span>
+
+                    <strong>
+                        26 August 2026
+                    </strong>
+                </div>
+
+                <div>
+                    <span>
+                        Applies to
+                    </span>
+
+                    <strong>
+                        Website, customers & service enquiries
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div
+            class="privacy-hero__visual"
+            aria-hidden="true"
+        ></div>
+
     </div>
-</section>
-<section class="section">
-    <div class="container prose prose--narrow">
-        <h2>Information we collect</h2>
-        <p>We may collect contact and project information that you submit through our enquiry forms so we can respond to your request.</p>
-        <h2>How we use information</h2>
-        <p>Information is used to communicate with you, prepare proposals, provide services and improve our customer support.</p>
-        <h2>Contact</h2>
-        <p>Questions about this policy can be sent to {{ site_settings.email }}.</p>
+
+
+    <div class="container privacy-hero__quickbar">
+
+        <div>
+            <span>01</span>
+
+            <div>
+                <strong>
+                    Transparency
+                </strong>
+
+                <small>
+                    We explain why personal data is collected.
+                </small>
+            </div>
+        </div>
+
+        <div>
+            <span>02</span>
+
+            <div>
+                <strong>
+                    Protection
+                </strong>
+
+                <small>
+                    We apply safeguards appropriate to the data and risk.
+                </small>
+            </div>
+        </div>
+
+        <div>
+            <span>03</span>
+
+            <div>
+                <strong>
+                    Your rights
+                </strong>
+
+                <small>
+                    You may exercise rights provided by applicable law.
+                </small>
+            </div>
+        </div>
+
     </div>
+
 </section>
+
+
+<!-- ======================================================
+     POLICY CONTENT
+     ====================================================== -->
+
+<section class="privacy-content">
+
+    <div class="container privacy-layout">
+
+        <!-- ==================================================
+             SIDEBAR
+             ================================================== -->
+
+        <aside class="privacy-sidebar">
+
+            <span class="privacy-section-label">
+                On this page
+            </span>
+
+            <nav
+                class="privacy-nav"
+                aria-label="Privacy policy sections"
+            >
+                <a href="#introduction">
+                    <span>01</span>
+                    Introduction
+                </a>
+
+                <a href="#controller">
+                    <span>02</span>
+                    Who controls your data
+                </a>
+
+                <a href="#principles">
+                    <span>03</span>
+                    Data-protection principles
+                </a>
+
+                <a href="#information-collected">
+                    <span>04</span>
+                    Information we collect
+                </a>
+
+                <a href="#collection-methods">
+                    <span>05</span>
+                    How we collect information
+                </a>
+
+                <a href="#legal-basis">
+                    <span>06</span>
+                    Legal basis
+                </a>
+
+                <a href="#how-we-use-data">
+                    <span>07</span>
+                    How we use information
+                </a>
+
+                <a href="#security-systems-data">
+                    <span>08</span>
+                    CCTV, biometrics & security data
+                </a>
+
+                <a href="#cookies">
+                    <span>09</span>
+                    Cookies & website technology
+                </a>
+
+                <a href="#sharing">
+                    <span>10</span>
+                    Sharing and disclosure
+                </a>
+
+                <a href="#international-transfers">
+                    <span>11</span>
+                    International transfers
+                </a>
+
+                <a href="#retention">
+                    <span>12</span>
+                    Data retention
+                </a>
+
+                <a href="#security">
+                    <span>13</span>
+                    Security safeguards
+                </a>
+
+                <a href="#rights">
+                    <span>14</span>
+                    Your rights
+                </a>
+
+                <a href="#marketing">
+                    <span>15</span>
+                    Marketing
+                </a>
+
+                <a href="#children">
+                    <span>16</span>
+                    Children's privacy
+                </a>
+
+                <a href="#breaches">
+                    <span>17</span>
+                    Data breaches
+                </a>
+
+                <a href="#third-parties">
+                    <span>18</span>
+                    Third-party services
+                </a>
+
+                <a href="#automated-decisions">
+                    <span>19</span>
+                    Automated decisions
+                </a>
+
+                <a href="#changes">
+                    <span>20</span>
+                    Changes to this policy
+                </a>
+
+                <a href="#privacy-contact">
+                    <span>21</span>
+                    Contact & complaints
+                </a>
+            </nav>
+
+        </aside>
+
+
+        <!-- ==================================================
+             POLICY
+             ================================================== -->
+
+        <div class="privacy-policy">
+
+
+            <!-- 01 -->
+            <section
+                class="privacy-policy__section"
+                id="introduction"
+            >
+                <span class="privacy-policy__number">
+                    01
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Introduction
+                    </span>
+
+                    <h2>
+                        Our commitment to responsible personal-data handling.
+                    </h2>
+
+                    <p>
+                        This Privacy Policy describes how
+                        {{ site_settings.company_name|default:"WorldLink Security Systems" }}
+                        ("WorldLink", "we", "our" or "us") handles personal
+                        data in connection with this website, customer
+                        enquiries, quotations, installations, maintenance,
+                        technical support, software services and other
+                        business interactions.
+                    </p>
+
+                    <p>
+                        We intend to handle personal data in accordance with
+                        applicable data-protection requirements in the
+                        United Republic of Tanzania, including the Personal
+                        Data Protection Act, 2022 and applicable regulations,
+                        together with other laws that may apply to particular
+                        records or services.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- 02 -->
+            <section
+                class="privacy-policy__section"
+                id="controller"
+            >
+                <span class="privacy-policy__number">
+                    02
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Who controls your data
+                    </span>
+
+                    <h2>
+                        WorldLink may act as a data controller or a service provider.
+                    </h2>
+
+                    <p>
+                        For this website, enquiries, quotations, direct customer
+                        relationships, billing, customer support and WorldLink's
+                        own business administration, WorldLink generally determines
+                        why and how the relevant personal data is processed.
+                    </p>
+
+                    <p>
+                        In some customer projects, especially CCTV, access-control,
+                        biometric, tracking, hosted-software or managed-support
+                        services, a customer may determine the purpose of processing
+                        personal data and WorldLink may process that data only on
+                        the customer's instructions. In that situation, the
+                        customer's privacy obligations and the applicable service
+                        agreement may also govern the processing.
+                    </p>
+
+                    <div class="privacy-company-box">
+
+                        <div>
+                            <span>
+                                Organisation
+                            </span>
+
+                            <strong>
+                                {{ site_settings.company_name|default:"WorldLink Security Systems" }}
+                            </strong>
+                        </div>
+
+                        {% if site_settings.address %}
+                            <div>
+                                <span>
+                                    Address
+                                </span>
+
+                                <strong>
+                                    {{ site_settings.address }}
+                                </strong>
+                            </div>
+                        {% endif %}
+
+                        {% if site_settings.email %}
+                            <div>
+                                <span>
+                                    Privacy contact
+                                </span>
+
+                                <a href="mailto:{{ site_settings.email }}">
+                                    {{ site_settings.email }}
+                                </a>
+                            </div>
+                        {% endif %}
+
+                        {% if site_settings.primary_phone %}
+                            <div>
+                                <span>
+                                    Telephone
+                                </span>
+
+                                <a
+                                    href="tel:{{ site_settings.primary_phone|cut:' '|cut:'-'|cut:'('|cut:')' }}"
+                                >
+                                    {{ site_settings.primary_phone }}
+                                </a>
+                            </div>
+                        {% endif %}
+
+                        {% if site_settings.pdpc_registration_number %}
+                            <div>
+                                <span>
+                                    PDPC registration
+                                </span>
+
+                                <strong>
+                                    {{ site_settings.pdpc_registration_number }}
+                                </strong>
+                            </div>
+                        {% endif %}
+
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- 03 -->
+            <section
+                class="privacy-policy__section"
+                id="principles"
+            >
+                <span class="privacy-policy__number">
+                    03
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Data-protection principles
+                    </span>
+
+                    <h2>
+                        Principles we use when handling personal data.
+                    </h2>
+
+                    <ul class="privacy-list">
+                        <li>
+                            Process personal data lawfully, fairly and transparently.
+                        </li>
+
+                        <li>
+                            Collect personal data for specified and legitimate purposes.
+                        </li>
+
+                        <li>
+                            Limit collection to information that is relevant and necessary.
+                        </li>
+
+                        <li>
+                            Take reasonable steps to keep personal data accurate and up to date.
+                        </li>
+
+                        <li>
+                            Keep personal data only for as long as necessary or legally required.
+                        </li>
+
+                        <li>
+                            Apply appropriate technical and organisational security safeguards.
+                        </li>
+
+                        <li>
+                            Respect applicable rights of individuals whose personal data we process.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+
+            <!-- 04 -->
+            <section
+                class="privacy-policy__section"
+                id="information-collected"
+            >
+                <span class="privacy-policy__number">
+                    04
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Information we collect
+                    </span>
+
+                    <h2>
+                        The information depends on how you interact with WorldLink.
+                    </h2>
+
+                    <p>
+                        We may collect the following categories of personal data
+                        where relevant to the service or interaction:
+                    </p>
+
+                    <div class="privacy-data-grid">
+
+                        <article>
+                            <span>
+                                Contact information
+                            </span>
+
+                            <p>
+                                Name, telephone number, email address,
+                                organisation name, job role and contact address.
+                            </p>
+                        </article>
+
+                        <article>
+                            <span>
+                                Enquiry & project information
+                            </span>
+
+                            <p>
+                                Requested service, site location, project scope,
+                                requirements, notes, photographs or documents you provide.
+                            </p>
+                        </article>
+
+                        <article>
+                            <span>
+                                Customer & commercial records
+                            </span>
+
+                            <p>
+                                Quotations, contracts, invoices, payment references,
+                                service history, warranty records and support requests.
+                            </p>
+                        </article>
+
+                        <article>
+                            <span>
+                                Technical information
+                            </span>
+
+                            <p>
+                                Device identifiers, network information, system
+                                configuration details, support logs and technical
+                                records required to deliver or troubleshoot a service.
+                            </p>
+                        </article>
+
+                        <article>
+                            <span>
+                                Website information
+                            </span>
+
+                            <p>
+                                IP address, browser or device information,
+                                requested pages, date and time of requests and
+                                similar technical information where collected
+                                by the website or hosting infrastructure.
+                            </p>
+                        </article>
+
+                        <article>
+                            <span>
+                                Security-system data
+                            </span>
+
+                            <p>
+                                Where necessary for an authorised project or
+                                support task, this may include CCTV images,
+                                access-control records, biometric templates,
+                                location or tracking information.
+                            </p>
+                        </article>
+
+                    </div>
+
+                    <p class="privacy-callout">
+                        Please do not send unnecessary passwords, confidential
+                        credentials, biometric information, CCTV footage or other
+                        highly sensitive information through a general website
+                        enquiry unless WorldLink specifically requests an
+                        appropriate secure method for that purpose.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- 05 -->
+            <section
+                class="privacy-policy__section"
+                id="collection-methods"
+            >
+                <span class="privacy-policy__number">
+                    05
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        How we collect information
+                    </span>
+
+                    <h2>
+                        Personal data may reach us through several channels.
+                    </h2>
+
+                    <ul class="privacy-list">
+                        <li>
+                            Information you submit through this website or quotation forms.
+                        </li>
+
+                        <li>
+                            Telephone calls, email, messaging platforms or in-person communication.
+                        </li>
+
+                        <li>
+                            Site assessments, installation visits, maintenance and support work.
+                        </li>
+
+                        <li>
+                            Contracts, invoices, service records and customer administration.
+                        </li>
+
+                        <li>
+                            Software or technical systems that WorldLink is authorised to support.
+                        </li>
+
+                        <li>
+                            Website hosting, security logs and similar technical infrastructure.
+                        </li>
+
+                        <li>
+                            Customers, suppliers, contractors or other authorised persons
+                            where they lawfully provide information relevant to a project.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+
+            <!-- 06 -->
+            <section
+                class="privacy-policy__section"
+                id="legal-basis"
+            >
+                <span class="privacy-policy__number">
+                    06
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Legal basis for processing
+                    </span>
+
+                    <h2>
+                        We process personal data only where there is an appropriate basis.
+                    </h2>
+
+                    <p>
+                        Depending on the circumstances, the basis for processing
+                        may include one or more of the following:
+                    </p>
+
+                    <ul class="privacy-list">
+                        <li>
+                            Your consent, where consent is appropriate and required.
+                        </li>
+
+                        <li>
+                            Taking steps at your request before entering into a contract.
+                        </li>
+
+                        <li>
+                            Performing a contract or providing a service you requested.
+                        </li>
+
+                        <li>
+                            Compliance with legal, regulatory, tax, accounting,
+                            security or other applicable obligations.
+                        </li>
+
+                        <li>
+                            Legitimate business interests that are lawful,
+                            proportionate and do not override your applicable rights.
+                        </li>
+
+                        <li>
+                            Protection of vital interests, public safety or other
+                            grounds recognised by applicable law where relevant.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+
+            <!-- 07 -->
+            <section
+                class="privacy-policy__section"
+                id="how-we-use-data"
+            >
+                <span class="privacy-policy__number">
+                    07
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        How we use information
+                    </span>
+
+                    <h2>
+                        We use information for defined business and service purposes.
+                    </h2>
+
+                    <ul class="privacy-list">
+                        <li>
+                            Respond to enquiries and communicate with prospective customers.
+                        </li>
+
+                        <li>
+                            Assess sites, understand requirements and prepare quotations.
+                        </li>
+
+                        <li>
+                            Design, install, configure and support security,
+                            networking, automation and software solutions.
+                        </li>
+
+                        <li>
+                            Manage customer accounts, contracts, invoices,
+                            warranties and service history.
+                        </li>
+
+                        <li>
+                            Provide maintenance, troubleshooting and technical support.
+                        </li>
+
+                        <li>
+                            Protect WorldLink systems, customers, employees,
+                            equipment and website infrastructure.
+                        </li>
+
+                        <li>
+                            Keep records required for legal, regulatory,
+                            accounting, audit or dispute-resolution purposes.
+                        </li>
+
+                        <li>
+                            Improve our services, website, internal processes
+                            and customer support.
+                        </li>
+
+                        <li>
+                            Send service-related notices or marketing communications
+                            where permitted and subject to applicable opt-out rights.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+
+            <!-- 08 -->
+            <section
+                class="privacy-policy__section"
+                id="security-systems-data"
+            >
+                <span class="privacy-policy__number">
+                    08
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        CCTV, biometrics & security data
+                    </span>
+
+                    <h2>
+                        Security-system projects can involve higher-risk personal data.
+                    </h2>
+
+                    <p>
+                        WorldLink installs and supports technologies such as CCTV,
+                        access control, biometric attendance, GPS tracking,
+                        alarm systems and related security infrastructure.
+                        These systems may process images, video, access events,
+                        biometric identifiers or location information.
+                    </p>
+
+                    <p>
+                        In a normal customer-owned installation, the customer
+                        determines why the system is used and normally controls
+                        the information recorded by that system. WorldLink does
+                        not routinely need to view or retain customer CCTV footage,
+                        biometric records or tracking history simply because we
+                        supplied or installed the equipment.
+                    </p>
+
+                    <p>
+                        If access to such information is necessary for authorised
+                        commissioning, remote support, troubleshooting, maintenance,
+                        migration or another agreed service, we aim to limit access
+                        to what is necessary, follow the customer's instructions
+                        and use appropriate security measures.
+                    </p>
+
+                    <div class="privacy-callout">
+                        Customers operating CCTV, biometric, access-control or
+                        tracking systems are responsible for ensuring that their
+                        own use of those systems is lawful, transparent and
+                        appropriately communicated to affected individuals.
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- 09 -->
+            <section
+                class="privacy-policy__section"
+                id="cookies"
+            >
+                <span class="privacy-policy__number">
+                    09
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Cookies & website technology
+                    </span>
+
+                    <h2>
+                        Our website may use technical storage and third-party integrations.
+                    </h2>
+
+                    <p>
+                        The website may use essential cookies, session storage or
+                        similar technologies required for security, forms,
+                        preferences and normal website operation.
+                    </p>
+
+                    <p>
+                        If analytics, embedded maps, external media or other optional
+                        technologies are enabled, those services may receive technical
+                        information such as your IP address, browser or device information.
+                        Their own privacy terms may also apply.
+                    </p>
+
+                    <p>
+                        Where consent is required for non-essential cookies or similar
+                        technologies, we will aim to request that consent before those
+                        technologies are used.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- 10 -->
+            <section
+                class="privacy-policy__section"
+                id="sharing"
+            >
+                <span class="privacy-policy__number">
+                    10
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Sharing & disclosure
+                    </span>
+
+                    <h2>
+                        We limit disclosure to situations connected with a lawful purpose.
+                    </h2>
+
+                    <p>
+                        Personal data may be shared, where necessary and appropriate, with:
+                    </p>
+
+                    <ul class="privacy-list">
+                        <li>
+                            WorldLink staff and authorised contractors who require
+                            the information to perform their responsibilities.
+                        </li>
+
+                        <li>
+                            Hosting, email, cloud, communications, software,
+                            payment, accounting or technical-support providers.
+                        </li>
+
+                        <li>
+                            Equipment manufacturers, distributors or specialist
+                            technical partners where support or warranty work requires it.
+                        </li>
+
+                        <li>
+                            Professional advisers such as auditors, accountants
+                            or legal advisers where reasonably necessary.
+                        </li>
+
+                        <li>
+                            Government bodies, regulators, courts or law-enforcement
+                            authorities where disclosure is required or permitted by law.
+                        </li>
+
+                        <li>
+                            A purchaser, successor or restructuring party if a
+                            lawful corporate transaction requires transfer of records.
+                        </li>
+                    </ul>
+
+                    <p>
+                        We expect service providers handling personal data for us
+                        to use it only for authorised purposes and apply appropriate
+                        confidentiality and security safeguards.
+                    </p>
+
+                    <!-- Keep this statement only if it accurately reflects your business. -->
+                    <p>
+                        WorldLink does not sell personal data as part of its ordinary business model.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- 11 -->
+            <section
+                class="privacy-policy__section"
+                id="international-transfers"
+            >
+                <span class="privacy-policy__number">
+                    11
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        International transfers
+                    </span>
+
+                    <h2>
+                        Personal data may only be transferred outside Tanzania with appropriate safeguards.
+                    </h2>
+
+                    <p>
+                        Some technology providers, cloud platforms, manufacturers
+                        or support services may operate outside the United Republic
+                        of Tanzania. Where a transfer of personal data outside the
+                        country is required, WorldLink will aim to comply with
+                        applicable transfer requirements, including obtaining any
+                        required authorisation or permit and applying appropriate
+                        contractual, organisational and technical safeguards.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- 12 -->
+            <section
+                class="privacy-policy__section"
+                id="retention"
+            >
+                <span class="privacy-policy__number">
+                    12
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Data retention
+                    </span>
+
+                    <h2>
+                        We do not intend to keep personal data longer than necessary.
+                    </h2>
+
+                    <p>
+                        Retention periods depend on the purpose of the information,
+                        the type of service, contractual obligations, warranty and
+                        support requirements, accounting obligations, applicable
+                        laws, potential disputes and other legitimate record-keeping needs.
+                    </p>
+
+                    <p>
+                        When personal data is no longer reasonably required, we aim
+                        to securely delete, destroy or anonymise it, unless continued
+                        retention is required or permitted by law.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- 13 -->
+            <section
+                class="privacy-policy__section"
+                id="security"
+            >
+                <span class="privacy-policy__number">
+                    13
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Security safeguards
+                    </span>
+
+                    <h2>
+                        We apply safeguards appropriate to the information and risk.
+                    </h2>
+
+                    <p>
+                        Depending on the system and circumstances, safeguards may include:
+                    </p>
+
+                    <ul class="privacy-list">
+                        <li>
+                            Access controls and authentication for authorised users.
+                        </li>
+
+                        <li>
+                            Secure configuration of systems, networks and applications.
+                        </li>
+
+                        <li>
+                            Encryption or secure transmission where appropriate.
+                        </li>
+
+                        <li>
+                            Restricting access according to role and business need.
+                        </li>
+
+                        <li>
+                            Confidentiality obligations for staff and contractors.
+                        </li>
+
+                        <li>
+                            Backups, logging, monitoring and security maintenance
+                            where relevant to the system.
+                        </li>
+
+                        <li>
+                            Secure disposal or deletion of records when no longer required.
+                        </li>
+                    </ul>
+
+                    <p>
+                        No internet transmission or information system can be
+                        guaranteed to be completely secure. We therefore use
+                        reasonable safeguards but cannot promise absolute security.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- 14 -->
+            <section
+                class="privacy-policy__section"
+                id="rights"
+            >
+                <span class="privacy-policy__number">
+                    14
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Your rights
+                    </span>
+
+                    <h2>
+                        Applicable law may give you rights over your personal data.
+                    </h2>
+
+                    <p>
+                        Subject to applicable legal conditions and exceptions,
+                        your rights may include:
+                    </p>
+
+                    <ul class="privacy-list">
+                        <li>
+                            The right to be informed about the processing of your personal data.
+                        </li>
+
+                        <li>
+                            The right to request access to personal data held about you.
+                        </li>
+
+                        <li>
+                            The right to request correction of inaccurate or outdated data.
+                        </li>
+
+                        <li>
+                            The right to request erasure or destruction where legally applicable.
+                        </li>
+
+                        <li>
+                            The right to request restriction of processing in relevant circumstances.
+                        </li>
+
+                        <li>
+                            The right to data portability where the law provides it.
+                        </li>
+
+                        <li>
+                            The right to object to certain processing, including
+                            certain direct-marketing uses.
+                        </li>
+
+                        <li>
+                            Rights relating to decisions made solely by automated means.
+                        </li>
+
+                        <li>
+                            The right to withdraw consent where processing relies on consent.
+                        </li>
+
+                        <li>
+                            The right to complain about the handling of your personal data.
+                        </li>
+
+                        <li>
+                            The right to seek compensation or another remedy
+                            where provided by law and the required conditions are met.
+                        </li>
+                    </ul>
+
+                    <p>
+                        We may need to verify your identity before acting on a request.
+                        We may also refuse, restrict or ask for additional information
+                        where permitted or required by law.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- 15 -->
+            <section
+                class="privacy-policy__section"
+                id="marketing"
+            >
+                <span class="privacy-policy__number">
+                    15
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Marketing communications
+                    </span>
+
+                    <h2>
+                        You can ask us to stop direct marketing.
+                    </h2>
+
+                    <p>
+                        Where permitted, WorldLink may use contact information to
+                        communicate about relevant services, products, maintenance,
+                        upgrades or company information. Where consent is required,
+                        we will rely on that consent.
+                    </p>
+
+                    <p>
+                        You may ask us to stop direct-marketing communications
+                        at any time using the contact details below or an
+                        unsubscribe mechanism provided in the communication.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- 16 -->
+            <section
+                class="privacy-policy__section"
+                id="children"
+            >
+                <span class="privacy-policy__number">
+                    16
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Children's privacy
+                    </span>
+
+                    <h2>
+                        This website is primarily intended for customers and organisations seeking technical services.
+                    </h2>
+
+                    <p>
+                        We do not design our general enquiry service for the
+                        purpose of collecting personal data from children.
+                        If a project requires processing personal data relating
+                        to a child, we expect the organisation responsible for
+                        that data and WorldLink to apply the additional safeguards,
+                        authorisations and notices required by applicable law.
+                    </p>
+
+                    <p>
+                        If you believe a child has submitted personal data to us
+                        inappropriately, please contact us so the matter can be reviewed.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- 17 -->
+            <section
+                class="privacy-policy__section"
+                id="breaches"
+            >
+                <span class="privacy-policy__number">
+                    17
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Personal-data breaches
+                    </span>
+
+                    <h2>
+                        We investigate suspected loss, misuse or unauthorised access.
+                    </h2>
+
+                    <p>
+                        If WorldLink becomes aware of a personal-data security
+                        incident, we will assess the incident, take reasonable
+                        steps to contain and address it and make any notifications
+                        required by applicable law, including notification to the
+                        Personal Data Protection Commission where required.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- 18 -->
+            <section
+                class="privacy-policy__section"
+                id="third-parties"
+            >
+                <span class="privacy-policy__number">
+                    18
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Third-party websites & services
+                    </span>
+
+                    <h2>
+                        External services have their own privacy practices.
+                    </h2>
+
+                    <p>
+                        This website may contain links or integrations for
+                        third-party services such as maps, messaging applications,
+                        social networks, video platforms or other websites.
+                        When you interact with a third-party service, that provider
+                        may process information under its own terms and privacy policy.
+                    </p>
+
+                    <p>
+                        WorldLink is not responsible for the privacy practices
+                        of independent third-party websites or services.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- 19 -->
+            <section
+                class="privacy-policy__section"
+                id="automated-decisions"
+            >
+                <span class="privacy-policy__number">
+                    19
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Automated decision-making
+                    </span>
+
+                    <h2>
+                        We do not ordinarily use website enquiry data for solely automated decisions with significant effects.
+                    </h2>
+
+                    <p>
+                        If WorldLink introduces processing that makes a
+                        significant decision about an individual solely through
+                        automated means, we will aim to provide the information
+                        and safeguards required by applicable law.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- 20 -->
+            <section
+                class="privacy-policy__section"
+                id="changes"
+            >
+                <span class="privacy-policy__number">
+                    20
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Changes to this policy
+                    </span>
+
+                    <h2>
+                        We may update this policy when our services or legal obligations change.
+                    </h2>
+
+                    <p>
+                        The latest version will be published on this website.
+                        Material changes may also be communicated through another
+                        appropriate channel where required. The effective date
+                        at the top of this page should be updated whenever the
+                        policy is materially revised.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- 21 -->
+            <section
+                class="privacy-policy__section"
+                id="privacy-contact"
+            >
+                <span class="privacy-policy__number">
+                    21
+                </span>
+
+                <div>
+                    <span class="privacy-section-label">
+                        Contact & complaints
+                    </span>
+
+                    <h2>
+                        Contact WorldLink if you have a privacy question or want to exercise a data-subject right.
+                    </h2>
+
+                    <div class="privacy-contact-card">
+
+                        <strong>
+                            {{ site_settings.company_name|default:"WorldLink Security Systems" }}
+                        </strong>
+
+                        {% if site_settings.address %}
+                            <span>
+                                {{ site_settings.address }}
+                            </span>
+                        {% endif %}
+
+                        {% if site_settings.email %}
+                            <a href="mailto:{{ site_settings.email }}">
+                                {{ site_settings.email }}
+                            </a>
+                        {% endif %}
+
+                        {% if site_settings.primary_phone %}
+                            <a
+                                href="tel:{{ site_settings.primary_phone|cut:' '|cut:'-'|cut:'('|cut:')' }}"
+                            >
+                                {{ site_settings.primary_phone }}
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                    <p>
+                        Please describe your request clearly and provide enough
+                        information for us to identify the relevant records.
+                        We may request reasonable proof of identity before
+                        disclosing or changing personal data.
+                    </p>
+
+                    <p>
+                        If you believe your privacy concern has not been resolved,
+                        you may have the right to lodge a complaint with the
+                        Personal Data Protection Commission of Tanzania (PDPC).
+                    </p>
+
+                    <div class="privacy-contact-actions">
+
+                        <a
+                            class="privacy-contact-link"
+                            href="{% url 'enquiries:contact' %}"
+                        >
+                            Contact WorldLink
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14"></path>
+                                <path d="m13 6 6 6-6 6"></path>
+                            </svg>
+                        </a>
+
+                        <a
+                            class="privacy-contact-link"
+                            href="https://pdpc.go.tz/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Visit PDPC Tanzania
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M7 17 17 7"></path>
+                                <path d="M8 7h9v9"></path>
+                            </svg>
+                        </a>
+
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     FINAL NOTE
+     ====================================================== -->
+
+<section class="privacy-footer-note">
+
+    <div class="container">
+
+        <div class="privacy-footer-note__panel">
+
+            <div>
+                <span class="privacy-section-label">
+                    Privacy at WorldLink
+                </span>
+
+                <h2>
+                    Security technology should protect people without ignoring their privacy.
+                </h2>
+            </div>
+
+            <a
+                href="{% url 'enquiries:contact' %}"
+                class="privacy-home-link"
+            >
+                Contact our team
+                <span aria-hidden="true">→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+{{ block.super }}
+
+<script
+    src="{% static 'js/privacy.js' %}"
+    defer
+></script>
 {% endblock %}

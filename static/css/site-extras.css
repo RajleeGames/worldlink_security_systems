@@ -1,18 +1,7 @@
 /* =========================================================
    WORLDLINK SITE EXTRAS
-   Loader, premium search and header enhancement
+   Page loader and website search only
    ========================================================= */
-
-
-/* =========================================================
-   PREMIUM HEADER BLUR
-   ========================================================= */
-
-.site-header {
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-}
 
 
 /* =========================================================
@@ -108,64 +97,6 @@
     to {
         transform: translateX(410%);
     }
-}
-
-
-/* =========================================================
-   HEADER SEARCH BUTTON
-   ========================================================= */
-
-.site-header__search {
-    min-height: 40px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-
-    padding: 0 12px;
-
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 999px;
-
-    color: #3f4d60;
-
-    font: inherit;
-    font-size: 9px;
-    font-weight: 650;
-
-    cursor: pointer;
-
-    transition:
-        background-color 160ms ease,
-        border-color 160ms ease,
-        color 160ms ease;
-}
-
-.site-header__search:hover,
-.site-header__search[aria-expanded="true"] {
-    background: #f3f6f8;
-    border-color: #e1e7ed;
-    color: #07111f;
-}
-
-.site-header__search:focus-visible {
-    outline: 3px solid rgba(20, 126, 184, 0.13);
-    outline-offset: 2px;
-}
-
-.site-header__search svg {
-    width: 16px;
-    height: 16px;
-
-    display: block;
-
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
 }
 
 
@@ -869,41 +800,6 @@ body.search-is-open {
     .wl-search-group__links {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0 16px;
-    }
-}
-
-
-/* =========================================================
-   MOBILE HEADER
-   ========================================================= */
-
-@media (max-width: 920px) {
-    .site-header__search {
-        width: 42px;
-        height: 42px;
-        min-height: 42px;
-
-        padding: 0;
-
-        border-color: #e3e8ee;
-    }
-
-    .site-header__search span {
-        display: none;
-    }
-
-    .wl-search-layer__backdrop {
-        inset: var(--site-header-height, 70px) 0 0;
-    }
-
-    .wl-search-panel {
-        top: var(--site-header-height, 70px);
-
-        max-height:
-            calc(
-                100vh -
-                var(--site-header-height, 70px)
-            );
     }
 }
 

@@ -10,127 +10,168 @@ Security, networking, software and technology guidance from WorldLink Security S
 {% endblock %}
 
 {% block extra_css %}
-<link
-    rel="stylesheet"
-    href="{% static 'css/pages/insights.css' %}"
->
+<link rel="stylesheet" href="{% static 'css/pages/insights.css' %}">
 {% endblock %}
 
 {% block content %}
-<section class="page-hero">
-    <div class="container page-hero__inner">
-        <span class="eyebrow">
-            WorldLink insights
-        </span>
 
-        <h1>
-            Practical knowledge for safer and better-connected operations.
-        </h1>
+<!-- ======================================================
+     HERO
+     ====================================================== -->
+<section class="insights-hero" aria-labelledby="insights-page-title">
+    <canvas class="insights-hero__network" data-insights-network aria-hidden="true"></canvas>
 
-        <p>
-            Security guidance, networking advice, software updates,
-            project knowledge and company news.
-        </p>
+    <div class="container insights-hero__grid">
+        <div class="insights-hero__content">
+            <span class="eyebrow">WORLDLINK INSIGHTS</span>
+
+            <h1 id="insights-page-title">
+                Practical knowledge for safer and
+                <span>better-connected operations.</span>
+            </h1>
+
+            <p>
+                Security guidance, networking advice, software updates,
+                project knowledge and company news from the WorldLink team.
+            </p>
+
+            <div class="insights-hero__meta" aria-label="Insight topics">
+                <span>Security</span>
+                <span>Networking</span>
+                <span>Software</span>
+                <span>Operations</span>
+            </div>
+        </div>
+
+        <div class="insights-hero__visual" aria-hidden="true"></div>
     </div>
 </section>
 
-<section class="section">
+<!-- ======================================================
+     CONTENT
+     ====================================================== -->
+<section class="section insights-index">
     <div class="container">
+
         {% if categories %}
-            <nav
-                class="insight-filters"
-                aria-label="Insight categories"
-            >
+        <div class="insights-index__toolbar">
+            <div>
+                <span class="eyebrow">Browse topics</span>
+                <h2>Explore the latest WorldLink knowledge.</h2>
+            </div>
+
+            <nav class="insight-filters" aria-label="Insight categories">
                 <a
                     href="{% url 'insights:list' %}"
-                    {% if not active_category %}
-                        class="is-active"
-                    {% endif %}
+                    {% if not active_category %}class="is-active"{% endif %}
                 >
                     All
                 </a>
 
                 {% for category in categories %}
-                    <a
-                        href="{% url 'insights:list' %}?category={{ category.slug }}"
-                        {% if active_category == category.slug %}
-                            class="is-active"
-                        {% endif %}
-                    >
-                        {{ category.name }}
-                    </a>
+                <a
+                    href="{% url 'insights:list' %}?category={{ category.slug }}"
+                    {% if active_category == category.slug %}class="is-active"{% endif %}
+                >
+                    {{ category.name }}
+                </a>
                 {% endfor %}
             </nav>
+        </div>
         {% endif %}
 
         {% if posts %}
-            <div class="insight-page-grid">
-                {% for post in posts %}
-                    <article class="insight-page-card">
-                        <a
-                            class="insight-page-card__media"
-                            href="{{ post.get_absolute_url }}"
-                        >
-                            {% if post.cover_image %}
-                                <img
-                                    src="{{ post.cover_image.url }}"
-                                    alt="{{ post.cover_alt_text|default:post.title }}"
-                                    loading="lazy"
-                                >
-                            {% else %}
-                                <span>
-                                    WorldLink Insights
-                                </span>
-                            {% endif %}
-                        </a>
-
-                        <div class="insight-page-card__body">
-                            <div class="insight-page-card__meta">
-                                {% if post.category %}
-                                    <span>
-                                        {{ post.category.name }}
-                                    </span>
-                                {% endif %}
-
-                                <time>
-                                    {{ post.published_at|date:"d M Y" }}
-                                </time>
-                            </div>
-
-                            <h2>
-                                <a href="{{ post.get_absolute_url }}">
-                                    {{ post.title }}
-                                </a>
-                            </h2>
-
-                            <p>
-                                {{ post.excerpt }}
-                            </p>
-
-                            <a
-                                class="text-link"
-                                href="{{ post.get_absolute_url }}"
-                            >
-                                Read article
-                                <span>→</span>
-                            </a>
-                        </div>
-                    </article>
-                {% endfor %}
-            </div>
-        {% else %}
-            <div class="empty-showcase">
-                <div>
-                    <span class="eyebrow">
-                        Content coming soon
+        <div class="insight-page-grid">
+            {% for post in posts %}
+            <article class="insight-page-card" data-insight-card>
+                <a class="insight-page-card__media" href="{{ post.get_absolute_url }}">
+                    {% if post.cover_image %}
+                    <img
+                        src="{{ post.cover_image.url }}"
+                        alt="{{ post.cover_alt_text|default:post.title }}"
+                        loading="lazy"
+                    >
+                    {% else %}
+                    <span class="insight-page-card__placeholder">
+                        WorldLink Insights
                     </span>
+                    {% endif %}
+
+                    {% if post.category %}
+                    <span class="insight-page-card__category">
+                        {{ post.category.name }}
+                    </span>
+                    {% endif %}
+                </a>
+
+                <div class="insight-page-card__body">
+                    <div class="insight-page-card__meta">
+                        <time datetime="{{ post.published_at|date:'Y-m-d' }}">
+                            {{ post.published_at|date:"d M Y" }}
+                        </time>
+
+                        {% if post.estimated_reading_minutes %}
+                        <span>
+                            {{ post.estimated_reading_minutes }} min read
+                        </span>
+                        {% endif %}
+                    </div>
 
                     <h2>
-                        New WorldLink insights will appear here.
+                        <a href="{{ post.get_absolute_url }}">
+                            {{ post.title }}
+                        </a>
                     </h2>
+
+                    <p>
+                        {{ post.excerpt }}
+                    </p>
+
+                    <a class="insight-page-card__link" href="{{ post.get_absolute_url }}">
+                        Read article
+                        <span aria-hidden="true">→</span>
+                    </a>
                 </div>
-            </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="insight-empty-state">
+            <span class="eyebrow">Content coming soon</span>
+            <h2>New WorldLink insights will appear here.</h2>
+            <p>
+                We are preparing practical security, networking and software guidance.
+            </p>
+        </div>
         {% endif %}
+
     </div>
 </section>
+
+<!-- ======================================================
+     CTA
+     ====================================================== -->
+<section class="insights-cta">
+    <div class="container">
+        <div class="insights-cta__panel">
+            <div>
+                <span class="eyebrow">Need technical guidance?</span>
+                <h2>Talk to WorldLink about your next project.</h2>
+                <p>
+                    Tell us what you need to protect, connect, automate or improve.
+                </p>
+            </div>
+
+            <a class="button button--light" href="{% url 'enquiries:contact' %}">
+                Contact our team
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+{{ block.super }}
+<script src="{% static 'js/insights.js' %}" defer></script>
 {% endblock %}

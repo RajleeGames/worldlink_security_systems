@@ -18,68 +18,111 @@ Explore WorldLink business, education, hospitality, healthcare and custom softwa
 
 {% block content %}
 
-<!-- =====================================================
-     PAGE HERO
-     ===================================================== -->
+<section
+    class="software-hero"
+    aria-labelledby="software-hero-title"
+>
+    <canvas
+        class="software-hero__network"
+        data-software-network
+        aria-hidden="true"
+    ></canvas>
 
-<section class="software-hero">
-    <div class="container software-hero__inner">
+    <div class="container software-hero__grid">
+
         <div class="software-hero__content">
             <span class="software-eyebrow">
                 WorldLink Software
             </span>
 
-            <h1>
-                Clear systems for real daily operations.
+            <h1 id="software-hero-title">
+                Clear systems for
+                <span>real daily operations.</span>
             </h1>
 
             <p>
                 Professional software for retail, education,
-                hospitality, healthcare and specialised
-                organisational workflows.
+                hospitality, healthcare and specialised organisational
+                workflows — designed around the people who actually use them.
             </p>
-        </div>
 
-        <div class="software-hero__meta">
-            <div>
-                <strong>
-                    Business focused
-                </strong>
+            <div class="software-hero__actions">
+                <a
+                    class="software-button software-button--dark"
+                    href="{% url 'enquiries:contact' %}"
+                >
+                    Discuss your system
+                    <span aria-hidden="true">→</span>
+                </a>
 
-                <span>
-                    Designed around real operational needs.
-                </span>
-            </div>
-
-            <div>
-                <strong>
-                    Scalable
-                </strong>
-
-                <span>
-                    Built for small teams and growing organisations.
-                </span>
-            </div>
-
-            <div>
-                <strong>
-                    Supported
-                </strong>
-
-                <span>
-                    Deployment, training and technical assistance.
-                </span>
+                <a
+                    class="software-button software-button--blue"
+                    href="#software-products"
+                >
+                    Explore products
+                </a>
             </div>
         </div>
+
+        <div
+            class="software-hero__visual"
+            aria-hidden="true"
+        ></div>
+    </div>
+
+    <div class="container software-hero__quickbar">
+        <div class="software-hero__quickbar-label">
+            <span>
+                WorldLink software
+            </span>
+
+            <strong>
+                Built around operational needs.
+            </strong>
+        </div>
+
+        <div>
+            <span>
+                Business focused
+            </span>
+
+            <small>
+                Real workflows, users and reporting
+            </small>
+        </div>
+
+        <div>
+            <span>
+                Scalable
+            </span>
+
+            <small>
+                From one site to growing organisations
+            </small>
+        </div>
+
+        <div>
+            <span>
+                Supported
+            </span>
+
+            <small>
+                Deployment, training and assistance
+            </small>
+        </div>
+
+        <a href="{% url 'enquiries:contact' %}">
+            Request a system
+            <span aria-hidden="true">→</span>
+        </a>
     </div>
 </section>
 
 
-<!-- =====================================================
-     SOFTWARE CATALOGUE
-     ===================================================== -->
-
-<section class="software-catalogue">
+<section
+    class="software-catalogue"
+    id="software-products"
+>
     <div class="container">
 
         <div class="software-catalogue__heading">
@@ -94,40 +137,52 @@ Explore WorldLink business, education, hospitality, healthcare and custom softwa
             </div>
 
             <p>
-                Each product combines a clean interface with practical
-                tools for managing records, teams, transactions and
-                daily operations.
+                Each product combines a clear interface with practical
+                tools for managing records, teams, transactions,
+                reporting and daily operations.
             </p>
         </div>
 
 
         {% if products %}
             <div class="software-grid">
+
                 {% for product in products %}
+
                     <article
                         class="software-card"
                         id="{{ product.slug|default:'' }}"
                     >
-                        <!-- Product screenshot -->
+
                         <a
                             class="software-card__media"
                             href="{{ product.get_absolute_url }}"
                             aria-label="View {{ product.name }}"
                         >
                             {% if product.screenshot %}
+
                                 <img
                                     src="{{ product.screenshot.url }}"
                                     alt="{{ product.name }} software interface"
                                     loading="lazy"
                                 >
+
+                            {% elif product.hero_image %}
+
+                                <img
+                                    src="{{ product.hero_image.url }}"
+                                    alt="{{ product.name }}"
+                                    loading="lazy"
+                                >
+
                             {% else %}
+
                                 <div
                                     class="software-preview"
                                     aria-hidden="true"
                                 >
                                     <div class="software-preview__sidebar">
                                         <span class="software-preview__logo"></span>
-
                                         <span></span>
                                         <span></span>
                                         <span></span>
@@ -163,6 +218,7 @@ Explore WorldLink business, education, hospitality, healthcare and custom softwa
                                         </div>
                                     </div>
                                 </div>
+
                             {% endif %}
 
                             <span class="software-card__view">
@@ -179,8 +235,8 @@ Explore WorldLink business, education, hospitality, healthcare and custom softwa
                         </a>
 
 
-                        <!-- Product information -->
                         <div class="software-card__body">
+
                             <div class="software-card__meta">
                                 <span>
                                     {{ product.category.name|default:product.eyebrow|default:"WorldLink Software" }}
@@ -198,7 +254,7 @@ Explore WorldLink business, education, hospitality, healthcare and custom softwa
                             </h2>
 
                             <p>
-                                {{ product.short_description }}
+                                {{ product.short_description|truncatewords:30 }}
                             </p>
 
                             <div class="software-card__footer">
@@ -221,13 +277,18 @@ Explore WorldLink business, education, hospitality, healthcare and custom softwa
                                     WorldLink Software
                                 </span>
                             </div>
+
                         </div>
                     </article>
+
                 {% endfor %}
+
             </div>
 
         {% else %}
+
             <div class="software-empty">
+
                 <div class="software-empty__mark">
                     WL
                 </div>
@@ -243,7 +304,7 @@ Explore WorldLink business, education, hospitality, healthcare and custom softwa
 
                     <p>
                         Add software products through Django administration
-                        or run the WorldLink content seed command.
+                        or run your WorldLink content seed command.
                     </p>
                 </div>
 
@@ -254,18 +315,16 @@ Explore WorldLink business, education, hospitality, healthcare and custom softwa
                     Open administration
                 </a>
             </div>
+
         {% endif %}
 
     </div>
 </section>
 
 
-<!-- =====================================================
-     CUSTOM SOFTWARE CTA
-     ===================================================== -->
-
 <section class="software-custom">
     <div class="container software-custom__inner">
+
         <div>
             <span>
                 Custom software development
@@ -276,8 +335,8 @@ Explore WorldLink business, education, hospitality, healthcare and custom softwa
             </h2>
 
             <p>
-                We design custom platforms around your workflow,
-                users, branches, reports and operational requirements.
+                We can design a custom platform around your workflow,
+                users, branches, reporting and operational requirements.
             </p>
         </div>
 
@@ -295,7 +354,18 @@ Explore WorldLink business, education, hospitality, healthcare and custom softwa
                 <path d="m13 6 6 6-6 6"></path>
             </svg>
         </a>
+
     </div>
 </section>
 
+{% endblock %}
+
+
+{% block extra_js %}
+{{ block.super }}
+
+<script
+    src="{% static 'js/products.js' %}"
+    defer
+></script>
 {% endblock %}

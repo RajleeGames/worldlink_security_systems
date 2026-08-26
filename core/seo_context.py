@@ -96,7 +96,7 @@ def seo_context(request):
 
     default_og_image_url = _absolute_url(
         request,
-        static("seo/og-default.jpg"),
+        static("seo/og-default.png"),
     )
 
     same_as = []

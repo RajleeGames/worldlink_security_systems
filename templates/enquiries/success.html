@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Enquiry Received | WorldLink Security Systems
+{% endblock %}
+
+{% block meta_description %}
+Your enquiry has been received by WorldLink Security Systems.
+Our technical team will review the information and contact you.
+{% endblock %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'css/pages/enquiry-success.css' %}"
+>
+{% endblock %}
+
+{% block content %}
+
+<section
+    class="enquiry-success"
+    aria-labelledby="enquiry-success-title"
+>
+    <canvas
+        class="enquiry-success__network"
+        data-enquiry-success-network
+        aria-hidden="true"
+    ></canvas>
+
+    <div class="container enquiry-success__inner">
+
+        <div class="enquiry-success__content">
+
+            <div
+                class="enquiry-success__mark"
+                aria-hidden="true"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path d="m7 12 3 3 7-7"></path>
+                </svg>
+            </div>
+
+            <span class="enquiry-success__eyebrow">
+                Enquiry received
+            </span>
+
+            <h1 id="enquiry-success-title">
+                Thank you for contacting
+                <span>WorldLink.</span>
+            </h1>
+
+            <p class="enquiry-success__intro">
+                Your request has been saved successfully.
+                Our technical team will review the information
+                and contact you using the details you provided.
+            </p>
+
+
+            {% if inquiry %}
+                <div class="enquiry-success__reference">
+
+                    <div>
+                        <span>
+                            Enquiry reference
+                        </span>
+
+                        <strong>
+                            {{ inquiry.reference }}
+                        </strong>
+                    </div>
+
+                    <small>
+                        Keep this reference when following up with our team.
+                    </small>
+
+                </div>
+            {% endif %}
+
+
+            <div class="enquiry-success__actions">
+
+                <a
+                    class="enquiry-success__button enquiry-success__button--dark"
+                    href="{% url 'pages:home' %}"
+                >
+                    Return home
+
+                    <span aria-hidden="true">
+                        →
+                    </span>
+                </a>
+
+                <a
+                    class="enquiry-success__button enquiry-success__button--blue"
+                    href="{% url 'services:list' %}"
+                >
+                    Browse services
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <aside
+            class="enquiry-success__next"
+            aria-label="What happens next"
+        >
+            <span class="enquiry-success__next-label">
+                What happens next
+            </span>
+
+            <div class="enquiry-success__steps">
+
+                <article>
+                    <span>
+                        01
+                    </span>
+
+                    <div>
+                        <strong>
+                            Review
+                        </strong>
+
+                        <p>
+                            Our team checks your requirement,
+                            location and project information.
+                        </p>
+                    </div>
+                </article>
+
+
+                <article>
+                    <span>
+                        02
+                    </span>
+
+                    <div>
+                        <strong>
+                            Contact
+                        </strong>
+
+                        <p>
+                            We may call or email you if we need
+                            additional technical details.
+                        </p>
+                    </div>
+                </article>
+
+
+                <article>
+                    <span>
+                        03
+                    </span>
+
+                    <div>
+                        <strong>
+                            Next step
+                        </strong>
+
+                        <p>
+                            Depending on the project, we may prepare
+                            a quotation or arrange a site assessment.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+
+
+            {% if site_settings.primary_phone or site_settings.email %}
+                <div class="enquiry-success__support">
+
+                    <span>
+                        Need to follow up?
+                    </span>
+
+                    {% if site_settings.primary_phone %}
+                        <a
+                            href="tel:{{ site_settings.primary_phone|cut:' '|cut:'-'|cut:'('|cut:')' }}"
+                        >
+                            {{ site_settings.primary_phone }}
+                        </a>
+                    {% endif %}
+
+                    {% if site_settings.email %}
+                        <a href="mailto:{{ site_settings.email }}">
+                            {{ site_settings.email }}
+                        </a>
+                    {% endif %}
+
+                </div>
+            {% endif %}
+
+        </aside>
+
+    </div>
+
+
+    <div class="container enquiry-success__quickbar">
+
+        <div>
+            <span>
+                Request received
+            </span>
+
+            <small>
+                Your enquiry is now in our system.
+            </small>
+        </div>
+
+        <div>
+            <span>
+                Technical review
+            </span>
+
+            <small>
+                We assess the information you submitted.
+            </small>
+        </div>
+
+        <div>
+            <span>
+                Follow-up
+            </span>
+
+            <small>
+                Our team contacts you with the next step.
+            </small>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+{{ block.super }}
+
+<script
+    src="{% static 'js/enquiry-success.js' %}"
+    defer
+></script>
+{% endblock %}

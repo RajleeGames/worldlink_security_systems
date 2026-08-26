@@ -279,7 +279,7 @@ class Command(BaseCommand):
 
         og.save(
             output
-            / "og-default.jpg",
+            / "og-default.png",
             quality=90,
             optimize=True,
         )

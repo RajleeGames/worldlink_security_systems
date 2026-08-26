@@ -1,7 +1,8 @@
 from django.shortcuts import render
 from django.utils import timezone
-from core.models import Partner, TeamMember
+
 from core.models import (
+    Certification,
     FAQ,
     Partner,
     TeamMember,
@@ -102,15 +103,22 @@ FALLBACK_PRODUCTS = [
 ]
 
 
-def featured_or_active(queryset, limit):
+def featured_or_active(
+    queryset,
+    limit,
+):
     featured_items = list(
-        queryset.filter(is_featured=True)[:limit]
+        queryset.filter(
+            is_featured=True,
+        )[:limit]
     )
 
     if featured_items:
         return featured_items
 
-    return list(queryset[:limit])
+    return list(
+        queryset[:limit]
+    )
 
 
 def home(request):
@@ -120,7 +128,9 @@ def home(request):
             is_active=True,
             is_featured=True,
         )
-        .select_related("category")[:6]
+        .select_related(
+            "category",
+        )[:6]
     )
 
     products = list(
@@ -129,33 +139,63 @@ def home(request):
             is_active=True,
             is_featured=True,
         )
-        .select_related("category")[:3]
+        .select_related(
+            "category",
+        )[:3]
     )
 
     projects = list(
-        Project.objects.filter(
+        Project.objects
+        .filter(
             is_active=True,
             is_featured=True,
         )[:3]
     )
 
+    # Technology ecosystem.
+    # Increased so the moving logo rail
+    # has enough logos to look natural.
     partners = featured_or_active(
-        Partner.objects.filter(is_active=True),
-        8,
+        Partner.objects.filter(
+            is_active=True,
+        ),
+        12,
     )
 
+    # Certifications.
+    # All active certification badges can
+    # appear in the moving certification rail.
+    certifications = list(
+        Certification.objects
+        .filter(
+            is_active=True,
+        )
+        .order_by(
+            "order",
+            "name",
+        )[:20]
+    )
+
+    # Increased for the testimonial slider.
     testimonials = featured_or_active(
-        Testimonial.objects.filter(is_active=True),
-        3,
+        Testimonial.objects.filter(
+            is_active=True,
+        ),
+        10,
     )
 
+    # Increased for the team slider.
     team_members = featured_or_active(
-        TeamMember.objects.filter(is_active=True),
-        4,
+        TeamMember.objects.filter(
+            is_active=True,
+        ),
+        10,
     )
 
     faqs = featured_or_active(
-        FAQ.objects.filter(is_active=True),
+        FAQ.objects.filter(
+            is_active=True,
+        ),
         7,
     )
 
@@ -165,7 +205,9 @@ def home(request):
             is_published=True,
             published_at__lte=timezone.now(),
         )
-        .select_related("category")
+        .select_related(
+            "category",
+        )
     )
 
     insights = featured_or_active(
@@ -174,10 +216,17 @@ def home(request):
     )
 
     context = {
-        "services": services or FALLBACK_SERVICES,
-        "products": products or FALLBACK_PRODUCTS,
+        "services": (
+            services
+            or FALLBACK_SERVICES
+        ),
+        "products": (
+            products
+            or FALLBACK_PRODUCTS
+        ),
         "projects": projects,
         "partners": partners,
+        "certifications": certifications,
         "testimonials": testimonials,
         "team_members": team_members,
         "faqs": faqs,
@@ -194,14 +243,24 @@ def home(request):
 def about(request):
     team_members = (
         TeamMember.objects
-        .filter(is_active=True)
-        .order_by("order", "full_name")
+        .filter(
+            is_active=True,
+        )
+        .order_by(
+            "order",
+            "full_name",
+        )
     )
 
     partners = (
         Partner.objects
-        .filter(is_active=True)
-        .order_by("order", "name")[:10]
+        .filter(
+            is_active=True,
+        )
+        .order_by(
+            "order",
+            "name",
+        )[:12]
     )
 
     return render(
@@ -221,7 +280,10 @@ def privacy(request):
     )
 
 
-def error_404(request, exception):
+def error_404(
+    request,
+    exception,
+):
     return render(
         request,
         "404.html",
