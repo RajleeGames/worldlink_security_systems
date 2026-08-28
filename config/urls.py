@@ -125,6 +125,8 @@ urlpatterns = [
         "",
         include("pages.urls"),
     ),
+
+    path("shop/", include("catalog.urls")),
 ]
 
 

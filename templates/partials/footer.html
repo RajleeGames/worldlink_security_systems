@@ -262,6 +262,11 @@
                     <span aria-hidden="true">→</span>
                 </a>
 
+                <a href="{% url 'catalog:shop' %}">
+                    <span>Shop equipment &amp; software</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+
                 <a href="{% url 'products:list' %}">
                     <span>Software products</span>
                     <span aria-hidden="true">→</span>
@@ -584,6 +589,12 @@
         <div class="footer-bottom__links">
             <a href="{% url 'pages:privacy' %}">
                 Privacy policy
+            </a>
+
+            <span aria-hidden="true"></span>
+
+            <a href="{% url 'catalog:shop' %}">
+                Shop
             </a>
 
             <span aria-hidden="true"></span>

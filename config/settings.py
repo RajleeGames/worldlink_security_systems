@@ -65,6 +65,7 @@ INSTALLED_APPS = [
     "products",
     "enquiries",
     "insights",
+    "catalog",
     "quotations.apps.QuotationsConfig",
     "portal.apps.PortalConfig",
 ]

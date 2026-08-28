@@ -1,0 +1,58 @@
+{% load catalog_tags %}
+<article class="wl-product-card" data-shop-reveal>
+    <a class="wl-product-card__media" href="{{ product.get_absolute_url }}">
+        {% if product.primary_image %}
+            <img
+                src="{{ product.primary_image.url }}"
+                alt="{{ product.alt_text|default:product.name }}"
+                loading="lazy"
+            >
+        {% else %}
+            <div class="wl-shop-placeholder">
+                <small>{{ product.category.name }}</small>
+                <strong>{{ product.name }}</strong>
+            </div>
+        {% endif %}
+
+        <div class="wl-product-card__badges">
+            {% if product.is_new %}<span>New</span>{% endif %}
+            {% if product.availability == "in_stock" %}
+                <span class="is-stock">In stock</span>
+            {% elif product.availability == "limited" %}
+                <span>Limited</span>
+            {% elif product.availability == "order" %}
+                <span>On order</span>
+            {% endif %}
+        </div>
+    </a>
+
+    <div class="wl-product-card__body">
+        <div class="wl-product-card__meta">
+            <span>{{ product.category.name }}</span>
+            {% if product.brand %}<small>{{ product.brand }}</small>{% endif %}
+        </div>
+
+        <h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+        <p>{{ product.short_description }}</p>
+
+        <div class="wl-product-card__bottom">
+            <div class="wl-product-price">
+                {% if product.price_mode == "contact" or not product.price %}
+                    <strong>Request price</strong>
+                {% elif product.price_mode == "from" %}
+                    <small>From</small>
+                    <strong>{{ product.price|tzs }}</strong>
+                {% else %}
+                    {% if product.old_price %}
+                        <del class="wl-product-price__old">{{ product.old_price|tzs }}</del>
+                    {% endif %}
+                    <strong>{{ product.price|tzs }}</strong>
+                {% endif %}
+            </div>
+
+            <a class="wl-product-card__open" href="{{ product.get_absolute_url }}" aria-label="View {{ product.name }}">
+                →
+            </a>
+        </div>
+    </div>
+</article>

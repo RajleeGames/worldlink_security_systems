@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% load static catalog_tags %}
+
+{% block title %}{{ product.seo_title|default:product.name }} | WorldLink Security Systems{% endblock %}
+{% block meta_description %}{{ product.seo_description|default:product.short_description }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/catalog.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="wl-shop wl-product-detail">
+
+    <nav class="wl-product-breadcrumb">
+        <div class="container">
+            <a href="{% url 'catalog:shop' %}">Shop</a>
+            <span>/</span>
+            <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a>
+            <span>/</span>
+            <span>{{ product.name }}</span>
+        </div>
+    </nav>
+
+    <section class="wl-product-detail__hero">
+        <div class="container wl-product-detail__grid">
+            <div class="wl-product-gallery" data-shop-reveal>
+                <div class="wl-product-gallery__main">
+                    {% if product.primary_image %}
+                        <img
+                            data-gallery-main
+                            src="{{ product.primary_image.url }}"
+                            alt="{{ product.alt_text|default:product.name }}"
+                        >
+                    {% else %}
+                        <div class="wl-shop-placeholder wl-shop-placeholder--detail">
+                            <small>{{ product.category.name }}</small>
+                            <strong>{{ product.name }}</strong>
+                        </div>
+                    {% endif %}
+                </div>
+
+                {% if product.gallery.all %}
+                <div class="wl-product-gallery__thumbs">
+                    {% if product.primary_image %}
+                    <button
+                        type="button"
+                        class="is-active"
+                        data-gallery-thumb="{{ product.primary_image.url }}"
+                        data-gallery-alt="{{ product.alt_text|default:product.name }}"
+                    >
+                        <img src="{{ product.primary_image.url }}" alt="">
+                    </button>
+                    {% endif %}
+                    {% for image in product.gallery.all %}
+                    <button
+                        type="button"
+                        data-gallery-thumb="{{ image.image.url }}"
+                        data-gallery-alt="{{ image.alt_text|default:product.name }}"
+                    >
+                        <img src="{{ image.image.url }}" alt="">
+                    </button>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="wl-product-detail__copy" data-shop-reveal>
+                <span class="wl-shop-category">{{ product.category.name }}</span>
+                <h1>{{ product.name }}</h1>
+
+                <div class="wl-product-detail__identity">
+                    {% if product.brand %}<span>Brand: <strong>{{ product.brand }}</strong></span>{% endif %}
+                    {% if product.model_number %}<span>Model: <strong>{{ product.model_number }}</strong></span>{% endif %}
+                    {% if product.sku %}<span>SKU: <strong>{{ product.sku }}</strong></span>{% endif %}
+                </div>
+
+                <p class="wl-product-detail__lead">{{ product.short_description }}</p>
+
+                <div class="wl-product-detail__price">
+                    {% if product.price_mode == "contact" or not product.price %}
+                        <strong>Request current price</strong>
+                    {% elif product.price_mode == "from" %}
+                        <small>Starting from</small>
+                        <strong>{{ product.price|tzs }}</strong>
+                    {% else %}
+                        {% if product.old_price %}
+                            <del class="wl-product-detail__old-price">{{ product.old_price|tzs }}</del>
+                        {% endif %}
+                        <strong>{{ product.price|tzs }}</strong>
+                    {% endif %}
+                    <span class="wl-availability wl-availability--{{ product.availability }}">
+                        {{ product.get_availability_display }}
+                    </span>
+                </div>
+
+                <div class="wl-product-detail__actions">
+                    <a href="#product-enquiry" class="wl-shop-button wl-shop-button--dark">
+                        Ask about this product
+                    </a>
+                    <a href="{% url 'enquiries:contact' %}" class="wl-shop-button wl-shop-button--outline">
+                        Request full installation quote
+                    </a>
+                </div>
+
+                <div class="wl-product-detail__trust">
+                    <span>WorldLink supplied</span>
+                    <span>Installation available</span>
+                    <span>Technical support</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="wl-product-detail__content">
+        <div class="container wl-product-detail__content-grid">
+            <div class="wl-product-detail__main">
+                {% if product.description %}
+                <section data-shop-reveal>
+                    <span class="wl-shop-kicker">OVERVIEW</span>
+                    <h2>About this product</h2>
+                    <div class="wl-rich-copy">{{ product.description|linebreaks }}</div>
+                </section>
+                {% endif %}
+
+                {% if product.feature_list %}
+                <section data-shop-reveal>
+                    <span class="wl-shop-kicker">KEY FEATURES</span>
+                    <h2>What it gives you</h2>
+                    <ul class="wl-feature-list">
+                        {% for item in product.feature_list %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </section>
+                {% endif %}
+
+                {% if product.specification_list %}
+                <section data-shop-reveal>
+                    <span class="wl-shop-kicker">SPECIFICATIONS</span>
+                    <h2>Technical details</h2>
+                    <div class="wl-spec-list">
+                        {% for item in product.specification_list %}
+                            <div>{{ item }}</div>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endif %}
+            </div>
+
+            <aside id="product-enquiry" class="wl-product-enquiry" data-shop-reveal>
+                <span class="wl-shop-kicker">ENQUIRE</span>
+                <h2>Need this product?</h2>
+                <p>
+                    Send your details and WorldLink can confirm stock, price,
+                    delivery and installation requirements.
+                </p>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    {% for field in enquiry_form %}
+                    <div class="wl-form-field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}
+                            <small class="wl-form-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+
+                    <button class="wl-shop-button wl-shop-button--dark wl-shop-button--full" type="submit">
+                        Send enquiry
+                    </button>
+                </form>
+            </aside>
+        </div>
+    </section>
+
+    {% if related_products %}
+    <section class="wl-shop-section wl-shop-section--soft">
+        <div class="container">
+            <header class="wl-shop-heading" data-shop-reveal>
+                <div>
+                    <span>Related equipment</span>
+                    <h2>More from {{ product.category.name }}.</h2>
+                </div>
+            </header>
+
+            <div class="wl-shop-grid">
+                {% for product in related_products %}
+                    {% include "catalog/partials/product_card.html" with product=product %}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/catalog.js' %}" defer></script>
+{% endblock %}
