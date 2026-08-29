@@ -319,6 +319,12 @@ def _beem_request(recipients, message):
     ):
         raise RuntimeError(f"Beem rejected the SMS request: {decoded}")
 
+    logger.info(
+        "Beem SMS accepted: status=%s response=%s",
+        status_code,
+        decoded,
+    )
+
     return {
         "status_code": status_code,
         "json": decoded,
@@ -350,7 +356,8 @@ def _send_customer_sms(enquiry):
 
     recipients = [
         {
-            "recipient_id": f"customer-{enquiry.pk}",
+            # Beem examples use simple numeric recipient IDs.
+            "recipient_id": 1,
             "dest_addr": phone,
         }
     ]
@@ -381,7 +388,8 @@ def _send_owner_sms(enquiry):
 
     recipients = [
         {
-            "recipient_id": f"owner-{enquiry.pk}-{index}",
+            # Must be unique inside this API request.
+            "recipient_id": index,
             "dest_addr": phone,
         }
         for index, phone in enumerate(phones, start=1)

@@ -1,0 +1,56 @@
+<section
+    class="wl-cookie-consent"
+    id="wl-cookie-consent"
+    data-endpoint="{% url 'visitor_analytics:consent' %}"
+    aria-labelledby="wl-cookie-title"
+    aria-describedby="wl-cookie-description"
+    hidden
+>
+    <div
+        class="wl-cookie-consent__signal"
+        aria-hidden="true"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="wl-cookie-consent__copy">
+        <span class="wl-cookie-consent__eyebrow">
+            Privacy & cookies
+        </span>
+
+        <strong id="wl-cookie-title">
+            Your privacy, your choice.
+        </strong>
+
+        <p id="wl-cookie-description">
+            Necessary cookies keep WorldLink working.
+            With your permission, analytics helps us understand
+            website visits, including pages viewed, device details
+            and IP address.
+            <a href="{% url 'pages:privacy' %}#cookies">
+                View privacy policy
+            </a>
+        </p>
+    </div>
+
+    <div class="wl-cookie-consent__actions">
+        <button
+            class="wl-cookie-consent__button wl-cookie-consent__button--quiet"
+            id="wl-cookie-necessary"
+            type="button"
+        >
+            Necessary only
+        </button>
+
+        <button
+            class="wl-cookie-consent__button wl-cookie-consent__button--primary"
+            id="wl-cookie-accept"
+            type="button"
+        >
+            Accept analytics
+            <span aria-hidden="true">→</span>
+        </button>
+    </div>
+</section>

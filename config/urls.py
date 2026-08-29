@@ -36,6 +36,12 @@ urlpatterns = [
         admin.site.urls,
     ),
 
+    # Cookie consent endpoint and staff visitor analytics panel.
+    path(
+        "",
+        include("visitor_analytics.urls"),
+    ),
+
     path(
         "portal/quotations/",
         include("quotations.urls"),
@@ -117,16 +123,19 @@ urlpatterns = [
     ),
 
     path(
-    "",
-    include("core.urls"),
-),
+        "",
+        include("core.urls"),
+    ),
 
     path(
         "",
         include("pages.urls"),
     ),
 
-    path("shop/", include("catalog.urls")),
+    path(
+        "shop/",
+        include("catalog.urls"),
+    ),
 ]
 
 

@@ -110,6 +110,19 @@
                 {% endif %}
 
                 {% if profile.can_manage_content %}
+                    <a
+                        class="portal-navigation__link {% if active_portal_section == 'analytics' %}is-active{% endif %}"
+                        href="{% url 'visitor_analytics:dashboard' %}"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 19V9"></path>
+                            <path d="M10 19V5"></path>
+                            <path d="M16 19v-7"></path>
+                            <path d="M22 19H2"></path>
+                        </svg>
+                        <span>Visitor analytics</span>
+                    </a>
+
                     <a class="portal-navigation__link" href="/admin/">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="12" r="9"></circle>

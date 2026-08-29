@@ -1,0 +1,135 @@
+{% extends "portal/base.html" %}
+{% load static %}
+
+{% block title %}Visitor {{ visitor.ip_address|default:"Unknown IP" }} | WorldLink{% endblock %}
+{% block page_title %}Visitor detail{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/portal-analytics.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="va-page-heading va-page-heading--detail">
+    <div>
+        <a class="va-back-link" href="{% url 'visitor_analytics:dashboard' %}">
+            ← Back to analytics
+        </a>
+        <span>Visitor record</span>
+        <h1>{{ visitor.ip_address|default:"Unknown IP" }}</h1>
+        <p>Random visitor ID: <code>{{ visitor.visitor_id }}</code></p>
+    </div>
+
+    <div class="va-live-pill">
+        {{ visitor.pageview_count }}
+        page view{{ visitor.pageview_count|pluralize }}
+    </div>
+</section>
+
+<section class="va-detail-grid">
+    <article>
+        <span>Location</span>
+        <strong>{{ visitor.country_code|default:"Unknown" }}</strong>
+        <small>Cloudflare country code</small>
+    </article>
+    <article>
+        <span>Device</span>
+        <strong>{{ visitor.get_device_type_display }}</strong>
+        <small>{{ visitor.browser }} · {{ visitor.operating_system }}</small>
+    </article>
+    <article>
+        <span>First seen</span>
+        <strong>{{ visitor.first_seen|date:"d M Y · H:i" }}</strong>
+        <small>{{ visitor.landing_path|default:"/" }}</small>
+    </article>
+    <article>
+        <span>Last seen</span>
+        <strong>{{ visitor.last_seen|date:"d M Y · H:i" }}</strong>
+        <small>{{ visitor.last_path|default:"/" }}</small>
+    </article>
+</section>
+
+<section class="va-main-grid va-main-grid--detail">
+    <article class="va-panel va-panel--visitors">
+        <header class="va-panel__header">
+            <div>
+                <span>Journey</span>
+                <h2>Page history</h2>
+            </div>
+        </header>
+
+        {% if page_obj.object_list %}
+            <div class="va-table-wrap">
+                <table class="va-table">
+                    <thead>
+                        <tr>
+                            <th>Page</th>
+                            <th>Referrer</th>
+                            <th>Status</th>
+                            <th>Viewed</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for view in page_obj %}
+                            <tr>
+                                <td><strong>{{ view.path }}</strong></td>
+                                <td><small>{{ view.referrer|default:"Direct / unavailable" }}</small></td>
+                                <td><strong>{{ view.status_code }}</strong></td>
+                                <td>
+                                    <strong>{{ view.viewed_at|date:"d M Y" }}</strong>
+                                    <small>{{ view.viewed_at|date:"H:i:s" }}</small>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% if page_obj.paginator.num_pages > 1 %}
+                <nav class="va-pagination">
+                    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                    <div>
+                        {% if page_obj.has_previous %}
+                            <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                        {% endif %}
+                        {% if page_obj.has_next %}
+                            <a href="?page={{ page_obj.next_page_number }}">Next</a>
+                        {% endif %}
+                    </div>
+                </nav>
+            {% endif %}
+        {% else %}
+            <div class="va-empty"><strong>No page history.</strong></div>
+        {% endif %}
+    </article>
+
+    <aside class="va-side-stack">
+        <article class="va-panel va-technical-card">
+            <header class="va-panel__header">
+                <div>
+                    <span>Technical</span>
+                    <h2>Browser information</h2>
+                </div>
+            </header>
+
+            <dl>
+                <div><dt>IP address</dt><dd>{{ visitor.ip_address|default:"Unknown" }}</dd></div>
+                <div><dt>Country</dt><dd>{{ visitor.country_code|default:"Unknown" }}</dd></div>
+                <div><dt>Browser</dt><dd>{{ visitor.browser|default:"Unknown" }}</dd></div>
+                <div><dt>Operating system</dt><dd>{{ visitor.operating_system|default:"Unknown" }}</dd></div>
+                <div><dt>Device type</dt><dd>{{ visitor.get_device_type_display }}</dd></div>
+                <div><dt>Initial referrer</dt><dd>{{ visitor.initial_referrer|default:"Direct / unavailable" }}</dd></div>
+            </dl>
+        </article>
+
+        <article class="va-panel va-user-agent">
+            <header class="va-panel__header">
+                <div>
+                    <span>User agent</span>
+                    <h2>Raw browser string</h2>
+                </div>
+            </header>
+            <p>{{ visitor.user_agent|default:"Unavailable" }}</p>
+        </article>
+    </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,296 @@
+{% extends "portal/base.html" %}
+{% load static %}
+
+{% block title %}Visitor Analytics | WorldLink Staff Portal{% endblock %}
+{% block page_title %}Visitor analytics{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/portal-analytics.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="va-page-heading">
+    <div>
+        <span>Public website intelligence</span>
+        <h1>Visitor analytics</h1>
+        <p>
+            Consent-based first-party website activity. IP data and page
+            history are visible only to authorized WorldLink staff.
+        </p>
+    </div>
+
+    <div class="va-live-pill">
+        <i></i>
+        <span>{{ live_visitors }}</span>
+        live in the last 5 min
+    </div>
+</section>
+
+<section class="va-stat-grid">
+    <article>
+        <span>Visitors today</span>
+        <strong>{{ today_visitors }}</strong>
+        <small>Unique consented browser visitors</small>
+    </article>
+    <article>
+        <span>Page views today</span>
+        <strong>{{ today_page_views }}</strong>
+        <small>Public HTML pages recorded today</small>
+    </article>
+    <article>
+        <span>Live visitors</span>
+        <strong>{{ live_visitors }}</strong>
+        <small>Seen during the last five minutes</small>
+    </article>
+    <article>
+        <span>Stored visitors</span>
+        <strong>{{ total_visitors }}</strong>
+        <small>Subject to {{ retention_days }}-day retention</small>
+    </article>
+</section>
+
+<section class="va-chart-card">
+    <header>
+        <div>
+            <span>Traffic pulse</span>
+            <h2>Last 7 days</h2>
+        </div>
+        <small>Page views</small>
+    </header>
+
+    <div class="va-bar-chart" aria-label="Page views over the last seven days">
+        {% for item in daily %}
+            <div class="va-bar-chart__item">
+                <div class="va-bar-chart__track">
+                    <span style="height: {{ item.height }}%;"></span>
+                </div>
+                <strong>{{ item.count }}</strong>
+                <small>{{ item.day|date:"D" }}</small>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="va-filter-card">
+    <form method="get" class="va-filters">
+        <label>
+            <span>Search</span>
+            <input
+                type="search"
+                name="q"
+                value="{{ query }}"
+                placeholder="IP, page, browser, OS..."
+            >
+        </label>
+
+        <label>
+            <span>Period</span>
+            <select name="range">
+                <option value="today" {% if range_key == 'today' %}selected{% endif %}>Today</option>
+                <option value="7d" {% if range_key == '7d' %}selected{% endif %}>Last 7 days</option>
+                <option value="30d" {% if range_key == '30d' %}selected{% endif %}>Last 30 days</option>
+                <option value="all" {% if range_key == 'all' %}selected{% endif %}>All retained</option>
+            </select>
+        </label>
+
+        <label>
+            <span>Device</span>
+            <select name="device">
+                <option value="">All devices</option>
+                <option value="desktop" {% if device == 'desktop' %}selected{% endif %}>Desktop</option>
+                <option value="mobile" {% if device == 'mobile' %}selected{% endif %}>Mobile</option>
+                <option value="tablet" {% if device == 'tablet' %}selected{% endif %}>Tablet</option>
+                <option value="other" {% if device == 'other' %}selected{% endif %}>Other</option>
+            </select>
+        </label>
+
+        <label>
+            <span>Country</span>
+            <select name="country">
+                <option value="">All countries</option>
+                {% for code in available_countries %}
+                    <option value="{{ code }}" {% if country == code %}selected{% endif %}>
+                        {{ code }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <button type="submit">Apply filters</button>
+        <a href="{% url 'visitor_analytics:dashboard' %}">Reset</a>
+    </form>
+</section>
+
+<section class="va-main-grid">
+    <article class="va-panel va-panel--visitors">
+        <header class="va-panel__header">
+            <div>
+                <span>Visitors</span>
+                <h2>Recent browser sessions</h2>
+            </div>
+            <small>
+                {{ page_obj.paginator.count }} result{{ page_obj.paginator.count|pluralize }}
+            </small>
+        </header>
+
+        {% if page_obj.object_list %}
+            <div class="va-table-wrap">
+                <table class="va-table">
+                    <thead>
+                        <tr>
+                            <th>Visitor</th>
+                            <th>Device</th>
+                            <th>Pages</th>
+                            <th>First seen</th>
+                            <th>Last seen</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for visitor in page_obj %}
+                            <tr>
+                                <td>
+                                    <strong class="va-ip">{{ visitor.ip_address|default:"Unknown IP" }}</strong>
+                                    <small>
+                                        {% if visitor.country_code %}{{ visitor.country_code }} · {% endif %}
+                                        {{ visitor.landing_path|default:"/" }}
+                                    </small>
+                                </td>
+                                <td>
+                                    <strong>{{ visitor.get_device_type_display }}</strong>
+                                    <small>{{ visitor.browser }} · {{ visitor.operating_system }}</small>
+                                </td>
+                                <td>
+                                    <strong>{{ visitor.pageview_count }}</strong>
+                                    <small>{{ visitor.last_path|default:"/" }}</small>
+                                </td>
+                                <td>
+                                    <strong>{{ visitor.first_seen|date:"d M Y" }}</strong>
+                                    <small>{{ visitor.first_seen|date:"H:i" }}</small>
+                                </td>
+                                <td>
+                                    <strong>{{ visitor.last_seen|timesince }} ago</strong>
+                                    <small>{{ visitor.last_seen|date:"d M · H:i" }}</small>
+                                </td>
+                                <td>
+                                    <a
+                                        class="va-row-action"
+                                        href="{% url 'visitor_analytics:visitor_detail' visitor.visitor_id %}"
+                                        aria-label="Open visitor details"
+                                    >→</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% if page_obj.paginator.num_pages > 1 %}
+                <nav class="va-pagination" aria-label="Visitor pages">
+                    <span>
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    </span>
+                    <div>
+                        {% if page_obj.has_previous %}
+                            <a href="?page={{ page_obj.previous_page_number }}&q={{ query|urlencode }}&range={{ range_key }}&device={{ device }}&country={{ country }}">
+                                Previous
+                            </a>
+                        {% endif %}
+                        {% if page_obj.has_next %}
+                            <a href="?page={{ page_obj.next_page_number }}&q={{ query|urlencode }}&range={{ range_key }}&device={{ device }}&country={{ country }}">
+                                Next
+                            </a>
+                        {% endif %}
+                    </div>
+                </nav>
+            {% endif %}
+        {% else %}
+            <div class="va-empty">
+                <strong>No visitor records match these filters.</strong>
+                <p>
+                    Analytics appears here after a public visitor accepts
+                    analytics cookies and opens a tracked page.
+                </p>
+            </div>
+        {% endif %}
+    </article>
+
+    <aside class="va-side-stack">
+        <article class="va-panel">
+            <header class="va-panel__header">
+                <div>
+                    <span>Content</span>
+                    <h2>Top pages</h2>
+                </div>
+            </header>
+            <div class="va-ranking">
+                {% for row in top_pages %}
+                    <div>
+                        <span>{{ forloop.counter|stringformat:"02d" }}</span>
+                        <p>
+                            <strong>{{ row.path }}</strong>
+                            <small>{{ row.visitors }} visitor{{ row.visitors|pluralize }}</small>
+                        </p>
+                        <b>{{ row.views }}</b>
+                    </div>
+                {% empty %}
+                    <div class="va-ranking__empty">No page-view data yet.</div>
+                {% endfor %}
+            </div>
+        </article>
+
+        <article class="va-panel">
+            <header class="va-panel__header">
+                <div>
+                    <span>Locations</span>
+                    <h2>Country codes</h2>
+                </div>
+            </header>
+            <div class="va-ranking va-ranking--countries">
+                {% for row in top_countries %}
+                    <div>
+                        <span>{{ row.country_code }}</span>
+                        <p>
+                            <strong>{{ row.country_code }}</strong>
+                            <small>Cloudflare country code</small>
+                        </p>
+                        <b>{{ row.visitors }}</b>
+                    </div>
+                {% empty %}
+                    <div class="va-ranking__empty">Country data is not available yet.</div>
+                {% endfor %}
+            </div>
+        </article>
+    </aside>
+</section>
+
+<section class="va-panel va-recent-panel">
+    <header class="va-panel__header">
+        <div>
+            <span>Activity stream</span>
+            <h2>Latest page views</h2>
+        </div>
+    </header>
+
+    <div class="va-recent-list">
+        {% for view in recent_views %}
+            <div>
+                <span class="va-recent-list__dot"></span>
+                <p>
+                    <strong>{{ view.path }}</strong>
+                    <small>
+                        {{ view.visitor.ip_address|default:"Unknown IP" }}
+                        ·
+                        {{ view.visitor.get_device_type_display }}
+                    </small>
+                </p>
+                <time datetime="{{ view.viewed_at|date:'c' }}">
+                    {{ view.viewed_at|timesince }} ago
+                </time>
+            </div>
+        {% empty %}
+            <div class="va-empty"><strong>No page views yet.</strong></div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -61,6 +61,12 @@
         href="{% static 'css/site-extras.css' %}"
     >
 
+    <!-- Global privacy / cookie-consent interface -->
+    <link
+        rel="stylesheet"
+        href="{% static 'css/cookie-consent.css' %}"
+    >
+
     {% block extra_css %}{% endblock %}
     {% block extra_head %}{% endblock %}
 
@@ -80,6 +86,12 @@
 
     <script
         src="{% static 'js/site-extras.js' %}"
+        defer
+    ></script>
+
+    <!-- First-party cookie choice controller -->
+    <script
+        src="{% static 'js/cookie-consent.js' %}"
         defer
     ></script>
 </head>
@@ -442,6 +454,15 @@
             Back to top
         </span>
     </button>
+
+
+    <!-- =====================================================
+         PRIVACY / COOKIE CONSENT
+         Included once here so it is available on every public
+         page that extends base.html.
+         ===================================================== -->
+
+    {% include "visitor_analytics/cookie_banner.html" %}
 
 
     {% block extra_js %}{% endblock %}

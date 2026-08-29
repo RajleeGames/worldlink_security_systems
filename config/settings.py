@@ -66,6 +66,7 @@ INSTALLED_APPS = [
     "enquiries",
     "insights",
     "catalog",
+    "visitor_analytics.apps.VisitorAnalyticsConfig",
     "quotations.apps.QuotationsConfig",
     "portal.apps.PortalConfig",
 ]
@@ -79,6 +80,7 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
+    "visitor_analytics.middleware.VisitorAnalyticsMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
@@ -245,6 +247,12 @@ STATICFILES_DIRS = [
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# Public static files must be readable/traversable by Nginx.
+# This is deliberately configured on the staticfiles storage itself,
+# instead of weakening private/media upload permissions.
+STATIC_FILE_PERMISSIONS = 0o644
+STATIC_DIRECTORY_PERMISSIONS = 0o755
+
 STORAGES = {
     "default": {
         "BACKEND": (
@@ -257,6 +265,12 @@ STORAGES = {
             "django.contrib.staticfiles.storage."
             "StaticFilesStorage"
         ),
+        "OPTIONS": {
+            "file_permissions_mode": STATIC_FILE_PERMISSIONS,
+            "directory_permissions_mode": (
+                STATIC_DIRECTORY_PERMISSIONS
+            ),
+        },
     },
 }
 
@@ -266,6 +280,12 @@ if not DEBUG:
             "django.contrib.staticfiles.storage."
             "ManifestStaticFilesStorage"
         ),
+        "OPTIONS": {
+            "file_permissions_mode": STATIC_FILE_PERMISSIONS,
+            "directory_permissions_mode": (
+                STATIC_DIRECTORY_PERMISSIONS
+            ),
+        },
     }
 
 
@@ -276,6 +296,8 @@ if not DEBUG:
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
+# Keep uploaded/media files on the existing restrictive permissions.
+# The staticfiles storage above has its own public 0644/0755 modes.
 FILE_UPLOAD_PERMISSIONS = 0o640
 FILE_UPLOAD_DIRECTORY_PERMISSIONS = 0o750
 
@@ -562,6 +584,40 @@ MICROSOFT_CLARITY_ID = config(
     default="",
 )
 
+# First-party visitor analytics is opt-in.
+WORLDLINK_ANALYTICS_REQUIRE_CONSENT = config(
+    "WORLDLINK_ANALYTICS_REQUIRE_CONSENT",
+    default=True,
+    cast=bool,
+)
+
+WORLDLINK_ANALYTICS_RETENTION_DAYS = config(
+    "WORLDLINK_ANALYTICS_RETENTION_DAYS",
+    default=90,
+    cast=int,
+)
+
+WORLDLINK_COOKIE_CONSENT_DAYS = config(
+    "WORLDLINK_COOKIE_CONSENT_DAYS",
+    default=180,
+    cast=int,
+)
+
+# These paths must never appear in the public visitor panel.
+WORLDLINK_ANALYTICS_EXCLUDED_PREFIXES = (
+    "/admin/",
+    "/portal/",
+    "/static/",
+    "/media/",
+    "/privacy/consent/",
+    "/favicon.ico",
+    "/robots.txt",
+    "/sitemap",
+    "/service-worker.js",
+    "/manifest.json",
+    "/offline/",
+)
+
 SEO_TWITTER_USERNAME = config(
     "SEO_TWITTER_USERNAME",
     default="",
@@ -746,6 +802,14 @@ LOGGING = {
         },
 
         "quotations": {
+            "handlers": [
+                "console",
+            ],
+            "level": DJANGO_LOG_LEVEL,
+            "propagate": False,
+        },
+
+        "visitor_analytics": {
             "handlers": [
                 "console",
             ],
