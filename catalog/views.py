@@ -6,6 +6,7 @@ from products.models import Product as SoftwareProduct
 
 from .forms import CatalogEnquiryForm
 from .models import CatalogCategory, CatalogEnquiry, CatalogProduct, SoftwarePricing
+from .services.notifications import notify_catalog_enquiry
 
 
 def shop(request):
@@ -112,9 +113,15 @@ def product_detail(request, slug):
         enquiry.item_type = CatalogEnquiry.ItemType.HARDWARE
         enquiry.hardware_product = product
         enquiry.save()
+
+        # The enquiry is already safely stored before any external service is called.
+        # Email/SMS failures are isolated inside the notification service and logged,
+        # so a temporary Zoho/Beem problem never loses the customer's enquiry.
+        notify_catalog_enquiry(enquiry)
+
         messages.success(
             request,
-            "Thank you. WorldLink received your product enquiry and will contact you.",
+            "Thank you. WorldLink received your product enquiry and will contact you shortly.",
         )
         return redirect(product.get_absolute_url())
 

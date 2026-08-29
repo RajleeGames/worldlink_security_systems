@@ -256,5 +256,19 @@ class CatalogEnquiry(models.Model):
     class Meta:
         ordering = ("-created_at",)
 
+    @property
+    def reference(self):
+        if not self.pk:
+            return "WL-SHOP"
+        return f"WL-SHOP-{self.pk:06d}"
+
+    @property
+    def item_name(self):
+        if self.hardware_product_id and self.hardware_product:
+            return self.hardware_product.name
+        if self.software_product_id and self.software_product:
+            return self.software_product.name
+        return "General shop enquiry"
+
     def __str__(self):
-        return f"{self.name} — {self.get_item_type_display()}"
+        return f"{self.reference} — {self.name} — {self.item_name}"

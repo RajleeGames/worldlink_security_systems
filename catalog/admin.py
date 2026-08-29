@@ -89,7 +89,15 @@ class SoftwarePricingAdmin(admin.ModelAdmin):
 
 @admin.register(CatalogEnquiry)
 class CatalogEnquiryAdmin(admin.ModelAdmin):
-    list_display = ("name", "phone", "item_type", "quantity", "is_read", "created_at")
+    list_display = (
+        "reference",
+        "item_name",
+        "name",
+        "phone",
+        "quantity",
+        "is_read",
+        "created_at",
+    )
     list_filter = ("item_type", "is_read", "created_at")
     list_editable = ("is_read",)
     search_fields = (
@@ -98,6 +106,35 @@ class CatalogEnquiryAdmin(admin.ModelAdmin):
         "email",
         "company",
         "hardware_product__name",
+        "hardware_product__sku",
+        "hardware_product__model_number",
         "software_product__name",
     )
-    readonly_fields = ("created_at",)
+    readonly_fields = (
+        "reference",
+        "item_name",
+        "created_at",
+    )
+    fieldsets = (
+        ("Enquiry", {
+            "fields": (
+                "reference",
+                "item_type",
+                "hardware_product",
+                "software_product",
+                "item_name",
+                "quantity",
+                "message",
+                "is_read",
+                "created_at",
+            )
+        }),
+        ("Customer", {
+            "fields": (
+                "name",
+                "phone",
+                "email",
+                "company",
+            )
+        }),
+    )

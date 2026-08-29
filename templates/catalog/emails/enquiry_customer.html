@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ reference }} — WorldLink enquiry received</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f7fa;font-family:Arial,Helvetica,sans-serif;color:#102b3c;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f3f7fa;padding:28px 12px;">
+<tr>
+<td align="center">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:680px;background:#ffffff;border:1px solid #dce8ee;border-radius:16px;overflow:hidden;">
+    <tr>
+        <td style="padding:30px;background:#eaf7fc;border-bottom:1px solid #d7e9f1;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0876ad;">WORLDLINK SECURITY SYSTEMS</div>
+            <h1 style="margin:8px 0 0;font-size:25px;line-height:1.2;color:#0b3e63;">We received your enquiry.</h1>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding:30px;">
+            <p style="margin:0;color:#314b5a;font-size:15px;line-height:1.7;">Hi {{ enquiry.name }},</p>
+            <p style="margin:12px 0 0;color:#314b5a;font-size:15px;line-height:1.7;">
+                Thank you for contacting WorldLink about <strong>{{ item_name }}</strong>.
+                Our team has received your request and will follow up with stock, pricing, delivery or installation information as required.
+            </p>
+
+            <div style="margin-top:22px;padding:18px;background:#f6fafc;border:1px solid #e0ebf0;border-radius:12px;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="font-size:14px;border-collapse:collapse;">
+                    <tr><td style="padding:7px 0;color:#6a7d88;width:135px;">Reference</td><td style="padding:7px 0;font-weight:700;">{{ reference }}</td></tr>
+                    <tr><td style="padding:7px 0;color:#6a7d88;">Product</td><td style="padding:7px 0;">{{ item_name }}</td></tr>
+                    <tr><td style="padding:7px 0;color:#6a7d88;">Quantity</td><td style="padding:7px 0;">{{ enquiry.quantity }}</td></tr>
+                    <tr><td style="padding:7px 0;color:#6a7d88;">Website price</td><td style="padding:7px 0;">{{ price_label }}</td></tr>
+                </table>
+            </div>
+
+            <div style="margin-top:24px;">
+                <a href="{{ item_url }}" style="display:inline-block;padding:13px 18px;background:#0b3e63;color:#ffffff;text-decoration:none;border-radius:9px;font-size:14px;font-weight:700;">View product →</a>
+            </div>
+
+            <p style="margin:24px 0 0;color:#617582;font-size:13px;line-height:1.65;">
+                If you need to add more information, reply to this email and include reference <strong>{{ reference }}</strong>.
+            </p>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding:18px 30px;background:#f8fbfd;border-top:1px solid #e4edf2;color:#788995;font-size:12px;line-height:1.5;">
+            WorldLink Security Systems · Security · Networking · Software<br>
+            {% if public_email %}{{ public_email }}{% endif %}
+        </td>
+    </tr>
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>

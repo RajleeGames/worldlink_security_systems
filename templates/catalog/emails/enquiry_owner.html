@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ reference }} — New WorldLink shop enquiry</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f7fa;font-family:Arial,Helvetica,sans-serif;color:#102b3c;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f3f7fa;padding:28px 12px;">
+<tr>
+<td align="center">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:720px;background:#ffffff;border:1px solid #dce8ee;border-radius:16px;overflow:hidden;">
+    <tr>
+        <td style="padding:28px 30px;background:#eaf7fc;border-bottom:1px solid #d7e9f1;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0876ad;">WORLDLINK SHOP</div>
+            <h1 style="margin:8px 0 0;font-size:25px;line-height:1.2;color:#0b3e63;">New product enquiry</h1>
+            <p style="margin:8px 0 0;color:#617582;font-size:14px;">Reference {{ reference }}</p>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding:28px 30px;">
+            <h2 style="margin:0 0 18px;font-size:20px;color:#102b3c;">{{ item_name }}</h2>
+
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;font-size:14px;">
+                <tr><td style="padding:9px 0;color:#6a7d88;width:145px;border-bottom:1px solid #edf2f5;">Customer</td><td style="padding:9px 0;font-weight:700;border-bottom:1px solid #edf2f5;">{{ enquiry.name }}</td></tr>
+                <tr><td style="padding:9px 0;color:#6a7d88;border-bottom:1px solid #edf2f5;">Phone</td><td style="padding:9px 0;border-bottom:1px solid #edf2f5;"><a href="tel:{{ enquiry.phone }}" style="color:#0876ad;text-decoration:none;">{{ enquiry.phone }}</a></td></tr>
+                <tr><td style="padding:9px 0;color:#6a7d88;border-bottom:1px solid #edf2f5;">Email</td><td style="padding:9px 0;border-bottom:1px solid #edf2f5;">{% if enquiry.email %}<a href="mailto:{{ enquiry.email }}" style="color:#0876ad;text-decoration:none;">{{ enquiry.email }}</a>{% else %}Not provided{% endif %}</td></tr>
+                <tr><td style="padding:9px 0;color:#6a7d88;border-bottom:1px solid #edf2f5;">Company</td><td style="padding:9px 0;border-bottom:1px solid #edf2f5;">{{ enquiry.company|default:"Not provided" }}</td></tr>
+                <tr><td style="padding:9px 0;color:#6a7d88;border-bottom:1px solid #edf2f5;">Quantity</td><td style="padding:9px 0;border-bottom:1px solid #edf2f5;">{{ enquiry.quantity }}</td></tr>
+                <tr><td style="padding:9px 0;color:#6a7d88;border-bottom:1px solid #edf2f5;">Website price</td><td style="padding:9px 0;border-bottom:1px solid #edf2f5;">{{ price_label }}</td></tr>
+                <tr><td style="padding:9px 0;color:#6a7d88;">Submitted</td><td style="padding:9px 0;">{{ enquiry.created_at|date:"d M Y, H:i" }}</td></tr>
+            </table>
+
+            {% if enquiry.message %}
+            <div style="margin-top:22px;padding:18px;background:#f6fafc;border:1px solid #e0ebf0;border-radius:12px;">
+                <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#6a7d88;text-transform:uppercase;">Customer message</div>
+                <p style="margin:9px 0 0;white-space:pre-line;line-height:1.65;color:#314b5a;">{{ enquiry.message }}</p>
+            </div>
+            {% endif %}
+
+            <div style="margin-top:24px;">
+                <a href="{{ admin_url }}" style="display:inline-block;padding:13px 18px;background:#0b3e63;color:#ffffff;text-decoration:none;border-radius:9px;font-size:14px;font-weight:700;">Open enquiry in admin →</a>
+                <a href="{{ item_url }}" style="display:inline-block;margin-left:8px;padding:12px 18px;border:1px solid #cbdce5;color:#0b3e63;text-decoration:none;border-radius:9px;font-size:14px;font-weight:700;">View product</a>
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding:18px 30px;background:#f8fbfd;border-top:1px solid #e4edf2;color:#788995;font-size:12px;line-height:1.5;">
+            This alert was generated automatically from the WorldLink product catalogue enquiry form.
+        </td>
+    </tr>
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>
