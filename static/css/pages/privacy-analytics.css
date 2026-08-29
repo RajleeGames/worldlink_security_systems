@@ -1,0 +1,176 @@
+/* =========================================================
+   WORLDLINK PRIVACY — COOKIE / ANALYTICS DISCLOSURE
+   Adds to the existing pages/privacy.css without replacing it.
+   ========================================================= */
+
+.privacy-analytics-panel,
+.privacy-analytics-panel * {
+    box-sizing: border-box;
+}
+
+.privacy-analytics-panel {
+    display: grid;
+    gap: 16px;
+    margin-top: 28px;
+    padding: clamp(20px, 3vw, 28px);
+    border: 1px solid #dbe9ef;
+    border-radius: 12px;
+    background: #f7fcfe;
+}
+
+.privacy-analytics-panel__heading {
+    display: grid;
+    gap: 5px;
+}
+
+.privacy-analytics-panel__heading > span {
+    color: #0d7fb6;
+    font-size: 0.68rem;
+    font-weight: 780;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+}
+
+.privacy-analytics-panel__heading h3 {
+    margin: 0;
+    color: #293840;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.privacy-analytics-panel > p {
+    margin: 0;
+    color: #667883;
+    font-size: 0.86rem;
+    line-height: 1.75;
+}
+
+.privacy-analytics-panel > p strong {
+    color: #344650;
+}
+
+.privacy-analytics-panel__choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.privacy-analytics-panel__choices article {
+    display: grid;
+    align-content: start;
+    gap: 7px;
+    padding: 16px;
+    border: 1px solid #dfe9ee;
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+.privacy-analytics-panel__choices article > span {
+    color: #0d7fb6;
+    font-size: 0.64rem;
+    font-weight: 780;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.privacy-analytics-panel__choices article > strong {
+    color: #344650;
+    font-size: 0.83rem;
+}
+
+.privacy-analytics-panel__choices article > p {
+    margin: 0;
+    color: #77868f;
+    font-size: 0.76rem;
+    line-height: 1.65;
+}
+
+.privacy-analytics-panel__data {
+    padding: 17px;
+    border: 1px solid #dce9ef;
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+.privacy-analytics-panel__data > span {
+    display: block;
+    margin-bottom: 10px;
+    color: #40515c;
+    font-size: 0.8rem;
+    font-weight: 720;
+}
+
+.privacy-analytics-panel__data .privacy-list {
+    margin-bottom: 0;
+}
+
+.privacy-analytics-panel__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 2px;
+}
+
+.privacy-analytics-panel__button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 14px;
+    border: 1px solid #149bd7;
+    border-radius: 8px;
+    background: #149bd7;
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 760;
+    cursor: pointer;
+    transition:
+        transform 160ms ease,
+        background 160ms ease,
+        border-color 160ms ease;
+}
+
+.privacy-analytics-panel__button:hover {
+    transform: translateY(-1px);
+    border-color: #0d7fb6;
+    background: #0d7fb6;
+}
+
+.privacy-analytics-panel__button span {
+    transition: transform 160ms ease;
+}
+
+.privacy-analytics-panel__button:hover span {
+    transform: translateX(2px);
+}
+
+.privacy-analytics-panel__actions small {
+    color: #83919a;
+    font-size: 0.72rem;
+}
+
+@media (max-width: 680px) {
+    .privacy-analytics-panel__choices {
+        grid-template-columns: 1fr;
+    }
+
+    .privacy-analytics-panel__actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .privacy-analytics-panel__button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .privacy-analytics-panel__button,
+    .privacy-analytics-panel__button span {
+        transition: none !important;
+    }
+}
