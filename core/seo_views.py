@@ -29,6 +29,7 @@ SITEMAP_SECTIONS = (
     "static",
     "services",
     "products",
+    "catalog",
     "projects",
     "insights",
 )

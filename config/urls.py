@@ -13,6 +13,7 @@ from core.seo_views import (
     sitemap_index_xml,
 )
 from core.sitemaps import (
+    CatalogProductSitemap,
     InsightSitemap,
     ProductSitemap,
     ProjectSitemap,
@@ -25,6 +26,7 @@ sitemaps = {
     "static": StaticViewSitemap,
     "services": ServiceSitemap,
     "products": ProductSitemap,
+    "catalog": CatalogProductSitemap,
     "projects": ProjectSitemap,
     "insights": InsightSitemap,
 }

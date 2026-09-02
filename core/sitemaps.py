@@ -1,6 +1,6 @@
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
-
+from catalog.models import CatalogProduct
 from insights.models import InsightPost
 from products.models import Product
 from projects.models import Project
@@ -49,6 +49,7 @@ class StaticViewSitemap(Sitemap):
         return [
             "pages:home",
             "pages:about",
+            "catalog:shop",
             "services:list",
             "products:list",
             "projects:list",
@@ -65,6 +66,7 @@ class StaticViewSitemap(Sitemap):
             "pages:home": 1.0,
             "services:list": 0.9,
             "products:list": 0.9,
+            "catalog:shop": 0.9,
             "projects:list": 0.8,
             "pages:about": 0.7,
             "insights:list": 0.7,
@@ -75,6 +77,7 @@ class StaticViewSitemap(Sitemap):
     def changefreq(self, item):
         return {
             "pages:home": "weekly",
+            "catalog:shop": "daily",
             "services:list": "weekly",
             "products:list": "weekly",
             "projects:list": "weekly",
@@ -140,6 +143,25 @@ class InsightSitemap(Sitemap):
 
     def lastmod(self, obj):
         return object_last_modified(obj)
+
+    def location(self, obj):
+        return obj.get_absolute_url()
+
+
+class CatalogProductSitemap(Sitemap):
+    protocol = "https"
+    changefreq = "weekly"
+    priority = 0.8
+
+    def items(self):
+        return (
+            CatalogProduct.objects
+            .filter(is_active=True)
+            .order_by("pk")
+        )
+
+    def lastmod(self, obj):
+        return obj.updated_at
 
     def location(self, obj):
         return obj.get_absolute_url()
