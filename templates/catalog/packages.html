@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Equipment packages | WorldLink Shop{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/catalog.css' %}?v=store-3">{% endblock %}
+{% block content %}<div class="wls-shop">{% include 'catalog/partials/storebar.html' %}<div class="container wls-wrap">
+<nav class="wls-crumb" aria-label="Breadcrumb"><a href="{% url 'catalog:shop' %}">Shop</a><span>/</span><span>Equipment packages</span></nav>
+<section class="wls-pkg-hero"><div><span class="wls-overline">WORLDLINK SOLUTIONS</span><h1>Build your complete system.</h1><p>Start with the right equipment, select quantities and send a single quotation request to our technical team.</p></div><a href="{% url 'catalog:shop' %}" class="wls-text-link">Browse individual products →</a></section>
+<section class="wls-pkg-showcase"><div class="wls-section-head"><h2>Choose your solution</h2><small>Real products from our catalogue</small></div>{% include 'catalog/partials/package_cards.html' %}</section>
+<section class="wls-pkg-process" aria-label="How it works"><div><span>01</span><h2>Choose equipment</h2><p>Pick the items and quantities you need.</p></div><div><span>02</span><h2>Review your basket</h2><p>See current listed prices and request a quote.</p></div><div><span>03</span><h2>Confirm with WorldLink</h2><p>Our team verifies compatibility, stock, delivery and installation before payment.</p></div></section>
+<div class="wls-pkg-detail-link"><div><strong>Need advice before selecting?</strong><p>Tell our team about the site and your requirements.</p></div><a class="wls-primary" href="{% url 'enquiries:contact' %}">Contact WorldLink →</a></div>
+</div>{% include 'catalog/partials/dialog.html' %}</div>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/catalog.js' %}?v=store-2" defer></script>{% endblock %}

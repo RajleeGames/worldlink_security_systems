@@ -1,0 +1,15 @@
+<div class="wls-pkg-grid">
+{% for card in packages %}
+<a class="wls-pkg-card" href="{% url 'catalog:package_detail' kind=card.key %}">
+  <div class="wls-pkg-image">
+  {% if card.image_product.primary_image %}<img src="{{ card.image_product.primary_image.url }}" alt="{{ card.image_product.alt_text|default:card.image_product.name }}" width="260" height="160" loading="lazy">
+  {% else %}<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  {% if card.icon == 'camera' %}<path d="M9 13h24l7 7-7 10H9zM18 30v7h-7M33 13v17"/><circle cx="34" cy="22" r="3"/>
+  {% elif card.icon == 'wifi' %}<path d="M6 17a27 27 0 0 1 36 0M12 24a18 18 0 0 1 24 0M19 31a7 7 0 0 1 10 0"/><circle cx="24" cy="38" r="1.8"/>
+  {% elif card.icon == 'lock' %}<rect x="12" y="21" width="24" height="19" rx="3"/><path d="M17 21v-7a7 7 0 0 1 14 0v7M24 29v4"/>
+  {% else %}<path d="m24 5 16 7v12c0 9-16 18-16 18S8 33 8 24V12zM26 13l-8 12h8l-4 10"/>{% endif %}</svg>{% endif %}
+  </div>
+  <div class="wls-pkg-copy"><small>{{ card.subtitle }}</small><h3>{{ card.title }}</h3><span>Build your package <span aria-hidden="true">→</span></span></div>
+</a>
+{% endfor %}
+</div>

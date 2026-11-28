@@ -1,58 +1,9 @@
 {% load catalog_tags %}
-<article class="wl-product-card" data-shop-reveal>
-    <a class="wl-product-card__media" href="{{ product.get_absolute_url }}">
-        {% if product.primary_image %}
-            <img
-                src="{{ product.primary_image.url }}"
-                alt="{{ product.alt_text|default:product.name }}"
-                loading="lazy"
-            >
-        {% else %}
-            <div class="wl-shop-placeholder">
-                <small>{{ product.category.name }}</small>
-                <strong>{{ product.name }}</strong>
-            </div>
-        {% endif %}
-
-        <div class="wl-product-card__badges">
-            {% if product.is_new %}<span>New</span>{% endif %}
-            {% if product.availability == "in_stock" %}
-                <span class="is-stock">In stock</span>
-            {% elif product.availability == "limited" %}
-                <span>Limited</span>
-            {% elif product.availability == "order" %}
-                <span>On order</span>
-            {% endif %}
-        </div>
-    </a>
-
-    <div class="wl-product-card__body">
-        <div class="wl-product-card__meta">
-            <span>{{ product.category.name }}</span>
-            {% if product.brand %}<small>{{ product.brand }}</small>{% endif %}
-        </div>
-
-        <h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
-        <p>{{ product.short_description }}</p>
-
-        <div class="wl-product-card__bottom">
-            <div class="wl-product-price">
-                {% if product.price_mode == "contact" or not product.price %}
-                    <strong>Request price</strong>
-                {% elif product.price_mode == "from" %}
-                    <small>From</small>
-                    <strong>{{ product.price|tzs }}</strong>
-                {% else %}
-                    {% if product.old_price %}
-                        <del class="wl-product-price__old">{{ product.old_price|tzs }}</del>
-                    {% endif %}
-                    <strong>{{ product.price|tzs }}</strong>
-                {% endif %}
-            </div>
-
-            <a class="wl-product-card__open" href="{{ product.get_absolute_url }}" aria-label="View {{ product.name }}">
-                →
-            </a>
-        </div>
-    </div>
+<article class="wls-card" data-wls-product data-id="{{ product.pk }}" data-name="{{ product.name }}" data-url="{{ product.get_absolute_url }}" data-image="{% if product.primary_image %}{{ product.primary_image.url }}{% endif %}" data-brand="{{ product.brand }}" data-model="{{ product.model_number }}" data-stock="{{ product.get_availability_display }}" data-description="{{ product.short_description }}" data-price="{% if product.price_mode == 'contact' or product.price is None %}Request price{% elif product.price_mode == 'from' %}From {{ product.price|tzs }}{% else %}{{ product.price|tzs }}{% endif %}">
+ <div class="wls-card-media"><a href="{{ product.get_absolute_url }}" aria-label="View {{ product.name }}">{% if product.primary_image %}<img src="{{ product.primary_image.url }}" alt="{{ product.alt_text|default:product.name }}" loading="lazy" width="320" height="240">{% else %}<div class="wls-placeholder">Image unavailable</div>{% endif %}</a>
+ <div class="wls-card-flags">{% if product.is_new %}<span>New</span>{% endif %}{% if product.price_mode == 'fixed' and product.price is not None and product.old_price > product.price %}<span class="wls-offer">Offer</span>{% endif %}</div>
+ <div class="wls-card-tools"><button type="button" data-wls-save aria-label="Save {{ product.name }}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button><button type="button" data-wls-compare aria-label="Compare {{ product.name }}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4"/></svg></button><button type="button" data-wls-preview aria-label="Quick view {{ product.name }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+ <div class="wls-card-copy"><div class="wls-meta">{{ product.brand|default:product.category.name }}</div><h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3><p class="wls-card-desc">{{ product.short_description }}</p><span class="wls-stock wls-stock-{{ product.availability }}">{{ product.get_availability_display }}</span>
+ <div class="wls-price">{% if product.price_mode == 'contact' or product.price is None %}<strong>Request price</strong>{% elif product.price_mode == 'from' %}<small>From</small><strong>{{ product.price|tzs }}</strong>{% else %}<strong>{{ product.price|tzs }}</strong>{% if product.old_price > product.price %}<del>{{ product.old_price|tzs }}</del>{% endif %}{% endif %}</div>
+ <form method="post" action="{% url 'catalog:basket' %}" class="wls-card-quote">{% csrf_token %}<input type="hidden" name="action" value="add"><input type="hidden" name="product_id" value="{{ product.pk }}"><button type="submit">+ Add to quote</button></form></div>
 </article>

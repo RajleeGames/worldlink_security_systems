@@ -64,408 +64,58 @@ function setupHeaderScrollState() {
    ========================================================= */
 
 function setupDesktopDropdowns() {
-    const dropdowns = Array.from(
-        document.querySelectorAll(
-            "[data-dropdown]"
-        )
-    );
-
-    const overlay = document.getElementById(
-        "site-nav-overlay"
-    );
-
-    if (!dropdowns.length) {
-        return;
+    const dropdowns = [...document.querySelectorAll('[data-dropdown]')];
+    const overlay = document.getElementById('site-nav-overlay');
+    const desktop = matchMedia('(min-width: 961px)');
+    const hover = matchMedia('(hover: hover) and (pointer: fine)');
+    let active = null, pinned = false, timer = 0;
+    const triggerOf = d => d?.querySelector('[data-dropdown-trigger]');
+    const panelOf = d => d?.querySelector('[data-dropdown-panel]');
+    const isOpen = d => !!d?.classList.contains('is-open');
+    const blocked = () => !desktop.matches || document.body.classList.contains('search-is-open') || document.body.classList.contains('navigation-locked');
+    function cancel() { clearTimeout(timer); timer = 0; }
+    function overlayState(on) {
+        document.body.classList.toggle('has-navigation-dropdown', on);
+        if (overlay) {overlay.setAttribute('aria-hidden', String(!on)); overlay.tabIndex = -1;}
     }
-
-    const desktopQuery =
-        window.matchMedia(
-            "(min-width: 961px)"
-        );
-
-    const hideTimers = new WeakMap();
-    const closeTimers = new WeakMap();
-
-    let activeDropdown = null;
-
-
-    function clearTimer(
-        timerMap,
-        dropdown
-    ) {
-        const timer =
-            timerMap.get(dropdown);
-
-        if (!timer) {
-            return;
-        }
-
-        window.clearTimeout(timer);
-        timerMap.delete(dropdown);
+    function closeAll({focus=false}={}) {
+        cancel();
+        const previous = active;
+        dropdowns.forEach(d => {d.classList.remove('is-open');triggerOf(d)?.setAttribute('aria-expanded','false');const p=panelOf(d);if(p)p.hidden=true;});
+        active=null;pinned=false;overlayState(false);
+        if (focus && previous) triggerOf(previous)?.focus({preventScroll:true});
     }
-
-
-    function updateBodyState() {
-        const hasOpenDropdown =
-            dropdowns.some((dropdown) =>
-                dropdown.classList.contains(
-                    "is-open"
-                )
-            );
-
-        document.body.classList.toggle(
-            "has-navigation-dropdown",
-            hasOpenDropdown
-        );
-
-        if (overlay) {
-            overlay.setAttribute(
-                "aria-hidden",
-                hasOpenDropdown
-                    ? "false"
-                    : "true"
-            );
-
-            overlay.tabIndex =
-                hasOpenDropdown
-                    ? 0
-                    : -1;
-        }
+    function open(d, pin=false) {
+        if (blocked()) return;
+        cancel();
+        if (active === d && isOpen(d)) {pinned = pinned || pin; return;}
+        closeAll();
+        const p=panelOf(d), t=triggerOf(d); if(!p||!t)return;
+        active=d;pinned=pin;p.hidden=false;
+        void p.offsetWidth;
+        d.classList.add('is-open');t.setAttribute('aria-expanded','true');overlayState(true);
     }
-
-
-    function finishHide(
-        dropdown,
-        panel
-    ) {
-        if (
-            !dropdown.classList.contains(
-                "is-open"
-            )
-        ) {
-            panel.hidden = true;
-        }
-
-        hideTimers.delete(dropdown);
+    function delayedClose(d) {
+        cancel();
+        if(pinned)return;
+        timer=setTimeout(()=>{if(active===d&&!pinned&&!d.contains(document.activeElement))closeAll();},280);
     }
-
-
-    function closeDropdown(
-        dropdown,
-        {
-            immediate = false,
-        } = {}
-    ) {
-        const trigger =
-            dropdown.querySelector(
-                "[data-dropdown-trigger]"
-            );
-
-        const panel =
-            dropdown.querySelector(
-                "[data-dropdown-panel]"
-            );
-
-        clearTimer(
-            closeTimers,
-            dropdown
-        );
-
-        clearTimer(
-            hideTimers,
-            dropdown
-        );
-
-        dropdown.classList.remove(
-            "is-open"
-        );
-
-        trigger?.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
-        if (activeDropdown === dropdown) {
-            activeDropdown = null;
-        }
-
-        updateBodyState();
-
-        if (!panel) {
-            return;
-        }
-
-        if (immediate) {
-            panel.hidden = true;
-            return;
-        }
-
-        const timer =
-            window.setTimeout(
-                () => {
-                    finishHide(
-                        dropdown,
-                        panel
-                    );
-                },
-                210
-            );
-
-        hideTimers.set(
-            dropdown,
-            timer
-        );
+    for(const d of dropdowns) {
+        const t=triggerOf(d),p=panelOf(d);if(!t||!p)continue;
+        t.addEventListener('click', e=>{e.preventDefault();e.stopPropagation();if(active===d&&isOpen(d)&&pinned)closeAll();else open(d,true);});
+        d.addEventListener('pointerenter', e=>{if(hover.matches&&e.pointerType==='mouse')open(d);});
+        d.addEventListener('pointerleave', e=>{if(hover.matches&&e.pointerType==='mouse')delayedClose(d);});
+        d.addEventListener('focusout', e=>{if(active===d&&!d.contains(e.relatedTarget))closeAll();});
+        t.addEventListener('keydown', e=>{if(e.key==='ArrowDown'){e.preventDefault();open(d,true);p.querySelector('a[href]')?.focus();}});
+        p.addEventListener('click', e=>{if(e.target.closest('a'))closeAll();});
     }
-
-
-    function closeAllDropdowns({
-        immediate = false,
-    } = {}) {
-        dropdowns.forEach((dropdown) => {
-            closeDropdown(
-                dropdown,
-                {
-                    immediate,
-                }
-            );
-        });
-    }
-
-
-    function openDropdown(dropdown) {
-        if (!desktopQuery.matches) {
-            return;
-        }
-
-        const trigger =
-            dropdown.querySelector(
-                "[data-dropdown-trigger]"
-            );
-
-        const panel =
-            dropdown.querySelector(
-                "[data-dropdown-panel]"
-            );
-
-        if (!trigger || !panel) {
-            return;
-        }
-
-        if (
-            activeDropdown &&
-            activeDropdown !== dropdown
-        ) {
-            closeDropdown(
-                activeDropdown,
-                {
-                    immediate: true,
-                }
-            );
-        }
-
-        clearTimer(
-            closeTimers,
-            dropdown
-        );
-
-        clearTimer(
-            hideTimers,
-            dropdown
-        );
-
-        panel.hidden = false;
-
-        window.requestAnimationFrame(() => {
-            dropdown.classList.add(
-                "is-open"
-            );
-
-            trigger.setAttribute(
-                "aria-expanded",
-                "true"
-            );
-
-            activeDropdown = dropdown;
-            updateBodyState();
-        });
-    }
-
-
-    function scheduleClose(dropdown) {
-        clearTimer(
-            closeTimers,
-            dropdown
-        );
-
-        const timer =
-            window.setTimeout(
-                () => {
-                    closeDropdown(
-                        dropdown
-                    );
-                },
-                170
-            );
-
-        closeTimers.set(
-            dropdown,
-            timer
-        );
-    }
-
-
-    dropdowns.forEach((dropdown) => {
-        const trigger =
-            dropdown.querySelector(
-                "[data-dropdown-trigger]"
-            );
-
-        const panel =
-            dropdown.querySelector(
-                "[data-dropdown-panel]"
-            );
-
-        if (!trigger || !panel) {
-            return;
-        }
-
-
-        trigger.addEventListener(
-            "click",
-            (event) => {
-                event.preventDefault();
-                event.stopPropagation();
-
-                const isOpen =
-                    dropdown.classList.contains(
-                        "is-open"
-                    );
-
-                if (isOpen) {
-                    closeDropdown(dropdown);
-                } else {
-                    openDropdown(dropdown);
-                }
-            }
-        );
-
-
-        dropdown.addEventListener(
-            "pointerenter",
-            () => {
-                if (
-                    desktopQuery.matches &&
-                    window.matchMedia(
-                        "(hover: hover)"
-                    ).matches
-                ) {
-                    openDropdown(dropdown);
-                }
-            }
-        );
-
-
-        dropdown.addEventListener(
-            "pointerleave",
-            () => {
-                if (desktopQuery.matches) {
-                    scheduleClose(dropdown);
-                }
-            }
-        );
-
-
-        dropdown.addEventListener(
-            "focusin",
-            () => {
-                openDropdown(dropdown);
-            }
-        );
-
-
-        dropdown.addEventListener(
-            "focusout",
-            (event) => {
-                if (
-                    !dropdown.contains(
-                        event.relatedTarget
-                    )
-                ) {
-                    scheduleClose(dropdown);
-                }
-            }
-        );
-
-
-        panel.addEventListener(
-            "click",
-            (event) => {
-                event.stopPropagation();
-
-                if (
-                    event.target.closest("a")
-                ) {
-                    closeDropdown(
-                        dropdown,
-                        {
-                            immediate: true,
-                        }
-                    );
-                }
-            }
-        );
-    });
-
-
-    overlay?.addEventListener(
-        "click",
-        () => {
-            closeAllDropdowns();
-        }
-    );
-
-
-    document.addEventListener(
-        "click",
-        (event) => {
-            if (
-                !event.target.closest(
-                    "[data-dropdown]"
-                )
-            ) {
-                closeAllDropdowns();
-            }
-        }
-    );
-
-
-    document.addEventListener(
-        "keydown",
-        (event) => {
-            if (event.key !== "Escape") {
-                return;
-            }
-
-            const trigger =
-                activeDropdown?.querySelector(
-                    "[data-dropdown-trigger]"
-                );
-
-            closeAllDropdowns();
-
-            trigger?.focus();
-        }
-    );
-
-
-    desktopQuery.addEventListener(
-        "change",
-        () => {
-            closeAllDropdowns({
-                immediate: true,
-            });
-        }
-    );
+    overlay?.addEventListener('click',()=>closeAll({focus:true}));
+    document.addEventListener('click',e=>{if(!e.target.closest('[data-dropdown]'))closeAll();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen(active)){e.preventDefault();closeAll({focus:true});}});
+    desktop.addEventListener('change',()=>closeAll());
+    // Preserve the existing search and mobile code. Their open state always wins.
+    document.addEventListener('wl:close-navigation',()=>closeAll());
+    new MutationObserver(()=>{if(active&&(!isOpen(active)||blocked()))closeAll();}).observe(document.body,{attributes:true,attributeFilter:['class']});
 }
 
 

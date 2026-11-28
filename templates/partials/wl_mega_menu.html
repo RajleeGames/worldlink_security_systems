@@ -1,0 +1,31 @@
+<div class="wl-mega-menu wl-mega-menu--{{ kind }}">
+    <div class="wl-mega-grid">
+        {% for group in groups %}
+        <section class="wl-mega-group" aria-labelledby="wl-mega-{{ kind }}-{{ forloop.counter }}">
+            <h2 id="wl-mega-{{ kind }}-{{ forloop.counter }}">{{ group.label }}</h2>
+            <ul class="wl-mega-links">
+                {% for item in group.links %}
+                <li><a href="{{ item.url }}">
+                    <span class="wl-mega-icon" aria-hidden="true">
+                    {% if item.icon == 'grid' %}<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    {% elif item.icon == 'shop' %}<svg viewBox="0 0 24 24"><path d="M3 9h18l-2-6H5zM5 9v12h14V9M9 21v-7h6v7"/></svg>
+                    {% elif item.icon == 'folder' %}<svg viewBox="0 0 24 24"><path d="M3 6h7l2 3h9v11H3z"/></svg>
+                    {% elif item.icon == 'send' %}<svg viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8zM11 13 21 3"/></svg>
+                    {% elif item.icon == 'wifi' or item.icon == 'radio' %}<svg viewBox="0 0 24 24"><path d="M3 9a15 15 0 0 1 18 0M6 13a10 10 0 0 1 12 0M9 17a5 5 0 0 1 6 0M12 20h.01"/></svg>
+                    {% elif item.icon == 'globe' %}<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+                    {% elif item.icon == 'gate' %}<svg viewBox="0 0 24 24"><path d="M3 21V4M21 21V4M3 7h18M3 19h18M8 7v12M12 7v12M16 7v12"/></svg>
+                    {% else %}{% include 'partials/icon.html' with name=item.icon only %}{% endif %}
+                    </span>
+                    <span class="wl-mega-link-label">{{ item.label }}</span>
+                    {% if item.external %}<svg class="wl-mega-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>{% endif %}
+                </a></li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endfor %}
+    </div>
+    <div class="wl-mega-footer">
+        <a href="{{ footer_url }}">{{ footer_label }} <span aria-hidden="true">→</span></a>
+        <a href="{% url 'enquiries:contact' %}">Need help choosing? <span aria-hidden="true">→</span></a>
+    </div>
+</div>
