@@ -9,7 +9,7 @@
     hidden
 >
     <button
-        class="wl-search-layer__backdrop"
+        class="wl-search-layer__backdrop" tabindex="-1" aria-hidden="true"
         type="button"
         data-search-close
         aria-label="Close website search"
@@ -23,6 +23,7 @@
     >
         <div class="container wl-search-panel__inner">
 
+            <div class="wl-search-intro"><h2>Find what you need.</h2><p>Explore security, networking, software, equipment and support.</p></div>
             <!-- Search field -->
             <div class="wl-search-main">
                 <div class="wl-search-field">
@@ -51,7 +52,7 @@
                     <input
                         id="wl-site-search-input"
                         type="search"
-                        placeholder="Search services, software, projects or support"
+                        placeholder="Search WorldLink"
                         autocomplete="off"
                         autocapitalize="none"
                         spellcheck="false"
@@ -89,6 +90,7 @@
                 </span>
 
                 <div class="wl-search-chips">
+                    <button type="button" data-search-chip="Hotspot">Hotspot Cloud</button>
                     <button
                         type="button"
                         data-search-chip="CCTV"
@@ -166,7 +168,7 @@
                     Explore WorldLink
                 </span>
 
-                <small id="wl-search-count">
+                <small id="wl-search-count" aria-live="polite" aria-atomic="true">
                     Services, software and company pages
                 </small>
             </div>
@@ -309,6 +311,21 @@
                     </div>
 
                     <div class="wl-search-group__links">
+                        <a
+                            href="{% url 'products:list' %}#worldlink-hotspot-cloud"
+                            data-search-item
+                            data-search-keywords="worldlink hotspot cloud wifi wi-fi voucher vocha internet mikrotik omada tp-link mobile money mpesa airtel mixx halopesa malipo biashara"
+                        >
+                            <span>
+                                <strong>WorldLink Hotspot Cloud</strong>
+                                <small>Wi-Fi vouchers, mobile money payments and router management.</small>
+                            </span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14"></path>
+                                <path d="m13 6 6 6-6 6"></path>
+                            </svg>
+                        </a>
+
                         <a
                             href="{% url 'products:list' %}#retaillink-erp"
                             data-search-item
@@ -496,6 +513,7 @@
                             </svg>
                         </a>
 
+                        <a href="{% url 'catalog:shop' %}" data-search-item data-search-keywords="shop store buy equipment products hardware cameras routers vifaa duka"><span><strong>WorldLink Shop</strong><small>Browse security and networking equipment.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
                         <a
                             href="{% url 'enquiries:contact' %}"
                             data-search-item

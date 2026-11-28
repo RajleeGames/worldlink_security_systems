@@ -71,643 +71,120 @@ function setupWorldLinkLoader() {
    ========================================================= */
 
 function setupWorldLinkSearch() {
-    const openButton = document.getElementById(
-        "wl-site-search-button"
-    );
-
-    const searchLayer = document.getElementById(
-        "wl-site-search"
-    );
-
-    const input = document.getElementById(
-        "wl-site-search-input"
-    );
-
-    const resultsContainer =
-        document.getElementById(
-            "wl-site-search-results"
-        );
-
-    const emptyState = document.getElementById(
-        "wl-site-search-empty"
-    );
-
-    const resultCount = document.getElementById(
-        "wl-search-count"
-    );
-
-    const resultTitle = document.getElementById(
-        "wl-search-section-title"
-    );
-
-    const recentSection = document.getElementById(
-        "wl-search-recent"
-    );
-
-    const recentItemsContainer =
-        document.getElementById(
-            "wl-search-recent-items"
-        );
-
-    const clearRecentButton =
-        document.getElementById(
-            "wl-search-clear-recent"
-        );
-
-    if (
-        !openButton ||
-        !searchLayer ||
-        !input ||
-        !resultsContainer ||
-        !emptyState
-    ) {
-        return;
+    const trigger = document.getElementById('wl-site-search-button');
+    const layer = document.getElementById('wl-site-search');
+    const input = document.getElementById('wl-site-search-input');
+    const results = document.getElementById('wl-site-search-results');
+    const empty = document.getElementById('wl-site-search-empty');
+    if (!trigger || !layer || !input || !results || !empty) return;
+    const panel = layer.querySelector('.wl-search-panel');
+    if (!panel) return;
+    const groups = [...layer.querySelectorAll('[data-search-group]')];
+    const items = [...layer.querySelectorAll('[data-search-item]')];
+    const chips = [...layer.querySelectorAll('[data-search-chip]')];
+    const recent = document.getElementById('wl-search-recent');
+    const recentItems = document.getElementById('wl-search-recent-items');
+    const count = document.getElementById('wl-search-count');
+    const title = document.getElementById('wl-search-section-title');
+    const storageKey = 'worldlink_recent_searches';
+    let selected = -1, opened = false, timer;
+    const normalize = value => String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/wi[\s-]*fi/g,'wifi').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    const visible = () => items.filter(item => !item.hidden);
+    function readRecent() {
+        try { const value = JSON.parse(localStorage.getItem(storageKey) || '[]'); return Array.isArray(value) ? value.filter(x => typeof x === 'string').slice(0,5) : []; }
+        catch { return []; }
     }
-
-    const closeButtons = Array.from(
-        searchLayer.querySelectorAll(
-            "[data-search-close]"
-        )
-    );
-
-    const searchItems = Array.from(
-        searchLayer.querySelectorAll(
-            "[data-search-item]"
-        )
-    );
-
-    const searchGroups = Array.from(
-        searchLayer.querySelectorAll(
-            "[data-search-group]"
-        )
-    );
-
-    const searchChips = Array.from(
-        searchLayer.querySelectorAll(
-            "[data-search-chip]"
-        )
-    );
-
-    const recentStorageKey =
-        "worldlink_recent_searches";
-
-    let selectedIndex = -1;
-    let closeTimer = null;
-
-
-    /* -----------------------------------------------------
-       Text helpers
-       ----------------------------------------------------- */
-
-    function normalizeText(value) {
-        return String(value || "")
-            .toLowerCase()
-            .replace(/\s+/g, " ")
-            .trim();
+    function saveRecent(value) {
+        try { localStorage.setItem(storageKey, JSON.stringify(value)); } catch {}
     }
-
-    function getQueryTokens(value) {
-        return normalizeText(value)
-            .split(" ")
-            .filter(Boolean);
-    }
-
-    function getVisibleItems() {
-        return searchItems.filter(
-            (item) => !item.hidden
-        );
-    }
-
-
-    /* -----------------------------------------------------
-       Desktop dropdown cleanup
-       ----------------------------------------------------- */
-
-    function closeDesktopDropdowns() {
-        document
-            .querySelectorAll("[data-dropdown]")
-            .forEach((dropdown) => {
-                const trigger =
-                    dropdown.querySelector(
-                        "[data-dropdown-trigger]"
-                    );
-
-                const panel =
-                    dropdown.querySelector(
-                        "[data-dropdown-panel]"
-                    );
-
-                dropdown.classList.remove(
-                    "is-open"
-                );
-
-                if (trigger) {
-                    trigger.setAttribute(
-                        "aria-expanded",
-                        "false"
-                    );
-                }
-
-                if (panel) {
-                    panel.hidden = true;
-                }
-            });
-
-        document.body.classList.remove(
-            "has-navigation-dropdown"
-        );
-    }
-
-
-    /* -----------------------------------------------------
-       Recent searches
-       ----------------------------------------------------- */
-
-    function getRecentSearches() {
-        try {
-            const savedValue =
-                window.localStorage.getItem(
-                    recentStorageKey
-                );
-
-            const parsedValue = JSON.parse(
-                savedValue || "[]"
-            );
-
-            return Array.isArray(parsedValue)
-                ? parsedValue
-                : [];
-        } catch (error) {
-            return [];
+    function renderRecent() {
+        if (!recent || !recentItems) return;
+        const values = readRecent();
+        recentItems.replaceChildren();
+        recent.hidden = !values.length;
+        for (const value of values) {
+            const b = document.createElement('button'); b.type = 'button'; b.textContent = value;
+            b.addEventListener('click', () => {input.value=value; filter(); input.focus();});
+            recentItems.append(b);
         }
     }
-
-    function saveRecentSearches(searches) {
-        try {
-            window.localStorage.setItem(
-                recentStorageKey,
-                JSON.stringify(searches)
-            );
-        } catch (error) {
-            /*
-             * Local storage may be disabled.
-             * Search remains functional.
-             */
-        }
+    function remember(value) {
+        value = String(value || '').trim().slice(0,100);
+        if (!value) return;
+        saveRecent([value,...readRecent().filter(x => normalize(x) !== normalize(value))].slice(0,5));
     }
-
-    function addRecentSearch(value) {
-        const cleanedValue = String(value || "")
-            .replace(/\s+/g, " ")
-            .trim();
-
-        if (!cleanedValue) {
-            return;
+    function filter() {
+        const q = normalize(input.value), tokens = q.split(' ').filter(Boolean);
+        selected = -1;
+        for (const item of items) {
+            item.classList.remove('is-selected');
+            const haystack = normalize(`${item.textContent} ${item.dataset.searchKeywords || ''}`);
+            item.hidden = !tokens.every(token => haystack.includes(token));
         }
-
-        const currentSearches =
-            getRecentSearches();
-
-        const withoutDuplicate =
-            currentSearches.filter(
-                (item) =>
-                    normalizeText(item) !==
-                    normalizeText(cleanedValue)
-            );
-
-        const updatedSearches = [
-            cleanedValue,
-            ...withoutDuplicate,
-        ].slice(0, 5);
-
-        saveRecentSearches(updatedSearches);
-        renderRecentSearches();
+        for (const group of groups) group.hidden = ![...group.querySelectorAll('[data-search-item]')].some(x => !x.hidden);
+        const n = visible().length;
+        results.hidden = !n; empty.hidden = !!n;
+        if (title) title.textContent = q ? 'Search results' : 'Explore WorldLink';
+        if (count) count.textContent = q ? `${n} result${n === 1 ? '' : 's'}` : 'Services, software and company pages';
+        chips.forEach(chip => chip.setAttribute('aria-pressed', String(!!q && normalize(chip.dataset.searchChip) === q)));
     }
-
-    function clearRecentSearches() {
-        saveRecentSearches([]);
-        renderRecentSearches();
-    }
-
-    function renderRecentSearches() {
-        if (
-            !recentSection ||
-            !recentItemsContainer
-        ) {
-            return;
-        }
-
-        const searches = getRecentSearches();
-
-        recentItemsContainer.replaceChildren();
-
-        if (!searches.length) {
-            recentSection.hidden = true;
-            return;
-        }
-
-        searches.forEach((searchValue) => {
-            const button =
-                document.createElement("button");
-
-            button.type = "button";
-            button.textContent = searchValue;
-
-            button.addEventListener(
-                "click",
-                () => {
-                    input.value = searchValue;
-                    filterResults();
-                    input.focus();
-                }
-            );
-
-            recentItemsContainer.appendChild(
-                button
-            );
+    function closeDesktop() {
+        document.querySelectorAll('[data-dropdown]').forEach(drop => {
+            drop.classList.remove('is-open');
+            drop.querySelector('[data-dropdown-trigger]')?.setAttribute('aria-expanded','false');
+            const p = drop.querySelector('[data-dropdown-panel]'); if (p) p.hidden = true;
         });
-
-        recentSection.hidden = false;
+        document.body.classList.remove('has-navigation-dropdown');
+        const overlay = document.getElementById('site-nav-overlay');
+        if (overlay) { overlay.setAttribute('aria-hidden','true'); overlay.tabIndex=-1; }
     }
-
-
-    /* -----------------------------------------------------
-       Keyboard result selection
-       ----------------------------------------------------- */
-
-    function clearSelection() {
-        searchItems.forEach((item) => {
-            item.classList.remove(
-                "is-selected"
-            );
-        });
-
-        selectedIndex = -1;
+    function open() {
+        if (opened) {input.focus(); return;}
+        clearTimeout(timer); opened=true;
+        document.dispatchEvent(new CustomEvent('wl:close-navigation'));
+        closeDesktop(); layer.hidden=false; layer.inert=false;
+        layer.setAttribute('aria-hidden','false'); trigger.setAttribute('aria-expanded','true');
+        document.body.classList.add('search-is-open');
+        input.value=''; filter(); renderRecent(); panel.scrollTop=0;
+        void layer.offsetWidth; layer.classList.add('is-visible'); input.focus({preventScroll:true});
     }
-
-    function selectResult(index) {
-        const visibleItems =
-            getVisibleItems();
-
-        if (!visibleItems.length) {
-            clearSelection();
-            return;
-        }
-
-        if (index < 0) {
-            index = visibleItems.length - 1;
-        }
-
-        if (index >= visibleItems.length) {
-            index = 0;
-        }
-
-        clearSelection();
-
-        selectedIndex = index;
-
-        const selectedItem =
-            visibleItems[selectedIndex];
-
-        selectedItem.classList.add(
-            "is-selected"
-        );
-
-        selectedItem.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest",
-        });
+    function close({returnFocus=false,immediate=false}={}) {
+        if (!opened && layer.hidden) return;
+        opened=false; clearTimeout(timer);
+        if (returnFocus) trigger.focus({preventScroll:true});
+        else if (layer.contains(document.activeElement)) document.activeElement.blur();
+        layer.inert=true; layer.classList.remove('is-visible'); layer.setAttribute('aria-hidden','true');
+        trigger.setAttribute('aria-expanded','false'); document.body.classList.remove('search-is-open');
+        const finish = () => {if (!opened) layer.hidden=true;};
+        if (immediate || matchMedia('(prefers-reduced-motion: reduce)').matches) finish(); else timer=setTimeout(finish,220);
     }
-
-
-    /* -----------------------------------------------------
-       Search filtering
-       ----------------------------------------------------- */
-
-    function filterResults() {
-        const query = input.value.trim();
-        const tokens = getQueryTokens(query);
-
-        let visibleCount = 0;
-
-        clearSelection();
-
-        searchItems.forEach((item) => {
-            const searchableText =
-                normalizeText(
-                    `${item.textContent} ${
-                        item.dataset
-                            .searchKeywords || ""
-                    }`
-                );
-
-            const matches =
-                tokens.length === 0 ||
-                tokens.every((token) =>
-                    searchableText.includes(token)
-                );
-
-            item.hidden = !matches;
-
-            if (matches) {
-                visibleCount += 1;
-            }
-        });
-
-        searchGroups.forEach((group) => {
-            const groupItems = Array.from(
-                group.querySelectorAll(
-                    "[data-search-item]"
-                )
-            );
-
-            const hasVisibleItem =
-                groupItems.some(
-                    (item) => !item.hidden
-                );
-
-            group.hidden = !hasVisibleItem;
-        });
-
-        resultsContainer.hidden =
-            visibleCount === 0;
-
-        emptyState.hidden =
-            visibleCount !== 0;
-
-        if (resultTitle) {
-            resultTitle.textContent = query
-                ? "Search results"
-                : "Explore WorldLink";
-        }
-
-        if (resultCount) {
-            resultCount.textContent = query
-                ? `${visibleCount} result${
-                    visibleCount === 1 ? "" : "s"
-                }`
-                : "Services, software and company pages";
-        }
-    }
-
-
-    /* -----------------------------------------------------
-       Open and close
-       ----------------------------------------------------- */
-
-    function openSearch() {
-        if (closeTimer) {
-            window.clearTimeout(closeTimer);
-            closeTimer = null;
-        }
-
-        closeDesktopDropdowns();
-
-        searchLayer.hidden = false;
-
-        searchLayer.setAttribute(
-            "aria-hidden",
-            "false"
-        );
-
-        /*
-         * Force browser layout before animation.
-         */
-        void searchLayer.offsetWidth;
-
-        searchLayer.classList.add(
-            "is-visible"
-        );
-
-        openButton.setAttribute(
-            "aria-expanded",
-            "true"
-        );
-
-        document.body.classList.add(
-            "search-is-open"
-        );
-
-        input.value = "";
-
-        filterResults();
-        renderRecentSearches();
-
-        window.setTimeout(() => {
-            input.focus();
-        }, 90);
-    }
-
-    function closeSearch({
-        returnFocus = false,
-    } = {}) {
-        searchLayer.classList.remove(
-            "is-visible"
-        );
-
-        searchLayer.setAttribute(
-            "aria-hidden",
-            "true"
-        );
-
-        openButton.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
-        document.body.classList.remove(
-            "search-is-open"
-        );
-
-        clearSelection();
-
-        if (closeTimer) {
-            window.clearTimeout(closeTimer);
-        }
-
-        closeTimer = window.setTimeout(() => {
-            searchLayer.hidden = true;
-
-            if (returnFocus) {
-                openButton.focus();
-            }
-        }, 200);
-    }
-
-
-    /* -----------------------------------------------------
-       Events
-       ----------------------------------------------------- */
-
-    openButton.addEventListener(
-        "click",
-        () => {
-            if (
-                searchLayer.classList.contains(
-                    "is-visible"
-                )
-            ) {
-                closeSearch({
-                    returnFocus: true,
-                });
-            } else {
-                openSearch();
-            }
-        }
-    );
-
-    closeButtons.forEach((button) => {
-        button.addEventListener(
-            "click",
-            () => {
-                closeSearch({
-                    returnFocus: true,
-                });
-            }
-        );
+    trigger.addEventListener('click', () => opened ? close({returnFocus:true}) : open());
+    document.addEventListener('wl:close-search', () => close({immediate:true}));
+    layer.querySelectorAll('[data-search-close]').forEach(b => b.addEventListener('click', () => close({returnFocus:true})));
+    chips.forEach(b => b.addEventListener('click', () => {input.value=b.dataset.searchChip;filter();input.focus();}));
+    document.getElementById('wl-search-clear-recent')?.addEventListener('click', () => {saveRecent([]);renderRecent();input.focus();});
+    input.addEventListener('input', filter);
+    input.addEventListener('keydown', event => {
+        const list=visible(); if (!list.length) return;
+        if (event.key==='ArrowDown' || event.key==='ArrowUp') {
+            event.preventDefault();
+            selected = event.key==='ArrowDown' ? (selected+1)%list.length : (selected<0?list.length-1:(selected-1+list.length)%list.length);
+            items.forEach(x => x.classList.remove('is-selected')); list[selected].classList.add('is-selected');
+            list[selected].scrollIntoView({block:'nearest',behavior:'instant'});
+        } else if (event.key==='Enter') {event.preventDefault();(list[selected]||list[0]).click();}
     });
-
-    searchChips.forEach((chip) => {
-        chip.addEventListener("click", () => {
-            const searchValue =
-                chip.dataset.searchChip || "";
-
-            input.value = searchValue;
-
-            filterResults();
-            addRecentSearch(searchValue);
-
-            input.focus();
-        });
-    });
-
-    if (clearRecentButton) {
-        clearRecentButton.addEventListener(
-            "click",
-            clearRecentSearches
-        );
-    }
-
-    input.addEventListener(
-        "input",
-        filterResults
-    );
-
-    input.addEventListener(
-        "keydown",
-        (event) => {
-            const visibleItems =
-                getVisibleItems();
-
-            if (event.key === "ArrowDown") {
-                event.preventDefault();
-
-                selectResult(
-                    selectedIndex + 1
-                );
-            }
-
-            if (event.key === "ArrowUp") {
-                event.preventDefault();
-
-                selectResult(
-                    selectedIndex - 1
-                );
-            }
-
-            if (event.key === "Enter") {
-                const selectedItem =
-                    visibleItems[selectedIndex] ||
-                    visibleItems[0];
-
-                if (!selectedItem) {
-                    return;
-                }
-
-                event.preventDefault();
-
-                const query =
-                    input.value.trim();
-
-                const resultName =
-                    selectedItem
-                        .querySelector("strong")
-                        ?.textContent
-                        ?.trim();
-
-                addRecentSearch(
-                    query || resultName
-                );
-
-                selectedItem.click();
-            }
+    items.forEach(item => item.addEventListener('click', () => {remember(input.value || item.querySelector('strong')?.textContent);close({immediate:true});}));
+    document.addEventListener('keydown', event => {
+        const typing = event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target?.isContentEditable;
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase()==='k' || event.key==='/' && !typing && !event.altKey && !event.ctrlKey && !event.metaKey) {event.preventDefault();open();return;}
+        if (!opened) return;
+        if (event.key==='Escape') {event.preventDefault();close({returnFocus:true});}
+        if (event.key==='Tab') {
+            const list=[...panel.querySelectorAll('a[href],button,input,summary')].filter(el => !el.disabled && el.getClientRects().length);
+            if (!list.length) return;
+            if (event.shiftKey && (document.activeElement===list[0] || !panel.contains(document.activeElement))) {event.preventDefault();list.at(-1).focus();}
+            else if (!event.shiftKey && (document.activeElement===list.at(-1) || !panel.contains(document.activeElement))) {event.preventDefault();list[0].focus();}
         }
-    );
-
-    searchItems.forEach((item) => {
-        item.addEventListener(
-            "click",
-            () => {
-                const query =
-                    input.value.trim();
-
-                const resultName =
-                    item
-                        .querySelector("strong")
-                        ?.textContent
-                        ?.trim();
-
-                addRecentSearch(
-                    query || resultName
-                );
-            }
-        );
     });
-
-    document.addEventListener(
-        "keydown",
-        (event) => {
-            const target = event.target;
-
-            const isTyping =
-                target instanceof
-                    HTMLInputElement ||
-                target instanceof
-                    HTMLTextAreaElement ||
-                Boolean(target?.isContentEditable);
-
-            const isSearchShortcut =
-                (event.ctrlKey ||
-                    event.metaKey) &&
-                event.key.toLowerCase() === "k";
-
-            if (isSearchShortcut) {
-                event.preventDefault();
-                openSearch();
-                return;
-            }
-
-            if (
-                event.key === "/" &&
-                !isTyping
-            ) {
-                event.preventDefault();
-                openSearch();
-                return;
-            }
-
-            if (
-                event.key === "Escape" &&
-                searchLayer.classList.contains(
-                    "is-visible"
-                )
-            ) {
-                closeSearch({
-                    returnFocus: true,
-                });
-            }
-        }
-    );
-
-    renderRecentSearches();
+    renderRecent();
 }

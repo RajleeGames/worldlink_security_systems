@@ -205,7 +205,49 @@ def seo_context(request):
         ],
     }
 
+    # WorldLink Hotspot Cloud is a distinct product, not a second company.
+    if request.path in ("/", "/software/"):
+        schema["@graph"].append({
+            "@type": "SoftwareApplication",
+            "@id": "https://hotspot.worldlinksecurity.co.tz/#software",
+            "name": "WorldLink Hotspot Cloud",
+            "url": "https://hotspot.worldlinksecurity.co.tz/",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web browser",
+            "description": (
+                "Cloud Wi-Fi business management software for internet vouchers, "
+                "mobile money payments, connected users, supported MikroTik and "
+                "TP-Link Omada devices, sales and withdrawals."
+            ),
+            "publisher": {"@id": f"{base_url}/#organization"},
+            "inLanguage": ["en", "sw"],
+            "offers": {
+                "@type": "Offer",
+                "url": "https://hotspot.worldlinksecurity.co.tz/",
+                "price": "20000",
+                "priceCurrency": "TZS",
+                "description": "Monthly platform subscription",
+            },
+            "featureList": [
+                "Internet voucher sales",
+                "Mobile money payments",
+                "Wi-Fi packages and connected user management",
+                "Supported MikroTik and TP-Link Omada integrations",
+                "Sales reports and withdrawal management",
+            ],
+        })
+
     return {
+        **({
+            "page_description": (
+                "WorldLink Security Systems provides CCTV, access control, networking and business "
+                "software in Tanzania, including WorldLink Hotspot Cloud for Wi-Fi voucher sales "
+                "and mobile money payments."
+                if request.path == "/" else
+                "Explore WorldLink software, including WorldLink Hotspot Cloud for Wi-Fi vouchers, "
+                "mobile money payments, router management and sales reports, alongside our business systems."
+            )
+        } if request.path in ("/", "/software/") else {}),
         "site_base_url": base_url,
         "canonical_url": canonical_url,
         "seo_default_title": str(

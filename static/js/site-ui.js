@@ -474,267 +474,78 @@ function setupDesktopDropdowns() {
    ========================================================= */
 
 function setupWorldLinkMobileNavigation() {
-    const button = document.getElementById(
-        "wl-mobile-menu-button"
-    );
-
-    const navigation = document.getElementById(
-        "wl-mobile-navigation"
-    );
-
-    const overlay = document.getElementById(
-        "wl-mobile-navigation-overlay"
-    );
-
-    if (
-        !button ||
-        !navigation ||
-        !overlay
-    ) {
-        return;
+    const button = document.getElementById('wl-mobile-menu-button');
+    const navigation = document.getElementById('wl-mobile-navigation');
+    const overlay = document.getElementById('wl-mobile-navigation-overlay');
+    if (!button || !navigation || !overlay) return;
+    const closeButton = navigation.querySelector('[data-wl-nav-close]');
+    const searchButton = navigation.querySelector('[data-wl-nav-search]');
+    const searchTrigger = document.getElementById('wl-site-search-button');
+    const groups = [...navigation.querySelectorAll('details')];
+    const mobile = window.matchMedia('(max-width: 960px)');
+    let closeTimer;
+    let opened = false;
+    const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function setState(value) {
+        navigation.setAttribute('aria-hidden', String(!value));
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.tabIndex = -1;
+        button.setAttribute('aria-expanded', String(value));
+        button.setAttribute('aria-label', value ? 'Close navigation' : 'Open navigation');
+        button.classList.toggle('is-open', value);
+        document.body.classList.toggle('navigation-locked', value);
     }
-
-    const detailsElements = Array.from(
-        navigation.querySelectorAll("details")
-    );
-
-    let closeTimer = null;
-
-
-    function isOpen() {
-        return navigation.classList.contains(
-            "is-visible"
-        );
-    }
-
-
-    function clearCloseTimer() {
-        if (!closeTimer) {
-            return;
-        }
-
-        window.clearTimeout(closeTimer);
-        closeTimer = null;
-    }
-
-
     function openNavigation() {
-        clearCloseTimer();
-
-        navigation.hidden = false;
-        overlay.hidden = false;
-
-        navigation.setAttribute(
-            "aria-hidden",
-            "false"
-        );
-
-        overlay.setAttribute(
-            "aria-hidden",
-            "false"
-        );
-
-        button.setAttribute(
-            "aria-expanded",
-            "true"
-        );
-
-        button.setAttribute(
-            "aria-label",
-            "Close navigation"
-        );
-
-        button.classList.add(
-            "is-open"
-        );
-
-        document.body.classList.add(
-            "navigation-locked"
-        );
-
-        window.requestAnimationFrame(() => {
-            navigation.classList.add(
-                "is-visible"
-            );
-
-            overlay.classList.add(
-                "is-visible"
-            );
-        });
+        if (!mobile.matches || opened) return;
+        clearTimeout(closeTimer);
+        opened = true;
+        document.dispatchEvent(new CustomEvent('wl:close-search', {detail:{immediate:true}}));
+        navigation.hidden = overlay.hidden = false;
+        navigation.inert = false;
+        setState(true);
+        void navigation.offsetWidth;
+        navigation.classList.add('is-visible');
+        overlay.classList.add('is-visible');
+        closeButton?.focus({preventScroll:true});
     }
-
-
-    function closeNavigation({
-        immediate = false,
-        returnFocus = false,
-    } = {}) {
-        clearCloseTimer();
-
-        navigation.classList.remove(
-            "is-visible"
-        );
-
-        overlay.classList.remove(
-            "is-visible"
-        );
-
-        navigation.setAttribute(
-            "aria-hidden",
-            "true"
-        );
-
-        overlay.setAttribute(
-            "aria-hidden",
-            "true"
-        );
-
-        button.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
-        button.setAttribute(
-            "aria-label",
-            "Open navigation"
-        );
-
-        button.classList.remove(
-            "is-open"
-        );
-
-        document.body.classList.remove(
-            "navigation-locked"
-        );
-
-
-        const finishClosing = () => {
-            navigation.hidden = true;
-            overlay.hidden = true;
-
-            detailsElements.forEach(
-                (detailsElement) => {
-                    detailsElement.open = false;
-                }
-            );
-
-            if (returnFocus) {
-                button.focus();
-            }
-        };
-
-
-        if (immediate) {
-            finishClosing();
-            return;
-        }
-
-
-        closeTimer =
-            window.setTimeout(
-                finishClosing,
-                260
-            );
+    function closeNavigation({immediate=false, returnFocus=false}={}) {
+        if (!opened && navigation.hidden) return;
+        opened = false;
+        clearTimeout(closeTimer);
+        if (returnFocus) button.focus({preventScroll:true});
+        else if (navigation.contains(document.activeElement)) document.activeElement.blur();
+        navigation.inert = true;
+        setState(false);
+        navigation.classList.remove('is-visible');
+        overlay.classList.remove('is-visible');
+        const finish = () => { if (!opened) navigation.hidden = overlay.hidden = true; };
+        if (immediate || reduced()) finish();
+        else closeTimer = setTimeout(finish, 260);
     }
-
-
-    button.addEventListener(
-        "click",
-        (event) => {
-            event.preventDefault();
-            event.stopPropagation();
-
-            if (isOpen()) {
-                closeNavigation();
-            } else {
-                openNavigation();
-            }
+    button.addEventListener('click', () => opened ? closeNavigation({returnFocus:true}) : openNavigation());
+    closeButton?.addEventListener('click', () => closeNavigation({returnFocus:true}));
+    overlay.addEventListener('click', () => closeNavigation({returnFocus:true}));
+    searchButton?.addEventListener('click', () => {
+        closeNavigation({immediate:true});
+        searchTrigger?.click();
+    });
+    document.addEventListener('wl:close-navigation', () => closeNavigation({immediate:true}));
+    navigation.addEventListener('click', event => { if (event.target.closest('a')) closeNavigation({immediate:true}); });
+    groups.forEach(group => group.addEventListener('toggle', () => {
+        if (group.open) groups.forEach(other => { if (other !== group) other.open = false; });
+    }));
+    document.addEventListener('keydown', event => {
+        if (!opened) return;
+        if (event.key === 'Escape') { event.preventDefault(); closeNavigation({returnFocus:true}); }
+        if (event.key === 'Tab') {
+            const focusable = [...navigation.querySelectorAll('a[href],button,summary')].filter(el => !el.disabled && el.getClientRects().length);
+            const first = focusable[0], last = focusable.at(-1);
+            if (!first) return;
+            if (event.shiftKey && (document.activeElement === first || !navigation.contains(document.activeElement))) {event.preventDefault();last.focus();}
+            else if (!event.shiftKey && (document.activeElement === last || !navigation.contains(document.activeElement))) {event.preventDefault();first.focus();}
         }
-    );
-
-
-    overlay.addEventListener(
-        "click",
-        () => {
-            closeNavigation({
-                returnFocus: true,
-            });
-        }
-    );
-
-
-    navigation.addEventListener(
-        "click",
-        (event) => {
-            const link =
-                event.target.closest("a");
-
-            if (link) {
-                closeNavigation({
-                    immediate: true,
-                });
-            }
-        }
-    );
-
-
-    detailsElements.forEach(
-        (detailsElement) => {
-            detailsElement.addEventListener(
-                "toggle",
-                () => {
-                    if (
-                        !detailsElement.open
-                    ) {
-                        return;
-                    }
-
-                    detailsElements.forEach(
-                        (otherDetailsElement) => {
-                            if (
-                                otherDetailsElement !==
-                                detailsElement
-                            ) {
-                                otherDetailsElement.open = false;
-                            }
-                        }
-                    );
-                }
-            );
-        }
-    );
-
-
-    document.addEventListener(
-        "keydown",
-        (event) => {
-            if (
-                event.key === "Escape" &&
-                isOpen()
-            ) {
-                closeNavigation({
-                    returnFocus: true,
-                });
-            }
-        }
-    );
-
-
-    window.addEventListener(
-        "resize",
-        () => {
-            if (
-                window.innerWidth > 960 &&
-                isOpen()
-            ) {
-                closeNavigation({
-                    immediate: true,
-                });
-            }
-        },
-        {
-            passive: true,
-        }
-    );
+    });
+    mobile.addEventListener('change', () => { if (!mobile.matches) closeNavigation({immediate:true}); });
 }
 
 
