@@ -2,12 +2,11 @@
 {% load static %}
 
 {% block title %}
-Services | WorldLink Security Systems
+{{ "Services | WorldLink Security Systems"|wl_t }}
 {% endblock %}
 
 {% block meta_description %}
-Explore WorldLink Security Systems services across CCTV, access control,
-networking, automation, tracking and business software.
+{{ "Explore WorldLink Security Systems services across CCTV, access control, networking, automation, tracking and business software."|wl_t }}
 {% endblock %}
 
 {% block extra_css %}
@@ -37,18 +36,16 @@ networking, automation, tracking and business software.
 
         <div class="services-hero__content">
             <span class="services-eyebrow">
-                Our services
+                {{ "Our services"|wl_t }}
             </span>
 
             <h1 id="services-hero-title">
-                Security, infrastructure and software from
-                <span>one accountable team.</span>
+                {{ "Security, infrastructure and software from"|wl_t }}
+                <span>{{ "one accountable team."|wl_t }}</span>
             </h1>
 
             <p>
-                Practical technology solutions for homes, commercial
-                spaces, institutions and growing organisations —
-                assessed, designed, installed and supported by WorldLink.
+                {{ "Practical technology solutions for homes, commercial spaces, institutions and growing organisations — assessed, designed, installed and supported by WorldLink."|wl_t }}
             </p>
 
             <div class="services-hero__actions">
@@ -56,7 +53,7 @@ networking, automation, tracking and business software.
                     class="services-button services-button--dark"
                     href="{% url 'enquiries:contact' %}"
                 >
-                    Discuss your requirement
+                    {{ "Discuss your requirement"|wl_t }}
                     <span aria-hidden="true">→</span>
                 </a>
 
@@ -64,7 +61,7 @@ networking, automation, tracking and business software.
                     class="services-button services-button--blue"
                     href="#services-list"
                 >
-                    Explore services
+                    {{ "Explore services"|wl_t }}
                 </a>
             </div>
         </div>
@@ -81,46 +78,46 @@ networking, automation, tracking and business software.
 
         <div class="services-hero__quickbar-label">
             <span>
-                WorldLink capability
+                {{ "WorldLink capability"|wl_t }}
             </span>
 
             <strong>
-                Connected technical services.
+                {{ "Connected technical services."|wl_t }}
             </strong>
         </div>
 
         <div>
             <span>
-                Security
+                {{ "Security"|wl_t }}
             </span>
 
             <small>
-                CCTV · Access · Alarm · Perimeter
+                {{ "CCTV · Access · Alarm · Perimeter"|wl_t }}
             </small>
         </div>
 
         <div>
             <span>
-                Connectivity
+                {{ "Connectivity"|wl_t }}
             </span>
 
             <small>
-                LAN · Wi-Fi · Fibre · Cabling
+                {{ "LAN · Wi-Fi · Fibre · Cabling"|wl_t }}
             </small>
         </div>
 
         <div>
             <span>
-                Automation
+                {{ "Automation"|wl_t }}
             </span>
 
             <small>
-                Tracking · Gates · Barriers · Control
+                {{ "Tracking · Gates · Barriers · Control"|wl_t }}
             </small>
         </div>
 
         <a href="{% url 'enquiries:contact' %}">
-            Request a quotation
+            {{ "Request a quotation"|wl_t }}
             <span aria-hidden="true">→</span>
         </a>
 
@@ -141,18 +138,16 @@ networking, automation, tracking and business software.
         <div class="services-catalogue__heading">
             <div>
                 <span class="services-section-label">
-                    What we do
+                    {{ "What we do"|wl_t }}
                 </span>
 
                 <h2>
-                    Services designed around actual sites and operations.
+                    {{ "Services designed around actual sites and operations."|wl_t }}
                 </h2>
             </div>
 
             <p>
-                We assess the requirement first, then recommend the
-                equipment, infrastructure, software and implementation
-                approach that fits the environment.
+                {{ "We assess the requirement first, then recommend the equipment, infrastructure, software and implementation approach that fits the environment."|wl_t }}
             </p>
         </div>
 
@@ -183,24 +178,24 @@ networking, automation, tracking and business software.
                         <div class="services-card__body">
 
                             <span class="services-card__category">
-                                {{ service.category.name|default:"WorldLink service" }}
+                                {{ service.category.name|default:"WorldLink service"|wl_t }}
                             </span>
 
                             <h2>
                                 <a href="{{ service.get_absolute_url }}">
-                                    {{ service.name }}
+                                    {{ service.name|wl_t }}
                                 </a>
                             </h2>
 
                             <p>
-                                {{ service.short_description|truncatewords:30 }}
+                                {{ service.short_description|wl_t|truncatewords:30 }}
                             </p>
 
                             <a
                                 class="services-card__link"
                                 href="{{ service.get_absolute_url }}"
                             >
-                                View service
+                                {{ "View service"|wl_t }}
 
                                 <svg
                                     viewBox="0 0 24 24"
@@ -224,21 +219,20 @@ networking, automation, tracking and business software.
             <div class="services-empty">
 
                 <div class="services-empty__mark">
-                    WL
+                    {{ "WL"|wl_t }}
                 </div>
 
                 <div>
                     <span>
-                        Service catalogue
+                        {{ "Service catalogue"|wl_t }}
                     </span>
 
                     <h2>
-                        No services have been published yet.
+                        {{ "No services have been published yet."|wl_t }}
                     </h2>
 
                     <p>
-                        Add services through Django administration
-                        and they will appear here automatically.
+                        {{ "Add services through Django administration and they will appear here automatically."|wl_t }}
                     </p>
                 </div>
 
@@ -246,7 +240,7 @@ networking, automation, tracking and business software.
                     class="services-button services-button--dark"
                     href="/admin/"
                 >
-                    Open administration
+                    {{ "Open administration"|wl_t }}
                     <span aria-hidden="true">→</span>
                 </a>
 
@@ -267,16 +261,15 @@ networking, automation, tracking and business software.
 
         <div class="services-delivery__intro">
             <span class="services-section-label">
-                How we deliver
+                {{ "How we deliver"|wl_t }}
             </span>
 
             <h2>
-                From requirement to tested handover.
+                {{ "From requirement to tested handover."|wl_t }}
             </h2>
 
             <p>
-                A clear process helps us keep scope, technical decisions
-                and responsibilities understandable throughout the project.
+                {{ "A clear process helps us keep scope, technical decisions and responsibilities understandable throughout the project."|wl_t }}
             </p>
         </div>
 
@@ -285,33 +278,33 @@ networking, automation, tracking and business software.
 
             <article>
                 <span>01</span>
-                <strong>Assess</strong>
+                <strong>{{ "Assess"|wl_t }}</strong>
                 <small>
-                    Site, users, risks and operational needs.
+                    {{ "Site, users, risks and operational needs."|wl_t }}
                 </small>
             </article>
 
             <article>
                 <span>02</span>
-                <strong>Design</strong>
+                <strong>{{ "Design"|wl_t }}</strong>
                 <small>
-                    Equipment, infrastructure and solution structure.
+                    {{ "Equipment, infrastructure and solution structure."|wl_t }}
                 </small>
             </article>
 
             <article>
                 <span>03</span>
-                <strong>Implement</strong>
+                <strong>{{ "Implement"|wl_t }}</strong>
                 <small>
-                    Installation, configuration and development.
+                    {{ "Installation, configuration and development."|wl_t }}
                 </small>
             </article>
 
             <article>
                 <span>04</span>
-                <strong>Support</strong>
+                <strong>{{ "Support"|wl_t }}</strong>
                 <small>
-                    Testing, training and technical assistance.
+                    {{ "Testing, training and technical assistance."|wl_t }}
                 </small>
             </article>
 
@@ -332,16 +325,15 @@ networking, automation, tracking and business software.
 
             <div>
                 <span class="services-section-label">
-                    Need technical help?
+                    {{ "Need technical help?"|wl_t }}
                 </span>
 
                 <h2>
-                    Tell us what you need to protect, connect or improve.
+                    {{ "Tell us what you need to protect, connect or improve."|wl_t }}
                 </h2>
 
                 <p>
-                    We can review the requirement and recommend
-                    a practical next step.
+                    {{ "We can review the requirement and recommend a practical next step."|wl_t }}
                 </p>
             </div>
 
@@ -349,7 +341,7 @@ networking, automation, tracking and business software.
                 class="services-button services-button--light"
                 href="{% url 'enquiries:contact' %}"
             >
-                Request a quotation
+                {{ "Request a quotation"|wl_t }}
                 <span aria-hidden="true">→</span>
             </a>
 

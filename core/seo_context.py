@@ -75,24 +75,9 @@ def seo_context(request):
         base_url = request.build_absolute_uri("/").rstrip("/")
 
     canonical_url = f"{base_url}{request.path}"
+    public_path = request.path[3:] if request.path.startswith("/sw/") else request.path
 
-    logo_url = ""
-    logo = getattr(site, "logo", None)
-
-    if logo:
-        try:
-            logo_url = _absolute_url(
-                request,
-                logo.url,
-            )
-        except (ValueError, AttributeError):
-            logo_url = ""
-
-    if not logo_url:
-        logo_url = _absolute_url(
-            request,
-            static("seo/icon-512.png"),
-        )
+    logo_url = _absolute_url(request, static("seo/organization-logo.png"))
 
     default_og_image_url = _absolute_url(
         request,
@@ -152,7 +137,6 @@ def seo_context(request):
         "image": default_og_image_url,
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": address,
             "addressLocality": "Moshi",
             "addressRegion": "Kilimanjaro",
             "addressCountry": "TZ",
@@ -162,9 +146,15 @@ def seo_context(request):
             "Kilimanjaro",
             "Tanzania",
         ],
-        "priceRange": "$$",
+        "parentOrganization": {"@id": f"{base_url}/#organization"},
     }
 
+    street_address = getattr(site, "street_address", "") or ""
+    if street_address:
+        local_business["address"]["streetAddress"] = street_address
+    map_url = getattr(site, "google_maps_url", "") or ""
+    if map_url.startswith("https://"):
+        local_business["hasMap"] = map_url
     if telephone:
         local_business["telephone"] = telephone
 
@@ -193,6 +183,7 @@ def seo_context(request):
         "publisher": {
             "@id": f"{base_url}/#organization",
         },
+        "alternateName": ["WorldLink", "WORLD LINK SECURITY SYSTEMS"],
         "inLanguage": "en",
     }
 
@@ -206,7 +197,7 @@ def seo_context(request):
     }
 
     # WorldLink Hotspot Cloud is a distinct product, not a second company.
-    if request.path in ("/", "/software/"):
+    if public_path in ("/", "/software/"):
         schema["@graph"].append({
             "@type": "SoftwareApplication",
             "@id": "https://hotspot.worldlinksecurity.co.tz/#software",
@@ -243,11 +234,11 @@ def seo_context(request):
                 "WorldLink Security Systems provides CCTV, access control, networking and business "
                 "software in Tanzania, including WorldLink Hotspot Cloud for Wi-Fi voucher sales "
                 "and mobile money payments."
-                if request.path == "/" else
+                if public_path == "/" else
                 "Explore WorldLink software, including WorldLink Hotspot Cloud for Wi-Fi vouchers, "
                 "mobile money payments, router management and sales reports, alongside our business systems."
             )
-        } if request.path in ("/", "/software/") else {}),
+        } if public_path in ("/", "/software/") else {}),
         "site_base_url": base_url,
         "canonical_url": canonical_url,
         "seo_default_title": str(

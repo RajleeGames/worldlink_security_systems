@@ -1,0 +1,10 @@
+{% if seasonal_campaign and seasonal_campaign.show_home %}
+<section class="wl-season-home" data-wl-season-expiry="{{ seasonal_campaign.ends_at|date:'c' }}"><div class="container">
+    <div class="wl-season-panel wl-season--{{ seasonal_campaign.theme }}">
+        {% include "partials/seasonal_art.html" %}
+        {% if seasonal_campaign.background_image %}<img class="wl-season-bg" src="{{ seasonal_campaign.background_image.url }}" alt="" aria-hidden="true" loading="lazy">{% endif %}
+        <div class="wl-season-panel__copy"><span class="wl-season-kicker">{{ seasonal_campaign|wl_campaign:"eyebrow" }}</span><h2>{{ seasonal_campaign|wl_campaign:"title" }}</h2><p>{{ seasonal_campaign|wl_campaign:"subtitle" }}</p></div>
+        <a class="wl-season-button" href="{% url 'pages:offers' %}">{{ seasonal_campaign|wl_campaign:"button_label" }} <span aria-hidden="true">→</span></a>
+    </div>
+</div></section>
+{% endif %}

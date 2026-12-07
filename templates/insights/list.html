@@ -2,11 +2,11 @@
 {% load static %}
 
 {% block title %}
-Insights | WorldLink Security Systems
+{{ "Insights | WorldLink Security Systems"|wl_t }}
 {% endblock %}
 
 {% block meta_description %}
-Security, networking, software and technology guidance from WorldLink Security Systems.
+{{ "Security, networking, software and technology guidance from WorldLink Security Systems."|wl_t }}
 {% endblock %}
 
 {% block extra_css %}
@@ -23,23 +23,22 @@ Security, networking, software and technology guidance from WorldLink Security S
 
     <div class="container insights-hero__grid">
         <div class="insights-hero__content">
-            <span class="eyebrow">WORLDLINK INSIGHTS</span>
+            <span class="eyebrow">{{ "WORLDLINK INSIGHTS"|wl_t }}</span>
 
             <h1 id="insights-page-title">
-                Practical knowledge for safer and
-                <span>better-connected operations.</span>
+                {{ "Practical knowledge for safer and"|wl_t }}
+                <span>{{ "better-connected operations."|wl_t }}</span>
             </h1>
 
             <p>
-                Security guidance, networking advice, software updates,
-                project knowledge and company news from the WorldLink team.
+                {{ "Security guidance, networking advice, software updates, project knowledge and company news from the WorldLink team."|wl_t }}
             </p>
 
-            <div class="insights-hero__meta" aria-label="Insight topics">
-                <span>Security</span>
-                <span>Networking</span>
-                <span>Software</span>
-                <span>Operations</span>
+            <div class="insights-hero__meta" aria-label="{{ "Insight topics"|wl_t }}">
+                <span>{{ "Security"|wl_t }}</span>
+                <span>{{ "Networking"|wl_t }}</span>
+                <span>{{ "Software"|wl_t }}</span>
+                <span>{{ "Operations"|wl_t }}</span>
             </div>
         </div>
 
@@ -56,16 +55,16 @@ Security, networking, software and technology guidance from WorldLink Security S
         {% if categories %}
         <div class="insights-index__toolbar">
             <div>
-                <span class="eyebrow">Browse topics</span>
-                <h2>Explore the latest WorldLink knowledge.</h2>
+                <span class="eyebrow">{{ "Browse topics"|wl_t }}</span>
+                <h2>{{ "Explore the latest WorldLink knowledge."|wl_t }}</h2>
             </div>
 
-            <nav class="insight-filters" aria-label="Insight categories">
+            <nav class="insight-filters" aria-label="{{ "Insight categories"|wl_t }}">
                 <a
                     href="{% url 'insights:list' %}"
                     {% if not active_category %}class="is-active"{% endif %}
                 >
-                    All
+                    {{ "All"|wl_t }}
                 </a>
 
                 {% for category in categories %}
@@ -73,7 +72,7 @@ Security, networking, software and technology guidance from WorldLink Security S
                     href="{% url 'insights:list' %}?category={{ category.slug }}"
                     {% if active_category == category.slug %}class="is-active"{% endif %}
                 >
-                    {{ category.name }}
+                    {{ category.name|wl_t }}
                 </a>
                 {% endfor %}
             </nav>
@@ -93,13 +92,13 @@ Security, networking, software and technology guidance from WorldLink Security S
                     >
                     {% else %}
                     <span class="insight-page-card__placeholder">
-                        WorldLink Insights
+                        {{ "WorldLink Insights"|wl_t }}
                     </span>
                     {% endif %}
 
                     {% if post.category %}
                     <span class="insight-page-card__category">
-                        {{ post.category.name }}
+                        {{ post.category.name|wl_t }}
                     </span>
                     {% endif %}
                 </a>
@@ -112,23 +111,23 @@ Security, networking, software and technology guidance from WorldLink Security S
 
                         {% if post.estimated_reading_minutes %}
                         <span>
-                            {{ post.estimated_reading_minutes }} min read
+                            {{ post.estimated_reading_minutes }} {{ "min read"|wl_t }}
                         </span>
                         {% endif %}
                     </div>
 
                     <h2>
                         <a href="{{ post.get_absolute_url }}">
-                            {{ post.title }}
+                            {{ post.title|wl_t }}
                         </a>
                     </h2>
 
                     <p>
-                        {{ post.excerpt }}
+                        {{ post.excerpt|wl_t }}
                     </p>
 
                     <a class="insight-page-card__link" href="{{ post.get_absolute_url }}">
-                        Read article
+                        {{ "Read article"|wl_t }}
                         <span aria-hidden="true">→</span>
                     </a>
                 </div>
@@ -137,10 +136,10 @@ Security, networking, software and technology guidance from WorldLink Security S
         </div>
         {% else %}
         <div class="insight-empty-state">
-            <span class="eyebrow">Content coming soon</span>
-            <h2>New WorldLink insights will appear here.</h2>
+            <span class="eyebrow">{{ "Content coming soon"|wl_t }}</span>
+            <h2>{{ "New WorldLink insights will appear here."|wl_t }}</h2>
             <p>
-                We are preparing practical security, networking and software guidance.
+                {{ "We are preparing practical security, networking and software guidance."|wl_t }}
             </p>
         </div>
         {% endif %}
@@ -155,15 +154,15 @@ Security, networking, software and technology guidance from WorldLink Security S
     <div class="container">
         <div class="insights-cta__panel">
             <div>
-                <span class="eyebrow">Need technical guidance?</span>
-                <h2>Talk to WorldLink about your next project.</h2>
+                <span class="eyebrow">{{ "Need technical guidance?"|wl_t }}</span>
+                <h2>{{ "Talk to WorldLink about your next project."|wl_t }}</h2>
                 <p>
-                    Tell us what you need to protect, connect, automate or improve.
+                    {{ "Tell us what you need to protect, connect, automate or improve."|wl_t }}
                 </p>
             </div>
 
             <a class="button button--light" href="{% url 'enquiries:contact' %}">
-                Contact our team
+                {{ "Contact our team"|wl_t }}
             </a>
         </div>
     </div>

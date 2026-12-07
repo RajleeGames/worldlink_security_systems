@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body_class %}wl-authority-page{% endblock %}
+{% block content %}
+<section class="wl-authority__hero"><div class="container">
+    <nav class="wl-authority__crumb" aria-label="{{ "Breadcrumb"|wl_t }}"><a href="{% url 'pages:home' %}">{{ "Home"|wl_t }}</a> / <span aria-current="page">{{ "Service coverage"|wl_t }}</span></nav>
+    <span class="eyebrow">{{ "Moshi · Kilimanjaro · Tanzania"|wl_t }}</span>
+    <h1>{{ "Security and technology services in Moshi"|wl_t }}</h1>
+    <p>{{ "Local technical support for surveillance, perimeter protection, networking and fleet tracking. Explore the services below, or contact our team about your site and equipment."|wl_t }}</p>
+    <div class="wl-authority__actions"><a class="button button--primary" href="{% url 'enquiries:contact' %}">{{ "Request a site assessment"|wl_t }}</a><a class="button button--secondary" href="{% url 'projects:list' %}">{{ "Completed projects"|wl_t }}</a></div>
+</div></section>
+<section class="section"><div class="container">
+    <div class="section-heading"><h2>{{ "Services and installation guides"|wl_t }}</h2><p>{{ "Find practical information before choosing equipment or requesting an installation quotation."|wl_t }}</p></div>
+    <div class="wl-local-grid">{% for slug, service in local_services %}<a class="wl-local-card" href="{% url 'pages:local_service' slug %}"><span class="wl-authority__label">{{ service.category|wl_t }}</span><h3>{{ service.title|wl_t }}</h3><p>{{ service.intro|wl_t }}</p><span class="text-link">{{ "Service details"|wl_t }} <span aria-hidden="true">→</span></span></a>{% endfor %}</div>
+</div></section>
+<section class="section section--soft"><div class="container">{% include "partials/local_contact_strip.html" %}</div></section>
+{% endblock %}

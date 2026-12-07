@@ -1,0 +1,18 @@
+{% if worldlink_review_available %}
+<section class="wl-google-feedback" aria-labelledby="wl-google-feedback-title">
+    <div class="container">
+        <div class="wl-google-feedback__panel">
+            <div class="wl-google-feedback__copy">
+                <span class="wl-google-feedback__source">{{ "Google reviews"|wl_t }}</span>
+                <h2 id="wl-google-feedback-title">{{ "Your experience matters."|wl_t }}</h2>
+                <p>{{ "Worked with WorldLink? Share your honest feedback on Google to help others make an informed decision."|wl_t }}</p>
+            </div>
+            <div class="wl-google-feedback__actions">
+                <a class="button button--primary" href="{{ worldlink_google_review_url }}" target="_blank" rel="noopener noreferrer">{{ "Write a Google review"|wl_t }} <span aria-hidden="true">↗</span></a>
+                {% if worldlink_google_maps_url %}<a class="text-link" href="{{ worldlink_google_maps_url }}" target="_blank" rel="noopener noreferrer">{{ "Read reviews on Google"|wl_t }} <span aria-hidden="true">↗</span></a>{% endif %}
+                <a class="text-link" href="{% url 'pages:reviews' %}">{{ "Review QR code"|wl_t }} <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}

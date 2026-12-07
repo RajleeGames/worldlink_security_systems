@@ -1,6 +1,7 @@
 from django.contrib import admin
 
 from .models import (
+    WarrantyRecord,
     Certification,
     FAQ,
     NewsletterSubscriber,
@@ -36,6 +37,8 @@ class SiteSettingsAdmin(admin.ModelAdmin):
                     "working_hours",
                     "google_maps_embed_url",
                     "google_maps_url",
+                    "street_address",
+                    "google_review_url",
                 )
             },
         ),
@@ -116,6 +119,8 @@ class CertificationAdmin(admin.ModelAdmin):
     list_display = (
         "name",
         "issuer",
+        "brand",
+        "expires_on",
         "order",
         "is_active",
         "updated_at",
@@ -134,6 +139,8 @@ class CertificationAdmin(admin.ModelAdmin):
         "name",
         "issuer",
         "alt_text",
+        "holder",
+        "credential_number",
     )
 
     readonly_fields = (
@@ -155,6 +162,14 @@ class CertificationAdmin(admin.ModelAdmin):
                     "issuer",
                     "badge",
                     "alt_text",
+                    "brand",
+                    "holder",
+                    "credential_number",
+                    "issued_on",
+                    "expires_on",
+                    "description",
+                    "verification_url",
+                    "document_image",
                 )
             },
         ),
@@ -321,3 +336,82 @@ class NewsletterSubscriberAdmin(admin.ModelAdmin):
     ordering = (
         "-subscribed_at",
     )
+
+@admin.register(WarrantyRecord)
+class WarrantyRecordAdmin(admin.ModelAdmin):
+    list_display = ("equipment", "starts_on", "ends_on", "revoked", "created_at")
+    list_filter = ("revoked", "starts_on", "ends_on")
+    search_fields = ("equipment", "internal_reference", "code__exact")
+    readonly_fields = ("code", "created_at", "updated_at")
+    fieldsets = (("Public warranty information", {"fields": ("equipment", "starts_on", "ends_on", "revoked", "code")}),
+                 ("Internal information — never displayed publicly", {"fields": ("internal_reference", "internal_notes", "created_at", "updated_at")}))
+
+
+from .models import SeasonalCampaign, CampaignPackage
+
+
+class CampaignPackageInline(admin.TabularInline):
+    model = CampaignPackage
+    extra = 0
+    fields = ("kind", "title", "description", "image", "order", "is_active")
+
+
+@admin.register(SeasonalCampaign)
+class SeasonalCampaignAdmin(admin.ModelAdmin):
+    list_display = ("title", "theme", "starts_at", "ends_at", "is_active", "live_status")
+    list_filter = ("is_active", "theme", "show_banner", "show_home")
+    search_fields = ("title", "subtitle", "title_sw")
+    filter_horizontal = ("products",)
+    inlines = (CampaignPackageInline,)
+    fieldsets = (
+        ("Campaign", {"fields": ("title", "eyebrow", "subtitle", "button_label", "theme", "background_image")}),
+        ("Kiswahili content (ready for Phase 7)", {"fields": ("title_sw", "eyebrow_sw", "subtitle_sw", "button_label_sw"), "classes": ("collapse",)}),
+        ("Schedule and visibility", {"fields": ("starts_at", "ends_at", "is_active", "show_banner", "show_home", "show_countdown", "allow_dismiss")}),
+        ("Catalogue products", {"fields": ("products",), "description": "Select products with confirmed live prices. The offers centre does not change the shop price."}),
+    )
+
+    @admin.display(description="Live now", boolean=True)
+    def live_status(self, obj):
+        from django.utils import timezone
+        now = timezone.now()
+        return bool(obj.is_active and obj.starts_at <= now < obj.ends_at)
+
+
+from .models import WebsiteTranslation
+
+
+class TranslationStatusFilter(admin.SimpleListFilter):
+    title = "Translation status"
+    parameter_name = "translation_status"
+
+    def lookups(self, request, model_admin):
+        return (("missing", "Needs Kiswahili"), ("translated", "Translated"))
+
+    def queryset(self, request, queryset):
+        if self.value() == "missing":
+            return queryset.filter(swahili="")
+        if self.value() == "translated":
+            return queryset.exclude(swahili="")
+        return queryset
+
+
+@admin.register(WebsiteTranslation)
+class WebsiteTranslationAdmin(admin.ModelAdmin):
+    list_display = ("source_preview", "swahili_preview", "has_translation", "is_active", "updated_at")
+    list_filter = (TranslationStatusFilter, "is_active")
+    search_fields = ("source", "swahili")
+    readonly_fields = ("source_hash", "updated_at")
+    list_per_page = 40
+    fields = ("source", "swahili", "is_active", "source_hash", "updated_at")
+
+    @admin.display(description="English")
+    def source_preview(self, obj):
+        return obj.source[:100]
+
+    @admin.display(description="Kiswahili")
+    def swahili_preview(self, obj):
+        return obj.swahili[:100] or "Needs translation"
+
+    @admin.display(boolean=True, description="Translated")
+    def has_translation(self, obj):
+        return bool(obj.swahili.strip())

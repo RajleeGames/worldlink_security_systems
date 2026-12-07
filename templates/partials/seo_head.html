@@ -2,12 +2,12 @@
 
 <meta
     name="description"
-    content="{{ page_description|default:seo_default_description }}"
+    content="{{ page_description|default:seo_default_description|wl_t }}"
 >
 
 <meta
     name="robots"
-    content="{{ page_robots|default:'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' }}"
+    content="{% if wl_language == 'sw' and not wl_sw_indexable %}noindex,follow{% else %}{{ page_robots|default:'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' }}{% endif %}"
 >
 
 <link
@@ -37,12 +37,12 @@
 
 <meta
     property="og:title"
-    content="{{ page_title|default:seo_default_title }}"
+    content="{{ page_title|default:seo_default_title|wl_t }}"
 >
 
 <meta
     property="og:description"
-    content="{{ page_description|default:seo_default_description }}"
+    content="{{ page_description|default:seo_default_description|wl_t }}"
 >
 
 <meta
@@ -72,7 +72,7 @@
 
 <meta
     property="og:locale"
-    content="en_TZ"
+    content="{% if wl_language == 'sw' %}sw_TZ{% else %}en_TZ{% endif %}"
 >
 
 
@@ -87,12 +87,12 @@
 
 <meta
     name="twitter:title"
-    content="{{ page_title|default:seo_default_title }}"
+    content="{{ page_title|default:seo_default_title|wl_t }}"
 >
 
 <meta
     name="twitter:description"
-    content="{{ page_description|default:seo_default_description }}"
+    content="{{ page_description|default:seo_default_description|wl_t }}"
 >
 
 <meta
@@ -139,6 +139,9 @@
 {# ========================================================= #}
 {# FAVICONS                                                  #}
 {# ========================================================= #}
+
+<link rel="icon" type="image/png" sizes="96x96" href="{% static 'seo/favicon-96x96.png' %}">
+<link rel="icon" type="image/png" sizes="48x48" href="{% static 'seo/favicon-48x48.png' %}">
 
 <link
     rel="icon"
@@ -192,21 +195,7 @@
 {# Only output on the homepage                               #}
 {# ========================================================= #}
 
-{% if request.path == '/' %}
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://worldlinksecurity.co.tz/#website",
-    "url": "https://worldlinksecurity.co.tz/",
-    "name": "WorldLink Security Systems",
-    "alternateName": [
-        "WorldLink",
-        "WORLDLINK SECURITY SYSTEMS"
-    ]
-}
-</script>
-{% endif %}
+{# WebSite identity is emitted once in organization_schema_json. #}
 
 
 {# ========================================================= #}
@@ -214,3 +203,8 @@
 {# ========================================================= #}
 
 {% include "partials/analytics.html" %}
+{% if wl_hreflang %}
+<link rel="alternate" hreflang="en" href="{{ site_base_url }}{{ wl_en_path }}">
+<link rel="alternate" hreflang="sw" href="{{ site_base_url }}{{ wl_sw_path }}">
+<link rel="alternate" hreflang="x-default" href="{{ site_base_url }}{{ wl_en_path }}">
+{% endif %}

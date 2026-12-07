@@ -12,7 +12,7 @@
         class="wl-search-layer__backdrop" tabindex="-1" aria-hidden="true"
         type="button"
         data-search-close
-        aria-label="Close website search"
+        aria-label="{{ "Close website search"|wl_t }}"
     ></button>
 
     <section
@@ -23,7 +23,7 @@
     >
         <div class="container wl-search-panel__inner">
 
-            <div class="wl-search-intro"><h2>Find what you need.</h2><p>Explore security, networking, software, equipment and support.</p></div>
+            <div class="wl-search-intro"><h2>{{ "Find what you need."|wl_t }}</h2><p>{{ "Explore security, networking, software, equipment and support."|wl_t }}</p></div>
             <!-- Search field -->
             <div class="wl-search-main">
                 <div class="wl-search-field">
@@ -46,13 +46,13 @@
                         for="wl-site-search-input"
                         id="wl-search-title"
                     >
-                        Search WorldLink website
+                        {{ "Search WorldLink website"|wl_t }}
                     </label>
 
                     <input
                         id="wl-site-search-input"
                         type="search"
-                        placeholder="Search WorldLink"
+                        placeholder="{{ "Search WorldLink"|wl_t }}"
                         autocomplete="off"
                         autocapitalize="none"
                         spellcheck="false"
@@ -62,14 +62,14 @@
                         class="wl-search-field__shortcut"
                         aria-hidden="true"
                     >
-                        Ctrl K
+                        {{ "Ctrl K"|wl_t }}
                     </span>
 
                     <button
                         class="wl-search-field__close"
                         type="button"
                         data-search-close
-                        aria-label="Close search"
+                        aria-label="{{ "Close search"|wl_t }}"
                     >
                         <svg
                             viewBox="0 0 24 24"
@@ -86,51 +86,51 @@
             <!-- Popular searches -->
             <div class="wl-search-popular">
                 <span class="wl-search-popular__label">
-                    Popular searches
+                    {{ "Popular searches"|wl_t }}
                 </span>
 
                 <div class="wl-search-chips">
-                    <button type="button" data-search-chip="Hotspot">Hotspot Cloud</button>
+                    <button type="button" data-search-chip="Hotspot">{{ "Hotspot Cloud"|wl_t }}</button>
                     <button
                         type="button"
                         data-search-chip="CCTV"
                     >
-                        CCTV
+                        {{ "CCTV"|wl_t }}
                     </button>
 
                     <button
                         type="button"
                         data-search-chip="Networking"
                     >
-                        Networking
+                        {{ "Networking"|wl_t }}
                     </button>
 
                     <button
                         type="button"
                         data-search-chip="RetailLink"
                     >
-                        RetailLink ERP
+                        {{ "RetailLink ERP"|wl_t }}
                     </button>
 
                     <button
                         type="button"
                         data-search-chip="SchoolLink"
                     >
-                        SchoolLink
+                        {{ "SchoolLink"|wl_t }}
                     </button>
 
                     <button
                         type="button"
                         data-search-chip="GPS tracking"
                     >
-                        GPS tracking
+                        {{ "GPS tracking"|wl_t }}
                     </button>
 
                     <button
                         type="button"
                         data-search-chip="Contact"
                     >
-                        Contact
+                        {{ "Contact"|wl_t }}
                     </button>
                 </div>
             </div>
@@ -144,14 +144,14 @@
             >
                 <div class="wl-search-recent__header">
                     <span>
-                        Recent searches
+                        {{ "Recent searches"|wl_t }}
                     </span>
 
                     <button
                         id="wl-search-clear-recent"
                         type="button"
                     >
-                        Clear
+                        {{ "Clear"|wl_t }}
                     </button>
                 </div>
 
@@ -165,11 +165,11 @@
             <!-- Results heading -->
             <div class="wl-search-results-heading">
                 <span id="wl-search-section-title">
-                    Explore WorldLink
+                    {{ "Explore WorldLink"|wl_t }}
                 </span>
 
                 <small id="wl-search-count" aria-live="polite" aria-atomic="true">
-                    Services, software and company pages
+                    {{ "Services, software and company pages"|wl_t }}
                 </small>
             </div>
 
@@ -191,7 +191,7 @@
                         </span>
 
                         <h2>
-                            Services
+                            {{ "Services"|wl_t }}
                         </h2>
                     </div>
 
@@ -203,11 +203,11 @@
                         >
                             <span>
                                 <strong>
-                                    Security systems
+                                    {{ "Security systems"|wl_t }}
                                 </strong>
 
                                 <small>
-                                    CCTV, alarms, access control and perimeter protection.
+                                    {{ "CCTV, alarms, access control and perimeter protection."|wl_t }}
                                 </small>
                             </span>
 
@@ -227,11 +227,11 @@
                         >
                             <span>
                                 <strong>
-                                    Networking infrastructure
+                                    {{ "Networking infrastructure"|wl_t }}
                                 </strong>
 
                                 <small>
-                                    Structured cabling, fibre, Wi-Fi and network equipment.
+                                    {{ "Structured cabling, fibre, Wi-Fi and network equipment."|wl_t }}
                                 </small>
                             </span>
 
@@ -251,11 +251,11 @@
                         >
                             <span>
                                 <strong>
-                                    Automation and tracking
+                                    {{ "Automation and tracking"|wl_t }}
                                 </strong>
 
                                 <small>
-                                    GPS tracking, automatic gates and control systems.
+                                    {{ "GPS tracking, automatic gates and control systems."|wl_t }}
                                 </small>
                             </span>
 
@@ -275,11 +275,11 @@
                         >
                             <span>
                                 <strong>
-                                    Software development
+                                    {{ "Software development"|wl_t }}
                                 </strong>
 
                                 <small>
-                                    ERP systems, websites, mobile apps and custom platforms.
+                                    {{ "ERP systems, websites, mobile apps and custom platforms."|wl_t }}
                                 </small>
                             </span>
 
@@ -306,7 +306,7 @@
                         </span>
 
                         <h2>
-                            Software
+                            {{ "Software"|wl_t }}
                         </h2>
                     </div>
 
@@ -317,8 +317,8 @@
                             data-search-keywords="worldlink hotspot cloud wifi wi-fi voucher vocha internet mikrotik omada tp-link mobile money mpesa airtel mixx halopesa malipo biashara"
                         >
                             <span>
-                                <strong>WorldLink Hotspot Cloud</strong>
-                                <small>Wi-Fi vouchers, mobile money payments and router management.</small>
+                                <strong>{{ "WorldLink Hotspot Cloud"|wl_t }}</strong>
+                                <small>{{ "Wi-Fi vouchers, mobile money payments and router management."|wl_t }}</small>
                             </span>
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M5 12h14"></path>
@@ -333,11 +333,11 @@
                         >
                             <span>
                                 <strong>
-                                    RetailLink ERP
+                                    {{ "RetailLink ERP"|wl_t }}
                                 </strong>
 
                                 <small>
-                                    Retail, wholesale, inventory, sales and reporting.
+                                    {{ "Retail, wholesale, inventory, sales and reporting."|wl_t }}
                                 </small>
                             </span>
 
@@ -357,11 +357,11 @@
                         >
                             <span>
                                 <strong>
-                                    SchoolLink Academy
+                                    {{ "SchoolLink Academy"|wl_t }}
                                 </strong>
 
                                 <small>
-                                    Students, fees, academics and school administration.
+                                    {{ "Students, fees, academics and school administration."|wl_t }}
                                 </small>
                             </span>
 
@@ -381,11 +381,11 @@
                         >
                             <span>
                                 <strong>
-                                    RestaurantLink
+                                    {{ "RestaurantLink"|wl_t }}
                                 </strong>
 
                                 <small>
-                                    Tables, orders, kitchen workflow and stock management.
+                                    {{ "Tables, orders, kitchen workflow and stock management."|wl_t }}
                                 </small>
                             </span>
 
@@ -405,11 +405,11 @@
                         >
                             <span>
                                 <strong>
-                                    Hospital Management
+                                    {{ "Hospital Management"|wl_t }}
                                 </strong>
 
                                 <small>
-                                    Patients, appointments, pharmacy and billing.
+                                    {{ "Patients, appointments, pharmacy and billing."|wl_t }}
                                 </small>
                             </span>
 
@@ -436,7 +436,7 @@
                         </span>
 
                         <h2>
-                            Company
+                            {{ "Company"|wl_t }}
                         </h2>
                     </div>
 
@@ -448,11 +448,11 @@
                         >
                             <span>
                                 <strong>
-                                    Projects
+                                    {{ "Projects"|wl_t }}
                                 </strong>
 
                                 <small>
-                                    Security, networking and software project experience.
+                                    {{ "Security, networking and software project experience."|wl_t }}
                                 </small>
                             </span>
 
@@ -472,11 +472,11 @@
                         >
                             <span>
                                 <strong>
-                                    Insights
+                                    {{ "Insights"|wl_t }}
                                 </strong>
 
                                 <small>
-                                    News, technical guides and company updates.
+                                    {{ "News, technical guides and company updates."|wl_t }}
                                 </small>
                             </span>
 
@@ -496,11 +496,11 @@
                         >
                             <span>
                                 <strong>
-                                    About WorldLink
+                                    {{ "About WorldLink"|wl_t }}
                                 </strong>
 
                                 <small>
-                                    Our company, technical direction and values.
+                                    {{ "Our company, technical direction and values."|wl_t }}
                                 </small>
                             </span>
 
@@ -513,7 +513,7 @@
                             </svg>
                         </a>
 
-                        <a href="{% url 'catalog:shop' %}" data-search-item data-search-keywords="shop store buy equipment products hardware cameras routers vifaa duka"><span><strong>WorldLink Shop</strong><small>Browse security and networking equipment.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+                        <a href="{% url 'catalog:shop' %}" data-search-item data-search-keywords="shop store buy equipment products hardware cameras routers vifaa duka"><span><strong>{{ "WorldLink Shop"|wl_t }}</strong><small>{{ "Browse security and networking equipment."|wl_t }}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
                         <a
                             href="{% url 'enquiries:contact' %}"
                             data-search-item
@@ -521,11 +521,11 @@
                         >
                             <span>
                                 <strong>
-                                    Contact WorldLink
+                                    {{ "Contact WorldLink"|wl_t }}
                                 </strong>
 
                                 <small>
-                                    Request a quotation or talk with our team.
+                                    {{ "Request a quotation or talk with our team."|wl_t }}
                                 </small>
                             </span>
 
@@ -564,16 +564,15 @@
                 </span>
 
                 <strong>
-                    No matching page found
+                    {{ "No matching page found"|wl_t }}
                 </strong>
 
                 <p>
-                    Try CCTV, networking, RetailLink, SchoolLink,
-                    GPS tracking, projects or contact.
+                    {{ "Try CCTV, networking, RetailLink, SchoolLink, GPS tracking, projects or contact."|wl_t }}
                 </p>
 
                 <a href="{% url 'enquiries:contact' %}">
-                    Contact our team
+                    {{ "Contact our team"|wl_t }}
                 </a>
             </div>
 
@@ -581,15 +580,15 @@
             <!-- Search footer -->
             <footer class="wl-search-footer">
                 <span>
-                    Use ↑ and ↓ to navigate
+                    {{ "Use ↑ and ↓ to navigate"|wl_t }}
                 </span>
 
                 <span>
-                    Press Enter to open
+                    {{ "Press Enter to open"|wl_t }}
                 </span>
 
                 <span>
-                    Esc to close
+                    {{ "Esc to close"|wl_t }}
                 </span>
             </footer>
         </div>

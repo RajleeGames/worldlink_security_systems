@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body_class %}wl-authority-page{% endblock %}
+{% block content %}
+<section class="wl-authority__hero"><div class="container">
+    <nav class="wl-authority__crumb" aria-label="{{ "Breadcrumb"|wl_t }}"><a href="{% url 'pages:home' %}">{{ "Home"|wl_t }}</a> / <a href="{% url 'pages:local_hub' %}">{{ "Service coverage"|wl_t }}</a> / <span aria-current="page">{{ local_service.category|wl_t }}</span></nav>
+    <span class="eyebrow">{{ local_service.category|wl_t }} {{ "· WorldLink"|wl_t }}</span>
+    <h1>{{ local_service.title|wl_t }}</h1><p>{{ local_service.intro|wl_t }}</p>
+    <div class="wl-authority__actions"><a class="button button--primary" href="{% url 'enquiries:contact' %}">{{ "Request a quotation"|wl_t }}</a><a class="button button--secondary" href="{% url 'services:list' %}?category={{ local_service.filter|urlencode }}">{{ "Explore related services"|wl_t }}</a></div>
+</div></section>
+<section class="section"><div class="container wl-local-detail">
+    <div class="wl-local-article"><h2>{{ "Planning your installation"|wl_t }}</h2>{% for heading, copy in local_service.sections %}<section><h3>{{ heading }}</h3><p>{{ copy }}</p></section>{% endfor %}</div>
+    <aside class="wl-local-aside"><h2>{{ "Talk to our team"|wl_t }}</h2><p>{{ "Tell us your location and requirements for an assessment and quotation."|wl_t }}</p>{% include "partials/local_contact_strip.html" %}{% if related_brands %}<h3>{{ "Technology brands"|wl_t }}</h3><div class="wl-local-brand-links">{% for brand in related_brands %}<a class="text-link" href="{% url 'pages:brand_detail' brand.slug %}">{{ brand.name|wl_t }} <span aria-hidden="true">→</span></a>{% endfor %}</div>{% endif %}</aside>
+</div></section>
+<section class="section section--soft"><div class="container"><div class="section-heading"><h2>{{ "Frequently asked questions"|wl_t }}</h2></div><div class="wl-local-faq">{% for question, answer in local_service.questions %}<details><summary>{{ question }}</summary><p>{{ answer }}</p></details>{% endfor %}</div><div class="wl-authority__actions"><a class="text-link" href="{% url 'pages:local_hub' %}">{{ "All local service guides"|wl_t }} <span aria-hidden="true">→</span></a></div></div></section>
+{% endblock %}

@@ -1,4 +1,7 @@
+from django.http import Http404
 from django.shortcuts import render
+from catalog.models import CatalogProduct
+from .brands import BRANDS, brand_certifications
 from django.utils import timezone
 
 from core.models import (
@@ -216,6 +219,8 @@ def home(request):
     )
 
     context = {
+        "page_title": "WorldLink Security Systems | CCTV, Networking & Software in Moshi, Tanzania",
+        "page_description": "WorldLink Security Systems in Moshi provides CCTV installation, GPS tracking, networking, access control, electric fencing and business software in Tanzania.",
         "services": (
             services
             or FALLBACK_SERVICES
@@ -269,6 +274,9 @@ def about(request):
         {
             "team_members": team_members,
             "partners": partners,
+            "certifications": Certification.objects.filter(is_active=True),
+            "page_title": "About WorldLink Security Systems | Moshi, Tanzania",
+            "page_description": "Learn about WorldLink security, networking, GPS and software services in Tanzania.",
         },
     )
 
@@ -297,3 +305,26 @@ def error_500(request):
         "500.html",
         status=500,
     )
+
+def certifications(request):
+    return render(request, "pages/certifications.html", {
+        "page_title": "Certifications & Technology Brands | WorldLink Security Systems",
+        "page_description": "Explore WorldLink's published technical credentials and technology brands in Tanzania.",
+        "brands": BRANDS.values(),
+        "certifications": Certification.objects.filter(is_active=True),
+        "today": timezone.localdate(),
+    })
+
+
+def brand_detail(request, slug):
+    brand = BRANDS.get(slug)
+    if brand is None:
+        raise Http404("Unknown technology brand")
+    return render(request, "pages/brand_detail.html", {
+        "brand": brand,
+        "page_title": f'{brand["name"]} Solutions in Tanzania | WorldLink Security Systems',
+        "page_description": f'{brand["name"]} solutions in Moshi, Tanzania. {brand["description"]}',
+        "certifications": brand_certifications(Certification.objects.filter(is_active=True), brand),
+        "brand_products": CatalogProduct.objects.filter(is_active=True, brand__icontains=brand["name"])[:12],
+        "today": timezone.localdate(),
+    })

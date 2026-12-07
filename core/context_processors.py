@@ -1,5 +1,6 @@
 from django.db import OperationalError, ProgrammingError
 from .models import SiteSettings
+from .review_links import valid_review_url, google_maps_link
 
 
 DEFAULT_SITE = {
@@ -24,4 +25,4 @@ def site_context(request):
     except (OperationalError, ProgrammingError):
         site = None
 
-    return {"site_settings": site or DEFAULT_SITE}
+    return {"site_settings": site or DEFAULT_SITE, "worldlink_review_available": valid_review_url(getattr(site, "google_review_url", "")), "worldlink_google_review_url": (getattr(site, "google_review_url", "") or "").strip() if valid_review_url(getattr(site, "google_review_url", "")) else "", "worldlink_google_maps_url": google_maps_link(getattr(site, "google_maps_url", ""))}

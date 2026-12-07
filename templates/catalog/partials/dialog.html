@@ -1,16 +1,16 @@
-<dialog class="wls-dialog" id="wls-dialog" aria-labelledby="wls-dialog-title"><div class="wls-dialog-head"><h2 id="wls-dialog-title">Product details</h2><button type="button" data-wls-close aria-label="Close">×</button></div><div data-wls-dialog-content></div></dialog>
+<dialog class="wls-dialog" id="wls-dialog" aria-labelledby="wls-dialog-title"><div class="wls-dialog-head"><h2 id="wls-dialog-title">{{ "Product details"|wl_t }}</h2><button type="button" data-wls-close aria-label="{{ "Close"|wl_t }}">×</button></div><div data-wls-dialog-content></div></dialog>
 <div class="wls-toast" role="status" aria-live="polite" hidden></div>
 
 <dialog class="wls-drawer" id="wls-basket-drawer" aria-labelledby="wls-drawer-title">
-  <header class="wls-drawer-head"><div><small>WORLDLINK SHOP</small><h2 id="wls-drawer-title">Your basket</h2></div><button type="button" data-wls-drawer-close aria-label="Close basket">×</button></header>
+  <header class="wls-drawer-head"><div><small>{{ "WORLDLINK SHOP"|wl_t }}</small><h2 id="wls-drawer-title">{{ "Your basket"|wl_t }}</h2></div><button type="button" data-wls-drawer-close aria-label="{{ "Close basket"|wl_t }}">×</button></header>
   <div class="wls-drawer-body" data-wls-drawer-body aria-live="polite"></div>
-  <footer class="wls-drawer-foot"><div class="wls-drawer-total"><span data-wls-estimate-label>Estimated equipment total</span><strong data-wls-estimate>—</strong></div><p>Stock, final price and delivery are confirmed by our team. No online payment.</p><a class="wls-primary" href="{% url 'catalog:basket' %}">Review & submit request →</a><button type="button" data-wls-drawer-close>Continue shopping</button></footer>
+  <footer class="wls-drawer-foot"><div class="wls-drawer-total"><span data-wls-estimate-label>{{ "Estimated equipment total"|wl_t }}</span><strong data-wls-estimate>—</strong></div><p>{{ "Stock, final price and delivery are confirmed by our team. No online payment."|wl_t }}</p><a class="wls-primary" href="{% url 'catalog:basket' %}">{{ "Review & submit request →"|wl_t }}</a><button type="button" data-wls-drawer-close>{{ "Continue shopping"|wl_t }}</button></footer>
 </dialog>
 <form hidden id="wls-api-csrf">{% csrf_token %}</form>
-<nav class="wls-mobile-dock" aria-label="Shop shortcuts" hidden>
-  <a href="{% url 'catalog:shop' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11H3Z M9 21v-7h6v7"/></svg><span>Shop</span></a>
-  <a href="{% url 'catalog:shop' %}#shop-filters" data-wls-categories><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Categories</span></a>
-  <button type="button" data-wls-focus-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></button>
-  <button type="button" data-wls-open="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Saved <b data-wls-count="saved">0</b></span></button>
-  <a href="{% url 'catalog:basket' %}" class="wls-basket-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9Zm4 0 5-6 5 6"/></svg><span>Basket <b data-wls-basket-count>{{ basket_count|default:0 }}</b></span></a>
+<nav class="wls-mobile-dock" aria-label="{{ "Shop shortcuts"|wl_t }}" hidden>
+  <a href="{% url 'catalog:shop' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11H3Z M9 21v-7h6v7"/></svg><span>{{ "Shop"|wl_t }}</span></a>
+  <a href="{% url 'catalog:shop' %}#shop-filters" data-wls-categories><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>{{ "Categories"|wl_t }}</span></a>
+  <button type="button" data-wls-focus-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>{{ "Search"|wl_t }}</span></button>
+  <button type="button" data-wls-open="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>{{ "Saved"|wl_t }} <b data-wls-count="saved">0</b></span></button>
+  <a href="{% url 'catalog:basket' %}" class="wls-basket-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9Zm4 0 5-6 5 6"/></svg><span>{{ "Basket"|wl_t }} <b data-wls-basket-count>{{ basket_count|default:0 }}</b></span></a>
 </nav>

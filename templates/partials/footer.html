@@ -46,16 +46,16 @@
                         class="footer-brand__mark"
                         aria-hidden="true"
                     >
-                        WL
+                        {{ "WL"|wl_t }}
                     </span>
 
                     <span class="footer-brand__name">
                         <strong>
-                            WorldLink
+                            {{ "WorldLink"|wl_t }}
                         </strong>
 
                         <small>
-                            Security Systems
+                            {{ "Security Systems"|wl_t }}
                         </small>
                     </span>
                 {% endif %}
@@ -63,7 +63,7 @@
 
 
             <p class="footer-brand__description">
-                {{ site_settings.short_description|default:"Professional security, networking, communication and software solutions for homes, businesses and institutions." }}
+                {{ site_settings.short_description|default:"Professional security, networking, communication and software solutions for homes, businesses and institutions."|wl_t }}
             </p>
 
 
@@ -74,22 +74,22 @@
                         aria-hidden="true"
                     ></span>
 
-                    {{ site_settings.tagline }}
+                    {{ site_settings.tagline|wl_t }}
                 </p>
             {% endif %}
 
 
             <div class="footer-brand__capabilities">
                 <span>
-                    Security
+                    {{ "Security"|wl_t }}
                 </span>
 
                 <span>
-                    Networking
+                    {{ "Networking"|wl_t }}
                 </span>
 
                 <span>
-                    Software
+                    {{ "Software"|wl_t }}
                 </span>
             </div>
 
@@ -102,8 +102,8 @@
                         href="{{ site_settings.facebook_url }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="WorldLink on Facebook"
-                        title="Facebook"
+                        aria-label="{{ "WorldLink on Facebook"|wl_t }}"
+                        title="{{ "Facebook"|wl_t }}"
                     >
                         <svg
                             viewBox="0 0 24 24"
@@ -122,8 +122,8 @@
                         href="{{ site_settings.instagram_url }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="WorldLink on Instagram"
-                        title="Instagram"
+                        aria-label="{{ "WorldLink on Instagram"|wl_t }}"
+                        title="{{ "Instagram"|wl_t }}"
                     >
                         <svg
                             viewBox="0 0 24 24"
@@ -158,8 +158,8 @@
                         href="{{ site_settings.linkedin_url }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="WorldLink on LinkedIn"
-                        title="LinkedIn"
+                        aria-label="{{ "WorldLink on LinkedIn"|wl_t }}"
+                        title="{{ "LinkedIn"|wl_t }}"
                     >
                         <svg
                             viewBox="0 0 24 24"
@@ -192,8 +192,8 @@
                         href="{{ site_settings.tiktok_url }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="WorldLink on TikTok"
-                        title="TikTok"
+                        aria-label="{{ "WorldLink on TikTok"|wl_t }}"
+                        title="{{ "TikTok"|wl_t }}"
                     >
                         <svg
                             viewBox="0 0 24 24"
@@ -211,8 +211,8 @@
                         href="{{ site_settings.youtube_url }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="WorldLink on YouTube"
-                        title="YouTube"
+                        aria-label="{{ "WorldLink on YouTube"|wl_t }}"
+                        title="{{ "YouTube"|wl_t }}"
                     >
                         <svg
                             viewBox="0 0 24 24"
@@ -245,50 +245,57 @@
         <div class="footer-column">
 
             <h2 class="footer-title">
-                Company
+                {{ "Company"|wl_t }}
             </h2>
 
             <nav
                 class="footer-links"
-                aria-label="Company links"
+                aria-label="{{ "Company links"|wl_t }}"
             >
+                <a href="{% url 'pages:certifications' %}"><span>{{ "Certifications & brands"|wl_t }}</span><span aria-hidden="true">→</span></a>
+                <a href="{% url 'pages:local_hub' %}"><span>{{ "Service coverage"|wl_t }}</span><span aria-hidden="true">→</span></a>
+                {% if worldlink_review_available %}<a href="{% url 'pages:reviews' %}"><span>{{ "Review us on Google"|wl_t }}</span><span aria-hidden="true">→</span></a>{% endif %}
+                <a href="{% url 'pages:support' %}"><span>{{ "Customer centre"|wl_t }}</span><span aria-hidden="true">→</span></a>
+                <a href="{% url 'pages:corporate' %}"><span>{{ "Corporate solutions"|wl_t }}</span><span aria-hidden="true">→</span></a>
+                <a href="{% url 'pages:company_profile' %}"><span>{{ "Company profile"|wl_t }}</span><span aria-hidden="true">→</span></a>
+                <a href="{% url 'pages:offers' %}"><span>{{ "Special offers"|wl_t }}</span><span aria-hidden="true">→</span></a>
                 <a href="{% url 'pages:about' %}">
-                    <span>About WorldLink</span>
+                    <span>{{ "About WorldLink"|wl_t }}</span>
                     <span aria-hidden="true">→</span>
                 </a>
 
                 <a href="{% url 'projects:list' %}">
-                    <span>Our projects</span>
+                    <span>{{ "Our projects"|wl_t }}</span>
                     <span aria-hidden="true">→</span>
                 </a>
 
                 <a href="{% url 'catalog:shop' %}">
-                    <span>Shop equipment &amp; software</span>
+                    <span>{{ "Shop equipment & software"|wl_t }}</span>
                     <span aria-hidden="true">→</span>
                 </a>
 
                 <a href="{% url 'products:list' %}">
-                    <span>Software products</span>
+                    <span>{{ "Software products"|wl_t }}</span>
                     <span aria-hidden="true">→</span>
                 </a>
 
                 <a href="{% url 'insights:list' %}">
-                    <span>News and insights</span>
+                    <span>{{ "News and insights"|wl_t }}</span>
                     <span aria-hidden="true">→</span>
                 </a>
 
                 <a href="{% url 'services:list' %}">
-                    <span>All services</span>
+                    <span>{{ "All services"|wl_t }}</span>
                     <span aria-hidden="true">→</span>
                 </a>
 
                 <a href="{% url 'enquiries:contact' %}">
-                    <span>Contact us</span>
+                    <span>{{ "Contact us"|wl_t }}</span>
                     <span aria-hidden="true">→</span>
                 </a>
 
                 <a href="{% url 'portal:login' %}">
-                    <span>Staff portal</span>
+                    <span>{{ "Staff portal"|wl_t }}</span>
                     <span aria-hidden="true">→</span>
                 </a>
             </nav>
@@ -300,40 +307,40 @@
         <div class="footer-column">
 
             <h2 class="footer-title">
-                Our expertise
+                {{ "Our expertise"|wl_t }}
             </h2>
 
             <nav
                 class="footer-links"
-                aria-label="Service links"
+                aria-label="{{ "Service links"|wl_t }}"
             >
                 <a href="{% url 'services:list' %}?category=security">
-                    <span>CCTV and surveillance</span>
+                    <span>{{ "CCTV and surveillance"|wl_t }}</span>
                     <span aria-hidden="true">→</span>
                 </a>
 
                 <a href="{% url 'services:list' %}?category=security">
-                    <span>Access control</span>
+                    <span>{{ "Access control"|wl_t }}</span>
                     <span aria-hidden="true">→</span>
                 </a>
 
                 <a href="{% url 'services:list' %}?category=security">
-                    <span>Electric fence</span>
+                    <span>{{ "Electric fence"|wl_t }}</span>
                     <span aria-hidden="true">→</span>
                 </a>
 
                 <a href="{% url 'services:list' %}?category=networking">
-                    <span>Networking and fibre</span>
+                    <span>{{ "Networking and fibre"|wl_t }}</span>
                     <span aria-hidden="true">→</span>
                 </a>
 
                 <a href="{% url 'services:list' %}?category=software">
-                    <span>Software development</span>
+                    <span>{{ "Software development"|wl_t }}</span>
                     <span aria-hidden="true">→</span>
                 </a>
 
                 <a href="{% url 'services:list' %}?category=automation">
-                    <span>GPS and automation</span>
+                    <span>{{ "GPS and automation"|wl_t }}</span>
                     <span aria-hidden="true">→</span>
                 </a>
             </nav>
@@ -345,7 +352,7 @@
         <div class="footer-column footer-column--contact">
 
             <h2 class="footer-title">
-                Contact
+                {{ "Contact"|wl_t }}
             </h2>
 
             <address class="footer-contact">
@@ -371,7 +378,7 @@
 
                         <div>
                             <small>
-                                Office location
+                                {{ "Office location"|wl_t }}
                             </small>
 
                             <span>
@@ -408,7 +415,7 @@
 
                         <div>
                             <small>
-                                Call us
+                                {{ "Call us"|wl_t }}
                             </small>
 
                             <a href="tel:{{ site_settings.primary_phone|cut:' '|cut:'-'|cut:'('|cut:')' }}">
@@ -446,7 +453,7 @@
 
                         <div>
                             <small>
-                                Email
+                                {{ "Email"|wl_t }}
                             </small>
 
                             <a href="mailto:{{ site_settings.email }}">
@@ -476,11 +483,11 @@
 
                         <div>
                             <small>
-                                Working hours
+                                {{ "Working hours"|wl_t }}
                             </small>
 
                             <span>
-                                {{ site_settings.working_hours }}
+                                {{ site_settings.working_hours|wl_t }}
                             </span>
                         </div>
                     </div>
@@ -495,16 +502,15 @@
                 id="newsletter"
             >
                 <span class="footer-newsletter__label">
-                    Newsletter
+                    {{ "Newsletter"|wl_t }}
                 </span>
 
                 <h3>
-                    Practical updates from WorldLink.
+                    {{ "Practical updates from WorldLink."|wl_t }}
                 </h3>
 
                 <p>
-                    Security, networking and software knowledge
-                    delivered occasionally.
+                    {{ "Security, networking and software knowledge delivered occasionally."|wl_t }}
                 </p>
 
                 <form
@@ -524,7 +530,7 @@
                         class="sr-only"
                         for="footer-newsletter-email"
                     >
-                        Email address
+                        {{ "Email address"|wl_t }}
                     </label>
 
                     <div class="footer-newsletter__field">
@@ -550,21 +556,21 @@
                             id="footer-newsletter-email"
                             type="email"
                             name="email"
-                            placeholder="Email address"
+                            placeholder="{{ "Email address"|wl_t }}"
                             autocomplete="email"
                             maxlength="254"
                             required
                         >
 
                         <button type="submit">
-                            Subscribe
+                            {{ "Subscribe"|wl_t }}
                         </button>
 
                     </div>
                 </form>
 
                 <small class="footer-newsletter__note">
-                    Useful updates only. No unnecessary emails.
+                    {{ "Useful updates only. No unnecessary emails."|wl_t }}
                 </small>
             </div>
 
@@ -582,37 +588,35 @@
 
         <p>
             © {% now "Y" %}
-            {{ site_settings.company_name|default:"WorldLink Security Systems" }}.
-            All rights reserved.
+            {{ site_settings.company_name|default:"WorldLink Security Systems" }}{{ ". All rights reserved."|wl_t }}
         </p>
 
         <div class="footer-bottom__links">
             <a href="{% url 'pages:privacy' %}">
-                Privacy policy
+                {{ "Privacy policy"|wl_t }}
             </a>
 
             <span aria-hidden="true"></span>
 
             <a href="{% url 'catalog:shop' %}">
-                Shop
+                {{ "Shop"|wl_t }}
             </a>
 
             <span aria-hidden="true"></span>
 
             <a href="{% url 'insights:list' %}">
-                Insights
+                {{ "Insights"|wl_t }}
             </a>
 
             <span aria-hidden="true"></span>
 
             <a href="{% url 'enquiries:contact' %}">
-                Support
+                {{ "Support"|wl_t }}
             </a>
         </div>
 
-        <p class="footer-bottom__specialties">
-            Linking security to every corner.
-        </p>
+        {% include "partials/language_footer.html" %}
+        <p class="footer-bottom__specialties">{% if wl_language == "sw" %}Kuunganisha usalama kila kona!{% else %}Linking Security to Every Corner!{% endif %}</p>
 
     </div>
 </footer>

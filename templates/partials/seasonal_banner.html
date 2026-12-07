@@ -1,0 +1,12 @@
+{% if seasonal_campaign and seasonal_campaign.show_banner %}
+<section class="wl-season-banner wl-season--{{ seasonal_campaign.theme }}" aria-label="{{ "Seasonal offers"|wl_t }}" data-wl-season-expiry="{{ seasonal_campaign.ends_at|date:'c' }}" data-wl-season-banner="{{ seasonal_campaign.pk }}-{{ seasonal_campaign.updated_at|date:'U' }}">
+    {% include "partials/seasonal_art.html" %}
+    {% if seasonal_campaign.background_image %}<img class="wl-season-bg" src="{{ seasonal_campaign.background_image.url }}" alt="" aria-hidden="true" decoding="async">{% endif %}
+    <div class="container wl-season-banner__inner">
+        <div class="wl-season-banner__copy"><span class="wl-season-kicker">{{ seasonal_campaign|wl_campaign:"eyebrow" }}</span><strong>{{ seasonal_campaign|wl_campaign:"title" }}</strong><p>{{ seasonal_campaign|wl_campaign:"subtitle" }}</p></div>
+        {% if seasonal_campaign.show_countdown %}<span class="wl-season-countdown" data-wl-countdown hidden></span>{% endif %}
+        <a class="wl-season-button" href="{% url 'pages:offers' %}">{{ seasonal_campaign|wl_campaign:"button_label" }} <span aria-hidden="true">→</span></a>
+    </div>
+    {% if seasonal_campaign.allow_dismiss %}<button class="wl-season-close" type="button" aria-label="{{ "Dismiss seasonal offer"|wl_t }}" data-wl-season-dismiss hidden>×</button>{% endif %}
+</section>
+{% endif %}

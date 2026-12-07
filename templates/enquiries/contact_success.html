@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}
-Enquiry Received | WorldLink Security Systems
+{{ "Enquiry Received | WorldLink Security Systems"|wl_t }}
 {% endblock %}
 
 {% block content %}
@@ -15,23 +15,21 @@ Enquiry Received | WorldLink Security Systems
         </span>
 
         <span class="eyebrow">
-            Enquiry received
+            {{ "Enquiry received"|wl_t }}
         </span>
 
         <h1>
-            Thank you for contacting WorldLink.
+            {{ "Thank you for contacting WorldLink."|wl_t }}
         </h1>
 
         <p>
-            Your request has been saved successfully.
-            Our technical team will review the information
-            and contact you using the details you provided.
+            {{ "Your request has been saved successfully. Our technical team will review the information and contact you using the details you provided."|wl_t }}
         </p>
 
         {% if inquiry %}
             <div class="success-reference">
                 <span>
-                    Enquiry reference
+                    {{ "Enquiry reference"|wl_t }}
                 </span>
 
                 <strong>
@@ -39,7 +37,7 @@ Enquiry Received | WorldLink Security Systems
                 </strong>
 
                 <small>
-                    Keep this number when following up.
+                    {{ "Keep this number when following up."|wl_t }}
                 </small>
             </div>
         {% endif %}
@@ -49,14 +47,14 @@ Enquiry Received | WorldLink Security Systems
                 class="button button--primary"
                 href="{% url 'pages:home' %}"
             >
-                Return home
+                {{ "Return home"|wl_t }}
             </a>
 
             <a
                 class="button button--secondary"
                 href="{% url 'services:list' %}"
             >
-                Browse services
+                {{ "Browse services"|wl_t }}
             </a>
         </div>
     </div>

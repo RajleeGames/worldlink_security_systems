@@ -78,7 +78,10 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "core.launch_middleware.PrivateResponseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
+    "core.website_language.WebsiteLanguageMiddleware",
     "django.middleware.common.CommonMiddleware",
     "visitor_analytics.middleware.VisitorAnalyticsMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -113,6 +116,7 @@ TEMPLATES = [
         ],
         "APP_DIRS": True,
         "OPTIONS": {
+            "builtins": ["core.templatetags.wl_language"],
             "context_processors": [
                 (
                     "django.template.context_processors."
@@ -128,6 +132,8 @@ TEMPLATES = [
                 ),
                 "core.context_processors.site_context",
                 "core.seo_context.seo_context",
+                "core.campaign_context.campaign_context",
+                "core.website_language.language_context",
             ],
         },
     },
@@ -228,7 +234,10 @@ AUTH_PASSWORD_VALIDATORS = [
 # INTERNATIONALISATION
 # =========================================================
 
-LANGUAGE_CODE = "en-us"
+LANGUAGE_CODE = "en"
+LANGUAGES = [("en", "English"), ("sw", "Kiswahili")]
+# Enable only after reviewing all public Kiswahili copy and metadata.
+WORLDLINK_SWAHILI_INDEXABLE = config("WORLDLINK_SWAHILI_INDEXABLE", default=False, cast=bool)
 TIME_ZONE = "Africa/Dar_es_Salaam"
 
 USE_I18N = True

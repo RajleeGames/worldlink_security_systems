@@ -85,7 +85,7 @@ def packages(request, kind=''):
     for key,label,terms,qty,hint in package['roles']:
         options = list(matching_products(public_hardware, terms)[:80])
         # Explicit selection, with stock and current price. No auto-chosen devices.
-        choices = [('', 'Choose an item / skip for now')] + [(str(p.pk), f'{p.name} — {price_text(p)} · {p.get_availability_display()}') for p in options]
+        choices = [('', 'Choose an item / skip for now')] + [(str(p.pk), f'{p.name} — {price_text(p)} · {p.public_stock_label}') for p in options]
         form.fields[key] = forms.ChoiceField(label=label, choices=choices, required=False)
         form.fields[key+'_qty'] = forms.IntegerField(label='Quantity',min_value=1,max_value=MAX_QUANTITY,initial=count if key=='camera' else qty,required=False)
         rows.append({'key':key,'label':label,'hint':hint,'options':options,'default_qty':count if key=='camera' else qty})
@@ -137,5 +137,7 @@ def product_schema(request, product):
         data['model']=product.model_number
     if product.price_mode=='fixed' and product.price is not None:
         stock={'in_stock':'InStock','limited':'LimitedAvailability','order':'BackOrder','out':'OutOfStock'}
-        data['offers']={'@type':'Offer','url':data['url'],'price':format(product.price,'f'),'priceCurrency':'TZS','availability':'https://schema.org/'+stock.get(product.availability,'OutOfStock'),'seller':{'@type':'Organization','name':'WorldLink Security Systems'}}
+        data['offers']={'@type':'Offer','url':data['url'],'price':format(product.price,'f'),'priceCurrency':'TZS','seller':{'@type':'Organization','name':'WorldLink Security Systems'}}
+        if product.public_stock_status in stock:
+            data['offers']['availability'] = 'https://schema.org/' + stock[product.public_stock_status]
     return mark_safe(json.dumps(data,ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026'))

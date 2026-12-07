@@ -1,6 +1,6 @@
 {% load static %}
 
-const VERSION = "{{ pwa_cache_version|escapejs }}";
+const VERSION = "{{ pwa_cache_version|escapejs }}-brand9";
 const STATIC_CACHE = (
     `worldlink-static-${VERSION}`
 );

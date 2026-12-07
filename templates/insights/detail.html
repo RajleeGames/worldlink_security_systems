@@ -2,11 +2,11 @@
 {% load static %}
 
 {% block title %}
-{{ post.seo_title|default:post.title }} | WorldLink
+{{ post.seo_title|default:post.title|wl_t }} {{ "| WorldLink"|wl_t }}
 {% endblock %}
 
 {% block meta_description %}
-{{ post.seo_description|default:post.excerpt }}
+{{ post.seo_description|default:post.excerpt|wl_t }}
 {% endblock %}
 
 {% block extra_css %}
@@ -25,12 +25,12 @@
         <div class="container insight-detail-hero__grid">
             <div class="insight-detail-hero__inner">
                 {% if post.category %}
-                <span class="eyebrow">{{ post.category.name }}</span>
+                <span class="eyebrow">{{ post.category.name|wl_t }}</span>
                 {% endif %}
 
-                <h1>{{ post.title }}</h1>
+                <h1>{{ post.title|wl_t }}</h1>
 
-                <p>{{ post.excerpt }}</p>
+                <p>{{ post.excerpt|wl_t }}</p>
 
                 <div class="insight-detail-meta">
                     {% if post.author_name %}
@@ -42,7 +42,7 @@
                     </time>
 
                     {% if post.estimated_reading_minutes %}
-                    <span>{{ post.estimated_reading_minutes }} min read</span>
+                    <span>{{ post.estimated_reading_minutes }} {{ "min read"|wl_t }}</span>
                     {% endif %}
                 </div>
             </div>
@@ -72,15 +72,14 @@
             </div>
 
             <aside class="insight-detail-aside">
-                <span>Professional assistance</span>
-                <h2>Discuss your project with WorldLink.</h2>
+                <span>{{ "Professional assistance"|wl_t }}</span>
+                <h2>{{ "Discuss your project with WorldLink."|wl_t }}</h2>
                 <p>
-                    Need help applying this guidance to a real security,
-                    networking or software requirement?
+                    {{ "Need help applying this guidance to a real security, networking or software requirement?"|wl_t }}
                 </p>
 
                 <a class="button button--primary" href="{% url 'enquiries:contact' %}">
-                    Contact our team
+                    {{ "Contact our team"|wl_t }}
                 </a>
             </aside>
         </div>
@@ -93,7 +92,7 @@
         <div class="container">
             <a href="{% url 'insights:list' %}">
                 <span aria-hidden="true">←</span>
-                Back to all insights
+                {{ "Back to all insights"|wl_t }}
             </a>
         </div>
     </section>

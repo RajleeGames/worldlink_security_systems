@@ -6,6 +6,11 @@ from .models import Inquiry
 
 
 class InquiryForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        from core.website_language import localize_form
+        localize_form(self)
+
     class Meta:
         model = Inquiry
 
@@ -129,6 +134,9 @@ class InquiryForm(forms.ModelForm):
 
     def clean_message(self):
         message = self.cleaned_data["message"].strip()
+
+        if len(message) > 3000:
+            raise forms.ValidationError("Please keep your request within 3,000 characters.")
 
         if len(message) < 10:
             raise forms.ValidationError(

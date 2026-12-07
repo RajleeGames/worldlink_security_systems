@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}{{ project.title }} | WorldLink Projects{% endblock %}
-{% block meta_description %}{{ project.summary }}{% endblock %}
+{% block title %}{{ project.title|wl_t }} {{ "| WorldLink Projects"|wl_t }}{% endblock %}
+{% block meta_description %}{{ project.summary|wl_t }}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/pages/projects.css' %}">
@@ -15,25 +15,25 @@
         <div class="container project-detail-hero__grid">
             <div class="project-detail-hero__content">
                 <a class="project-detail-hero__back" href="{% url 'projects:list' %}">
-                    <span>←</span> Projects
+                    <span>←</span> {{ "Projects"|wl_t }}
                 </a>
 
                 <span class="eyebrow">
-                    {% if project.category %}{{ project.category }}{% else %}WORLDLINK PROJECT{% endif %}
+                    {% if project.category %}{{ project.category|wl_t }}{% else %}{{ "WORLDLINK PROJECT"|wl_t }}{% endif %}
                 </span>
 
-                <h1 id="project-detail-title">{{ project.title }}</h1>
-                <p>{{ project.summary }}</p>
+                <h1 id="project-detail-title">{{ project.title|wl_t }}</h1>
+                <p>{{ project.summary|wl_t }}</p>
 
                 <div class="project-detail-hero__meta">
                     {% if project.location %}
-                        <div><span>Location</span><strong>{{ project.location }}</strong></div>
+                        <div><span>{{ "Location"|wl_t }}</span><strong>{{ project.location }}</strong></div>
                     {% endif %}
                     {% if project.completion_date %}
-                        <div><span>Completed</span><strong>{{ project.completion_date|date:"F Y" }}</strong></div>
+                        <div><span>{{ "Completed"|wl_t }}</span><strong>{{ project.completion_date|date:"F Y" }}</strong></div>
                     {% endif %}
                     {% if project.category %}
-                        <div><span>Category</span><strong>{{ project.category }}</strong></div>
+                        <div><span>{{ "Category"|wl_t }}</span><strong>{{ project.category|wl_t }}</strong></div>
                     {% endif %}
                 </div>
             </div>
@@ -43,7 +43,7 @@
                     <img src="{{ project.cover_image.url }}" alt="{{ project.title }}" fetchpriority="high">
                 {% else %}
                     <div class="project-detail-hero__placeholder">
-                        <span>WORLDLINK</span><strong>PROJECT</strong>
+                        <span>{{ "WORLDLINK"|wl_t }}</span><strong>{{ "PROJECT"|wl_t }}</strong>
                     </div>
                 {% endif %}
             </div>
@@ -51,36 +51,36 @@
 
         <div class="container projects-quickbar project-detail-quickbar">
             <div class="projects-quickbar__lead">
-                <span>WORLDLINK PROJECT</span>
-                <strong>Designed around the actual environment.</strong>
+                <span>{{ "WORLDLINK PROJECT"|wl_t }}</span>
+                <strong>{{ "Designed around the actual environment."|wl_t }}</strong>
             </div>
-            <div><strong>Assessment</strong><small>Requirement and site review</small></div>
-            <div><strong>Implementation</strong><small>Installation and configuration</small></div>
-            <div><strong>Handover</strong><small>Testing, guidance and support</small></div>
-            <a href="{% url 'enquiries:contact' %}">Discuss similar work <span>→</span></a>
+            <div><strong>{{ "Assessment"|wl_t }}</strong><small>{{ "Requirement and site review"|wl_t }}</small></div>
+            <div><strong>{{ "Implementation"|wl_t }}</strong><small>{{ "Installation and configuration"|wl_t }}</small></div>
+            <div><strong>{{ "Handover"|wl_t }}</strong><small>{{ "Testing, guidance and support"|wl_t }}</small></div>
+            <a href="{% url 'enquiries:contact' %}">{{ "Discuss similar work"|wl_t }} <span>→</span></a>
         </div>
     </header>
 
     <section class="section project-case">
         <div class="container project-case__grid">
             <aside class="project-case__meta">
-                <span class="eyebrow">PROJECT INFORMATION</span>
+                <span class="eyebrow">{{ "PROJECT INFORMATION"|wl_t }}</span>
 
                 <dl>
                     {% if project.category %}
-                        <div><dt>Category</dt><dd>{{ project.category }}</dd></div>
+                        <div><dt>{{ "Category"|wl_t }}</dt><dd>{{ project.category|wl_t }}</dd></div>
                     {% endif %}
                     {% if project.location %}
-                        <div><dt>Location</dt><dd>{{ project.location }}</dd></div>
+                        <div><dt>{{ "Location"|wl_t }}</dt><dd>{{ project.location }}</dd></div>
                     {% endif %}
                     {% if project.completion_date %}
-                        <div><dt>Completed</dt><dd>{{ project.completion_date|date:"F Y" }}</dd></div>
+                        <div><dt>{{ "Completed"|wl_t }}</dt><dd>{{ project.completion_date|date:"F Y" }}</dd></div>
                     {% endif %}
-                    <div><dt>Delivered by</dt><dd>WorldLink Security Systems</dd></div>
+                    <div><dt>{{ "Delivered by"|wl_t }}</dt><dd>{{ "WorldLink Security Systems"|wl_t }}</dd></div>
                 </dl>
 
                 <a class="projects-button projects-button--dark" href="{% url 'enquiries:contact' %}">
-                    Start a project <span>→</span>
+                    {{ "Start a project"|wl_t }} <span>→</span>
                 </a>
             </aside>
 
@@ -89,9 +89,9 @@
                     <section class="project-case__section">
                         <span class="project-case__number">01</span>
                         <div>
-                            <span class="eyebrow">THE CHALLENGE</span>
-                            <h2>Understanding the requirement.</h2>
-                            <div class="prose">{{ project.challenge|linebreaks }}</div>
+                            <span class="eyebrow">{{ "THE CHALLENGE"|wl_t }}</span>
+                            <h2>{{ "Understanding the requirement."|wl_t }}</h2>
+                            <div class="prose">{{ project.challenge|wl_t|linebreaks }}</div>
                         </div>
                     </section>
                 {% endif %}
@@ -99,9 +99,9 @@
                 <section class="project-case__section">
                     <span class="project-case__number">{% if project.challenge %}02{% else %}01{% endif %}</span>
                     <div>
-                        <span class="eyebrow">WORLDLINK SOLUTION</span>
-                        <h2>The technical approach.</h2>
-                        <div class="prose">{{ project.solution|linebreaks }}</div>
+                        <span class="eyebrow">{{ "WORLDLINK SOLUTION"|wl_t }}</span>
+                        <h2>{{ "The technical approach."|wl_t }}</h2>
+                        <div class="prose">{{ project.solution|wl_t|linebreaks }}</div>
                     </div>
                 </section>
 
@@ -109,9 +109,9 @@
                     <section class="project-case__section">
                         <span class="project-case__number">{% if project.challenge %}03{% else %}02{% endif %}</span>
                         <div>
-                            <span class="eyebrow">THE RESULT</span>
-                            <h2>What the completed project achieved.</h2>
-                            <div class="prose">{{ project.result|linebreaks }}</div>
+                            <span class="eyebrow">{{ "THE RESULT"|wl_t }}</span>
+                            <h2>{{ "What the completed project achieved."|wl_t }}</h2>
+                            <div class="prose">{{ project.result|wl_t|linebreaks }}</div>
                         </div>
                     </section>
                 {% endif %}
@@ -123,12 +123,12 @@
         <div class="container">
             <div class="projects-cta__panel">
                 <div>
-                    <span class="eyebrow">SIMILAR REQUIREMENT?</span>
-                    <h2>Let us assess your site and recommend the right approach.</h2>
-                    <p>Tell us the location, requirement and expected outcome.</p>
+                    <span class="eyebrow">{{ "SIMILAR REQUIREMENT?"|wl_t }}</span>
+                    <h2>{{ "Let us assess your site and recommend the right approach."|wl_t }}</h2>
+                    <p>{{ "Tell us the location, requirement and expected outcome."|wl_t }}</p>
                 </div>
                 <a class="projects-button projects-button--light" href="{% url 'enquiries:contact' %}">
-                    Contact WorldLink <span>→</span>
+                    {{ "Contact WorldLink"|wl_t }} <span>→</span>
                 </a>
             </div>
         </div>

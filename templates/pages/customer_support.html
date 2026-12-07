@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body_class %}wl-customer-page{% endblock %}
+{% block content %}
+<section class="wl-customer-hero"><div class="container">
+<nav class="wl-customer-crumb" aria-label="{{ "Breadcrumb"|wl_t }}"><a href="{% url 'pages:home' %}">{{ "Home"|wl_t }}</a> / <a href="{% url 'pages:support' %}">{{ "Customer centre"|wl_t }}</a></nav>
+<span class="eyebrow">{{ "WorldLink Security Systems"|wl_t }}</span><h1>{{ "Customer centre"|wl_t }}</h1><p>{{ "Support for installed systems, equipment selection and project planning."|wl_t }}</p></div></section>
+<section class="section"><div class="container"><div class="wl-customer-grid">
+<a class="wl-customer-card" href="{% url 'enquiries:contact' %}?purpose=support"><span class="wl-customer-kicker">{{ "Technical assistance"|wl_t }}</span><h2>{{ "Request support"|wl_t }}</h2><p>{{ "Report an equipment or software issue to our team. Receive an enquiry reference and keep it for follow-up."|wl_t }}</p><span class="text-link">{{ "Contact support →"|wl_t }}</span></a>
+<a class="wl-customer-card" href="{% url 'pages:warranty' %}"><span class="wl-customer-kicker">{{ "After-sales service"|wl_t }}</span><h2>{{ "Check warranty"|wl_t }}</h2><p>{{ "Check the coverage period using the private warranty code supplied with your installation or equipment."|wl_t }}</p><span class="text-link">{{ "Verify warranty →"|wl_t }}</span></a>
+<a class="wl-customer-card" href="{% url 'pages:cctv_planner' %}"><span class="wl-customer-kicker">{{ "Installation planning"|wl_t }}</span><h2>{{ "CCTV calculator"|wl_t }}</h2><p>{{ "Estimate recording storage and network bandwidth before choosing a recorder."|wl_t }}</p><span class="text-link">{{ "Open calculator →"|wl_t }}</span></a>
+<a class="wl-customer-card" href="{% url 'pages:equipment_compare' %}"><span class="wl-customer-kicker">{{ "Equipment selection"|wl_t }}</span><h2>{{ "Compare products"|wl_t }}</h2><p>{{ "Compare prices, availability and published specifications from the equipment catalogue."|wl_t }}</p><span class="text-link">{{ "Compare equipment →"|wl_t }}</span></a>
+<a class="wl-customer-card" href="{% url 'catalog:packages' %}"><span class="wl-customer-kicker">{{ "System packages"|wl_t }}</span><h2>{{ "Build a quotation"|wl_t }}</h2><p>{{ "Choose a package and request pricing through our existing quotation basket."|wl_t }}</p><span class="text-link">{{ "Browse packages →"|wl_t }}</span></a>
+<a class="wl-customer-card" href="{% url 'projects:list' %}"><span class="wl-customer-kicker">{{ "Project portfolio"|wl_t }}</span><h2>{{ "Completed projects"|wl_t }}</h2><p>{{ "Explore published WorldLink projects and discuss your own site requirements."|wl_t }}</p><span class="text-link">{{ "View projects →"|wl_t }}</span></a>
+</div><div class="wl-customer-contact"><div><h2>{{ "Need maintenance or technical assistance?"|wl_t }}</h2><p>{{ "Tell us the equipment model, the issue and your preferred contact details. Do not send passwords or account credentials."|wl_t }}</p></div><a class="button button--primary" href="{% url 'enquiries:contact' %}?purpose=support">{{ "Contact our team"|wl_t }}</a></div></div></section>
+{% endblock %}

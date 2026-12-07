@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.core.validators import validate_email
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from core.models import NewsletterSubscriber
@@ -34,6 +35,9 @@ def newsletter_subscribe(
         "HTTP_REFERER",
         "/",
     )
+
+    if not url_has_allowed_host_and_scheme(redirect_to, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
+        redirect_to = "/"
 
     if not email:
         messages.error(

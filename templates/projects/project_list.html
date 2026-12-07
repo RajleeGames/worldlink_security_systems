@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Projects | WorldLink Security Systems{% endblock %}
-{% block meta_description %}Selected WorldLink Security Systems projects across security, networking, automation and business software.{% endblock %}
+{% block title %}{{ "Projects | WorldLink Security Systems"|wl_t }}{% endblock %}
+{% block meta_description %}{{ "Selected WorldLink Security Systems projects across security, networking, automation and business software."|wl_t }}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/pages/projects.css' %}">
@@ -13,23 +13,21 @@
 
     <div class="container projects-hero__grid">
         <div class="projects-hero__content">
-            <span class="eyebrow">OUR WORK</span>
+            <span class="eyebrow">{{ "OUR WORK"|wl_t }}</span>
             <h1 id="projects-hero-title">
-                Technology projects built for
-                <span>real environments.</span>
+                {{ "Technology projects built for"|wl_t }}
+                <span>{{ "real environments."|wl_t }}</span>
             </h1>
             <p>
-                Selected security, networking, automation and software projects
-                delivered around practical site requirements, operational needs
-                and long-term reliability.
+                {{ "Selected security, networking, automation and software projects delivered around practical site requirements, operational needs and long-term reliability."|wl_t }}
             </p>
 
             <div class="projects-hero__actions">
                 <a class="projects-button projects-button--dark" href="{% url 'enquiries:contact' %}">
-                    Discuss your project <span aria-hidden="true">→</span>
+                    {{ "Discuss your project"|wl_t }} <span aria-hidden="true">→</span>
                 </a>
                 <a class="projects-button projects-button--blue" href="{% url 'services:list' %}">
-                    Explore services
+                    {{ "Explore services"|wl_t }}
                 </a>
             </div>
         </div>
@@ -39,13 +37,13 @@
 
     <div class="container projects-quickbar">
         <div class="projects-quickbar__lead">
-            <span>WORLDLINK PORTFOLIO</span>
-            <strong>Designed, installed and supported.</strong>
+            <span>{{ "WORLDLINK PORTFOLIO"|wl_t }}</span>
+            <strong>{{ "Designed, installed and supported."|wl_t }}</strong>
         </div>
-        <div><strong>Security</strong><small>CCTV · Access · Alarm · Perimeter</small></div>
-        <div><strong>Connectivity</strong><small>LAN · Wi-Fi · Fibre · Cabling</small></div>
-        <div><strong>Software</strong><small>POS · ERP · Web · Custom systems</small></div>
-        <a href="{% url 'enquiries:contact' %}">Start a project <span>→</span></a>
+        <div><strong>{{ "Security"|wl_t }}</strong><small>{{ "CCTV · Access · Alarm · Perimeter"|wl_t }}</small></div>
+        <div><strong>{{ "Connectivity"|wl_t }}</strong><small>{{ "LAN · Wi-Fi · Fibre · Cabling"|wl_t }}</small></div>
+        <div><strong>{{ "Software"|wl_t }}</strong><small>{{ "POS · ERP · Web · Custom systems"|wl_t }}</small></div>
+        <a href="{% url 'enquiries:contact' %}">{{ "Start a project"|wl_t }} <span>→</span></a>
     </div>
 </section>
 
@@ -53,17 +51,16 @@
     <div class="container">
         <div class="section-heading section-heading--split projects-heading">
             <div>
-                <span class="eyebrow">SELECTED PROJECTS</span>
-                <h2>Work delivered with clear technical purpose.</h2>
+                <span class="eyebrow">{{ "SELECTED PROJECTS"|wl_t }}</span>
+                <h2>{{ "Work delivered with clear technical purpose."|wl_t }}</h2>
             </div>
             <div class="section-heading__aside">
                 <p>
-                    Every project begins with the actual environment, users and
-                    expected outcome before equipment or software is selected.
+                    {{ "Every project begins with the actual environment, users and expected outcome before equipment or software is selected."|wl_t }}
                 </p>
                 {% if projects %}
                     <span class="projects-heading__count">
-                        {{ projects|length }} project{{ projects|length|pluralize }} shown
+                        {{ projects|length }} {{ "project"|wl_t }}{{ projects|length|pluralize }} {{ "shown"|wl_t }}
                     </span>
                 {% endif %}
             </div>
@@ -78,7 +75,7 @@
                                 <img src="{{ project.cover_image.url }}" alt="{{ project.title }}" loading="lazy">
                             {% else %}
                                 <div class="projects-card__placeholder">
-                                    <strong>WL</strong><span>PROJECT</span>
+                                    <strong>{{ "WL"|wl_t }}</strong><span>{{ "PROJECT"|wl_t }}</span>
                                 </div>
                             {% endif %}
                             <span class="projects-card__index">{{ forloop.counter|stringformat:"02d" }}</span>
@@ -86,15 +83,15 @@
 
                         <div class="projects-card__body">
                             <div class="projects-card__meta">
-                                {% if project.category %}<span>{{ project.category }}</span>{% endif %}
+                                {% if project.category %}<span>{{ project.category|wl_t }}</span>{% endif %}
                                 {% if project.location %}<small>{{ project.location }}</small>{% endif %}
                             </div>
 
-                            <h2><a href="{{ project.get_absolute_url }}">{{ project.title }}</a></h2>
-                            <p>{{ project.summary|truncatewords:28 }}</p>
+                            <h2><a href="{{ project.get_absolute_url }}">{{ project.title|wl_t }}</a></h2>
+                            <p>{{ project.summary|wl_t|truncatewords:28 }}</p>
 
                             <a class="projects-card__link" href="{{ project.get_absolute_url }}">
-                                View project
+                                {{ "View project"|wl_t }}
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M5 12h14"></path>
                                     <path d="m13 6 6 6-6 6"></path>
@@ -107,12 +104,12 @@
         {% else %}
             <div class="projects-empty">
                 <div>
-                    <span class="eyebrow">PROJECT PORTFOLIO</span>
-                    <h2>Your WorldLink project portfolio starts here.</h2>
-                    <p>Add installation photographs and case studies through Django admin.</p>
+                    <span class="eyebrow">{{ "PROJECT PORTFOLIO"|wl_t }}</span>
+                    <h2>{{ "Your WorldLink project portfolio starts here."|wl_t }}</h2>
+                    <p>{{ "Add installation photographs and case studies through Django admin."|wl_t }}</p>
                 </div>
                 <a class="projects-button projects-button--dark" href="/admin/">
-                    Open admin <span>→</span>
+                    {{ "Open admin"|wl_t }} <span>→</span>
                 </a>
             </div>
         {% endif %}
@@ -122,19 +119,18 @@
 <section class="section section--soft projects-process">
     <div class="container projects-process__grid">
         <div class="projects-process__intro">
-            <span class="eyebrow">PROJECT DELIVERY</span>
-            <h2>More than equipment installation.</h2>
+            <span class="eyebrow">{{ "PROJECT DELIVERY"|wl_t }}</span>
+            <h2>{{ "More than equipment installation."|wl_t }}</h2>
             <p>
-                Assessment, design, configuration, testing, user guidance and
-                technical support are part of a professional handover.
+                {{ "Assessment, design, configuration, testing, user guidance and technical support are part of a professional handover."|wl_t }}
             </p>
         </div>
 
         <div class="projects-process__steps">
-            <article><span>01</span><strong>Assessment</strong><small>Site, users, risks and requirements.</small></article>
-            <article><span>02</span><strong>Implementation</strong><small>Installation, development and configuration.</small></article>
-            <article><span>03</span><strong>Testing</strong><small>Performance verification before handover.</small></article>
-            <article><span>04</span><strong>Support</strong><small>Training, maintenance and improvement.</small></article>
+            <article><span>01</span><strong>{{ "Assessment"|wl_t }}</strong><small>{{ "Site, users, risks and requirements."|wl_t }}</small></article>
+            <article><span>02</span><strong>{{ "Implementation"|wl_t }}</strong><small>{{ "Installation, development and configuration."|wl_t }}</small></article>
+            <article><span>03</span><strong>{{ "Testing"|wl_t }}</strong><small>{{ "Performance verification before handover."|wl_t }}</small></article>
+            <article><span>04</span><strong>{{ "Support"|wl_t }}</strong><small>{{ "Training, maintenance and improvement."|wl_t }}</small></article>
         </div>
     </div>
 </section>
@@ -143,12 +139,12 @@
     <div class="container">
         <div class="projects-cta__panel">
             <div>
-                <span class="eyebrow">YOUR NEXT PROJECT</span>
-                <h2>Tell us what needs to be protected, connected or improved.</h2>
-                <p>WorldLink can assess the requirement and recommend a practical technical approach.</p>
+                <span class="eyebrow">{{ "YOUR NEXT PROJECT"|wl_t }}</span>
+                <h2>{{ "Tell us what needs to be protected, connected or improved."|wl_t }}</h2>
+                <p>{{ "WorldLink can assess the requirement and recommend a practical technical approach."|wl_t }}</p>
             </div>
             <a class="projects-button projects-button--light" href="{% url 'enquiries:contact' %}">
-                Request a quotation <span>→</span>
+                {{ "Request a quotation"|wl_t }} <span>→</span>
             </a>
         </div>
     </div>

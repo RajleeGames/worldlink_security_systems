@@ -344,10 +344,7 @@ def image_sitemap_xml(request):
 
     if site:
         homepage_images.update(
-            _object_image_urls(
-                request,
-                site,
-            )
+            [_absolute_url(request, site.logo.url)] if site.logo else []
         )
 
     body = [

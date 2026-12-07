@@ -19,7 +19,7 @@
 
         type="button"
 
-        aria-label="Close navigation menu"
+        aria-label="{{ "Close navigation menu"|wl_t }}"
 
         aria-hidden="true"
 
@@ -69,7 +69,7 @@
 
                 >
 
-                    WL
+                    {{ "WL"|wl_t }}
 
                 </span>
 
@@ -77,13 +77,13 @@
 
                     <strong>
 
-                        WorldLink
+                        {{ "WorldLink"|wl_t }}
 
                     </strong>
 
                     <small>
 
-                        Security Systems
+                        {{ "Security Systems"|wl_t }}
 
                     </small>
 
@@ -105,7 +105,7 @@
 
             class="desktop-navigation"
 
-            aria-label="Primary navigation"
+            aria-label="{{ "Primary navigation"|wl_t }}"
 
         >
 
@@ -127,7 +127,7 @@
 
             >
 
-                Home
+                {{ "Home"|wl_t }}
 
             </a>
 
@@ -173,7 +173,7 @@
 
                 >
 
-                    Solutions
+                    {{ "Solutions"|wl_t }}
 
                     <svg
 
@@ -239,7 +239,7 @@
 
                 >
 
-                    Software
+                    {{ "Software"|wl_t }}
 
                     <svg
 
@@ -268,17 +268,10 @@
             <!-- =================================================
                  SHOP
                  ================================================= -->
-            <a
-                class="
-                    desktop-navigation__link
-                    {% if request.resolver_match.app_name == 'catalog' %}
-                        is-active
-                    {% endif %}
-                "
-                href="{% url 'catalog:shop' %}"
-            >
-                Shop
-            </a>
+            <div class="navigation-dropdown" data-dropdown>
+                <button type="button" class="desktop-navigation__link navigation-dropdown__trigger {% if request.resolver_match.app_name == 'catalog' %}is-active{% endif %}" data-dropdown-trigger aria-expanded="false" aria-controls="shop-dropdown">{{ "Shop"|wl_t }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></button>
+                <div class="navigation-dropdown__panel wl-mega-panel" id="shop-dropdown" data-dropdown-panel hidden>{% wl_shop_mega %}</div>
+            </div>
 
 
             <a
@@ -299,7 +292,7 @@
 
             >
 
-                Projects
+                {{ "Projects"|wl_t }}
 
             </a>
 
@@ -323,7 +316,7 @@
 
             >
 
-                Insights
+                {{ "Insights"|wl_t }}
 
             </a>
 
@@ -347,7 +340,7 @@
 
             >
 
-                About
+                {{ "About"|wl_t }}
 
             </a>
 
@@ -362,6 +355,7 @@
              ===================================================== -->
 
         <div class="site-header__actions">
+            {% include "partials/language_header.html" %}
 
             <button
 
@@ -375,9 +369,9 @@
 
                 aria-expanded="false"
 
-                aria-label="Search WorldLink website"
+                aria-label="{{ "Search WorldLink website"|wl_t }}"
 
-                title="Search"
+                title="{{ "Search"|wl_t }}"
 
             >
 
@@ -397,7 +391,7 @@
 
                 <span>
 
-                    Search
+                    {{ "Search"|wl_t }}
 
                 </span>
 
@@ -413,7 +407,7 @@
 
             >
 
-                Contact
+                {{ "Contact"|wl_t }}
 
             </a>
 
@@ -427,7 +421,7 @@
 
             >
 
-                Request a quote
+                {{ "Request a quote"|wl_t }}
 
                 <span aria-hidden="true">→</span>
 
@@ -435,7 +429,7 @@
 
 
 
-            <button class="wl-mobile-menu-button" id="wl-mobile-menu-button" type="button" aria-controls="wl-mobile-navigation" aria-expanded="false" aria-label="Open navigation"><span class="wl-mobile-menu-button__line" aria-hidden="true"></span><span class="wl-mobile-menu-button__line" aria-hidden="true"></span><span class="wl-mobile-menu-button__line" aria-hidden="true"></span></button>
+            <button class="wl-mobile-menu-button" id="wl-mobile-menu-button" type="button" aria-controls="wl-mobile-navigation" aria-expanded="false" aria-label="{{ "Open navigation"|wl_t }}"><span class="wl-mobile-menu-button__line" aria-hidden="true"></span><span class="wl-mobile-menu-button__line" aria-hidden="true"></span><span class="wl-mobile-menu-button__line" aria-hidden="true"></span></button>
 
         </div>
 
@@ -459,7 +453,7 @@
 
     type="button"
 
-    aria-label="Close mobile navigation"
+    aria-label="{{ "Close mobile navigation"|wl_t }}"
 
     aria-hidden="true"
 
@@ -478,19 +472,21 @@
 <aside class="wl-mobile-navigation" id="wl-mobile-navigation" role="dialog" aria-modal="true" aria-labelledby="wl-nav-title" aria-hidden="true" hidden>
   <div class="wl-mobile-navigation__head">
     <a class="wl-nav-brand" href="{% url 'pages:home' %}">
-      {% if site_settings.logo %}<img src="{{ site_settings.logo.url }}" alt="" width="40" height="40">{% else %}<span class="wl-nav-monogram">WL</span>{% endif %}
-      <span><strong id="wl-nav-title">WorldLink</strong><small>Security Systems</small></span>
+      {% if site_settings.logo %}<img src="{{ site_settings.logo.url }}" alt="" width="40" height="40">{% else %}<span class="wl-nav-monogram">{{ "WL"|wl_t }}</span>{% endif %}
+      <span><strong id="wl-nav-title">{{ "WorldLink"|wl_t }}</strong><small>{{ "Security Systems"|wl_t }}</small></span>
     </a>
-    <button type="button" class="wl-nav-close" data-wl-nav-close aria-label="Close navigation"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <button type="button" class="wl-nav-close" data-wl-nav-close aria-label="{{ "Close navigation"|wl_t }}"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div>
-  <div class="wl-nav-search-wrap"><button type="button" class="wl-nav-search" data-wl-nav-search><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search WorldLink</span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
-  <nav class="wl-mobile-navigation__content" aria-label="Primary mobile navigation">
-    <div class="wl-nav-section-label">Explore</div>
-    <a class="wl-nav-row {% if request.resolver_match.url_name == 'home' %}is-active{% endif %}" href="{% url 'pages:home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span class="wl-nav-copy"><strong>Home</strong><small>WorldLink overview</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><details class="wl-nav-group" {% if request.resolver_match.app_name == 'services' %}open{% endif %}><summary><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span class="wl-nav-copy"><strong>Solutions</strong><small>Security, networks &amp; automation</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="wl-mobile-navigation__submenu"><a href="{% url 'services:list' %}?category=security">Security systems</a><a href="{% url 'services:list' %}?category=networking">Networking infrastructure</a><a href="{% url 'services:list' %}?category=automation">Automation &amp; tracking</a><a href="{% url 'services:list' %}?category=software">Software development</a><a href="{% url 'services:list' %}">All services</a></div></details><details class="wl-nav-group" {% if request.resolver_match.app_name == 'products' %}open{% endif %}><summary><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="wl-nav-copy"><strong>Software</strong><small>Business management systems</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="wl-mobile-navigation__submenu"><a href="{% url 'products:list' %}#worldlink-hotspot-cloud">WorldLink Hotspot Cloud</a><a href="{% url 'products:list' %}#retaillink-erp">RetailLink ERP</a><a href="{% url 'products:list' %}#schoollink-academy">SchoolLink Academy</a><a href="{% url 'products:list' %}#restaurantlink">RestaurantLink</a><a href="{% url 'products:list' %}#hospital-management">Hospital Management</a><a href="{% url 'products:list' %}#web-mobile">Websites &amp; mobile apps</a><a href="{% url 'products:list' %}#custom-software">Custom business software</a><a href="{% url 'products:list' %}">All software</a></div></details><a class="wl-nav-row {% if request.resolver_match.app_name == 'catalog' %}is-active{% endif %}" href="{% url 'catalog:shop' %}" {% if request.resolver_match.app_name == 'catalog' %}aria-current="page"{% endif %}><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2-6H5zM5 9v12h14V9M9 21v-7h6v7"/></svg><span class="wl-nav-copy"><strong>Shop</strong><small>Equipment &amp; accessories</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="wl-nav-row {% if request.resolver_match.app_name == 'projects' %}is-active{% endif %}" href="{% url 'projects:list' %}" {% if request.resolver_match.app_name == 'projects' %}aria-current="page"{% endif %}><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z"/></svg><span class="wl-nav-copy"><strong>Projects</strong><small>Our completed work</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="wl-nav-row {% if request.resolver_match.app_name == 'insights' %}is-active{% endif %}" href="{% url 'insights:list' %}" {% if request.resolver_match.app_name == 'insights' %}aria-current="page"{% endif %}><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v15a4 4 0 0 0-4-3H4zM20 4h-6a2 2 0 0 0-2 2v15a4 4 0 0 1 4-3h4z"/></svg><span class="wl-nav-copy"><strong>Insights</strong><small>Guides and updates</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="wl-nav-row {% if request.resolver_match.url_name == 'about' %}is-active{% endif %}" href="{% url 'pages:about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="wl-nav-copy"><strong>About</strong><small>Meet WorldLink</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="wl-nav-row {% if request.resolver_match.app_name == 'enquiries' %}is-active{% endif %}" href="{% url 'enquiries:contact' %}" {% if request.resolver_match.app_name == 'enquiries' %}aria-current="page"{% endif %}><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="wl-nav-copy"><strong>Contact</strong><small>Talk to our technical team</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-    <a class="wl-nav-product" href="https://hotspot.worldlinksecurity.co.tz/"><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a15 15 0 0 1 18 0M6 13a10 10 0 0 1 12 0M9 17a5 5 0 0 1 6 0M12 20h.01"/></svg><span class="wl-nav-copy"><strong>WorldLink Hotspot Cloud</strong><small>Learn more about Wi-Fi business</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+  <div class="wl-nav-search-wrap"><button type="button" class="wl-nav-search" data-wl-nav-search><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>{{ "Search WorldLink"|wl_t }}</span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+  <nav class="wl-mobile-navigation__content" aria-label="{{ "Primary mobile navigation"|wl_t }}">
+    <div class="wl-nav-section-label">{{ "Explore"|wl_t }}</div>
+    {% if seasonal_campaign %}<a class="wl-nav-row wl-nav-season" href="{% url 'pages:offers' %}"><span class="wl-nav-copy"><strong>{% if wl_language == 'sw' %}Ofa maalumu{% else %}Seasonal offers{% endif %}</strong></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>{% endif %}
+
+    <a class="wl-nav-row {% if request.resolver_match.url_name == 'home' %}is-active{% endif %}" href="{% url 'pages:home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span class="wl-nav-copy"><strong>{{ "Home"|wl_t }}</strong><small>{{ "WorldLink overview"|wl_t }}</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><details class="wl-nav-group" {% if request.resolver_match.app_name == 'services' %}open{% endif %}><summary><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span class="wl-nav-copy"><strong>{{ "Solutions"|wl_t }}</strong><small>{{ "Security, networks & automation"|wl_t }}</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="wl-mobile-navigation__submenu"><a href="{% url 'services:list' %}?category=security">{{ "Security systems"|wl_t }}</a><a href="{% url 'services:list' %}?category=networking">{{ "Networking infrastructure"|wl_t }}</a><a href="{% url 'services:list' %}?category=automation">{{ "Automation & tracking"|wl_t }}</a><a href="{% url 'services:list' %}?category=software">{{ "Software development"|wl_t }}</a><a href="{% url 'services:list' %}">{{ "All services"|wl_t }}</a></div></details><details class="wl-nav-group" {% if request.resolver_match.app_name == 'products' %}open{% endif %}><summary><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="wl-nav-copy"><strong>{{ "Software"|wl_t }}</strong><small>{{ "Business management systems"|wl_t }}</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="wl-mobile-navigation__submenu"><a href="{% url 'products:list' %}#worldlink-hotspot-cloud">{{ "WorldLink Hotspot Cloud"|wl_t }}</a><a href="{% url 'products:list' %}#retaillink-erp">{{ "RetailLink ERP"|wl_t }}</a><a href="{% url 'products:list' %}#schoollink-academy">{{ "SchoolLink Academy"|wl_t }}</a><a href="{% url 'products:list' %}#restaurantlink">{{ "RestaurantLink"|wl_t }}</a><a href="{% url 'products:list' %}#hospital-management">{{ "Hospital Management"|wl_t }}</a><a href="{% url 'products:list' %}#web-mobile">{{ "Websites & mobile apps"|wl_t }}</a><a href="{% url 'products:list' %}#custom-software">{{ "Custom business software"|wl_t }}</a><a href="{% url 'products:list' %}">{{ "All software"|wl_t }}</a></div></details><a class="wl-nav-row {% if request.resolver_match.app_name == 'catalog' %}is-active{% endif %}" href="{% url 'catalog:shop' %}" {% if request.resolver_match.app_name == 'catalog' %}aria-current="page"{% endif %}><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2-6H5zM5 9v12h14V9M9 21v-7h6v7"/></svg><span class="wl-nav-copy"><strong>{{ "Shop"|wl_t }}</strong><small>{{ "Equipment & accessories"|wl_t }}</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="wl-nav-row {% if request.resolver_match.app_name == 'projects' %}is-active{% endif %}" href="{% url 'projects:list' %}" {% if request.resolver_match.app_name == 'projects' %}aria-current="page"{% endif %}><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z"/></svg><span class="wl-nav-copy"><strong>{{ "Projects"|wl_t }}</strong><small>{{ "Our completed work"|wl_t }}</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="wl-nav-row {% if request.resolver_match.app_name == 'insights' %}is-active{% endif %}" href="{% url 'insights:list' %}" {% if request.resolver_match.app_name == 'insights' %}aria-current="page"{% endif %}><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v15a4 4 0 0 0-4-3H4zM20 4h-6a2 2 0 0 0-2 2v15a4 4 0 0 1 4-3h4z"/></svg><span class="wl-nav-copy"><strong>{{ "Insights"|wl_t }}</strong><small>{{ "Guides and updates"|wl_t }}</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="wl-nav-row {% if request.resolver_match.url_name == 'about' %}is-active{% endif %}" href="{% url 'pages:about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="wl-nav-copy"><strong>{{ "About"|wl_t }}</strong><small>{{ "Meet WorldLink"|wl_t }}</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="wl-nav-row {% if request.resolver_match.app_name == 'enquiries' %}is-active{% endif %}" href="{% url 'enquiries:contact' %}" {% if request.resolver_match.app_name == 'enquiries' %}aria-current="page"{% endif %}><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="wl-nav-copy"><strong>{{ "Contact"|wl_t }}</strong><small>{{ "Talk to our technical team"|wl_t }}</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="wl-nav-product" href="https://hotspot.worldlinksecurity.co.tz/"><svg class="wl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a15 15 0 0 1 18 0M6 13a10 10 0 0 1 12 0M9 17a5 5 0 0 1 6 0M12 20h.01"/></svg><span class="wl-nav-copy"><strong>{{ "WorldLink Hotspot Cloud"|wl_t }}</strong><small>{{ "Learn more about Wi-Fi business"|wl_t }}</small></span><svg class="wl-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
   </nav>
   <footer class="wl-mobile-navigation__footer">
-    <a class="wl-nav-cta" href="{% url 'enquiries:contact' %}">Request a quotation <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="wl-nav-cta" href="{% url 'enquiries:contact' %}">{{ "Request a quotation"|wl_t }} <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     <div class="wl-nav-contact">
       {% if site_settings.primary_phone %}<a href="tel:{{ site_settings.primary_phone|cut:' '|cut:'-'|cut:'('|cut:')' }}"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H4c-1 9 8 18 17 17v-4l-5-2-2 2a13 13 0 0 1-6-6l2-2z"/></svg><span>{{ site_settings.primary_phone }}</span></a>{% endif %}
       {% if site_settings.email %}<a href="mailto:{{ site_settings.email }}"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>{{ site_settings.email }}</span></a>{% endif %}

@@ -49,7 +49,7 @@ def item_data(product):
     return {'id': product.pk, 'name': product.name, 'url': product.get_absolute_url(),
             'image': product.primary_image.url if product.primary_image else '',
             'brand': product.brand, 'model': product.model_number,
-            'stock': product.get_availability_display(), 'price': price_text(product),
+            'stock': product.public_stock_label, 'price': price_text(product),
             'description': product.short_description}
 
 
@@ -246,6 +246,13 @@ def shop(request):
     params = request.GET.copy()
     params.pop('page', None)
     params.pop('software_page', None)
+    flash_deals, best_sellers = [], []
+    if not query and not hardware_filters and section == 'all' and sort == 'recommended' and page.number == 1:
+        from django.utils import timezone
+        now = timezone.now()
+        candidates = public_hardware().filter(flash_starts_at__lte=now, flash_ends_at__gt=now, price_mode='fixed', price__isnull=False, old_price__gt=F('price')).exclude(availability__in=('out','order')).order_by('order','name')
+        flash_deals = [p for p in candidates if p.active_flash_deal][:4]
+        best_sellers = [p for p in public_hardware().filter(best_seller=True).exclude(best_seller_evidence='').exclude(availability__in=('out','order')).order_by('order','name') if p.public_best_seller and p.public_stock_status in ('in_stock','limited')][:4]
     featured = []
     if not query and not hardware_filters and section == 'all' and sort == 'recommended' and page.number == 1:
         featured = list(public_hardware().exclude(primary_image__isnull=True).exclude(primary_image='').order_by('-is_featured', 'order', 'name')[:1])
@@ -259,6 +266,7 @@ def shop(request):
         'min_price': minimum, 'max_price': maximum, 'sale': sale, 'sort': sort,
         'featured_hardware': featured, 'filter_query': params.urlencode(),
         'equipment_packages': package_cards(public_hardware) if featured else [],
+        'flash_deals': flash_deals, 'best_sellers': best_sellers,
         'basket_count': sum(read_basket(request).values()),
         'page_title': 'WorldLink Shop | Security, networking and software',
         'page_description': 'Shop CCTV, networking, access control, automation and WorldLink software in Tanzania. Browse prices, stock and request a quotation.',
@@ -278,6 +286,7 @@ def product_detail(request, slug):
         return redirect('catalog:receipt')
     return render(request, 'catalog/product_detail.html', {
         'product': product, 'related_products': related, 'enquiry_form': form,
+        'published_reviews': product.shop_reviews.filter(is_published=True)[:12],
         'basket_count': sum(read_basket(request).values()),
         'page_title': product.seo_title or product.name,
         'page_description': product.seo_description or product.short_description,

@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load catalog_tags %}
+{% block content %}
+<div class="wl-offers-page">
+    {% if seasonal_campaign %}
+    <div data-wl-season-expiry="{{ seasonal_campaign.ends_at|date:'c' }}" data-wl-offers-live>
+        <section class="wl-offers-hero wl-season--{{ seasonal_campaign.theme }}">
+            {% include "partials/seasonal_art.html" %}
+            {% if seasonal_campaign.background_image %}<img class="wl-season-bg" src="{{ seasonal_campaign.background_image.url }}" alt="" aria-hidden="true">{% endif %}
+            <div class="container wl-offers-hero__inner">
+                <nav aria-label="{{ "Breadcrumb"|wl_t }}" class="wl-offers-crumb"><a href="{% url 'pages:home' %}">{{ "Home"|wl_t }}</a><span>/</span><span>{{ "Offers"|wl_t }}</span></nav>
+                <span class="wl-season-kicker">{{ seasonal_campaign|wl_campaign:"eyebrow" }}</span><h1>{{ seasonal_campaign|wl_campaign:"title" }}</h1><p>{{ seasonal_campaign|wl_campaign:"subtitle" }}</p>
+                <div class="wl-offers-hero__actions"><span>{{ "Ends"|wl_t }} {{ seasonal_campaign.ends_at|date:"j M Y, H:i" }} {{ "EAT"|wl_t }}</span>{% if seasonal_campaign.show_countdown %}<span data-wl-countdown class="wl-season-countdown" hidden></span>{% endif %}</div>
+            </div>
+        </section>
+        <section class="section wl-offers-content"><div class="container">
+            <nav class="wl-offers-tabs" aria-label="{{ "Offer sections"|wl_t }}">{% if offer_packages %}<a href="#offer-packages">{{ "Equipment packages"|wl_t }}</a>{% endif %}{% if offer_products %}<a href="#offer-products">{{ "Equipment deals"|wl_t }}</a>{% endif %}<a href="{% url 'catalog:shop' %}">{{ "Browse shop →"|wl_t }}</a></nav>
+            {% if offer_packages %}<section id="offer-packages" class="wl-offers-group"><div class="wl-offers-heading"><h2>{{ "Featured packages"|wl_t }}</h2><p>{{ "Plan a complete system and request a tailored quotation."|wl_t }}</p></div>
+            <div class="wl-offers-grid wl-offers-grid--packages">{% for package in offer_packages %}<article class="wl-offer-card">
+                <div class="wl-offer-media">{% if package.image %}<img src="{{ package.image.url }}" alt="{{ package.title }}" loading="lazy" decoding="async">{% else %}<span class="wl-offer-placeholder">{{ "Equipment package"|wl_t }}</span>{% endif %}</div>
+                <div class="wl-offer-copy"><span class="wl-offer-category">{{ package.get_kind_display }}</span><h3>{{ package.title|wl_t }}</h3>{% if package.description %}<p class="wl-offer-description">{{ package.description|wl_t }}</p>{% endif %}<p class="wl-offer-note">{{ "Final equipment and installation cost confirmed by quotation."|wl_t }}</p><a class="button button--secondary" href="{{ package.builder_url }}">{{ "Configure package"|wl_t }} <span aria-hidden="true">→</span></a></div>
+            </article>{% endfor %}</div></section>{% endif %}
+            {% if offer_products %}<section id="offer-products" class="wl-offers-group"><div class="wl-offers-heading"><h2>{{ "Selected equipment"|wl_t }}</h2><p>{{ "Current catalogue prices and availability."|wl_t }}</p></div>
+                <div class="wl-offers-grid">{% for row in offer_products %}{% with product=row.item %}<article class="wl-offer-card">
+                    <a class="wl-offer-media" href="{{ product.get_absolute_url }}">{% if product.primary_image %}<img src="{{ product.primary_image.url }}" alt="{{ product.alt_text|default:product.name }}" loading="lazy" decoding="async">{% else %}<span class="wl-offer-placeholder">{{ "Image unavailable"|wl_t }}</span>{% endif %}</a>
+                    <div class="wl-offer-copy"><span class="wl-offer-category">{{ product.brand|default:product.category.name }}</span><h3><a href="{{ product.get_absolute_url }}">{{ product.name|wl_t }}</a></h3><div class="wl-offer-price">{% if product.price_mode == 'contact' or product.price == None %}<strong>{{ "Request price"|wl_t }}</strong>{% elif product.price_mode == 'from' %}<strong>{{ "From"|wl_t }} {{ product.price|tzs }}</strong>{% else %}{% if row.saving %}<del>{{ product.old_price|tzs }}</del>{% endif %}<strong>{{ product.price|tzs }}</strong>{% endif %}</div>
+                    {% if row.saving %}<span class="wl-offer-saving">{{ "Save"|wl_t }} {{ row.saving|tzs }}</span>{% endif %}<span class="wl-offer-stock wl-offer-stock--{{ product.public_stock_status }}">{{ product.public_stock_label }}</span><a class="button button--secondary" href="{{ product.get_absolute_url }}">{{ "View equipment"|wl_t }} <span aria-hidden="true">→</span></a></div>
+                </article>{% endwith %}{% endfor %}</div></section>{% endif %}
+            {% if not offer_packages and not offer_products %}<p>{{ "Contact our team for current seasonal offers and equipment quotations."|wl_t }}</p><a class="button button--primary" href="{% url 'enquiries:contact' %}">{{ "Request a quotation"|wl_t }}</a>{% endif %}
+        </div></section>
+    </div>
+    {% endif %}
+    <section class="section wl-offers-empty" data-wl-offers-empty {% if seasonal_campaign %}hidden{% endif %}><div class="container"><span class="eyebrow">{{ "WorldLink offers"|wl_t }}</span><h1>{{ "Explore our equipment."|wl_t }}</h1><p>{{ "There is no active seasonal campaign at the moment. Browse our shop or request a quotation for your installation."|wl_t }}</p><div class="wl-offers-empty__actions"><a class="button button--primary" href="{% url 'catalog:shop' %}">{{ "Visit shop"|wl_t }}</a><a class="button button--secondary" href="{% url 'catalog:packages' %}">{{ "Equipment packages"|wl_t }}</a></div></div></section>
+</div>
+{% endblock %}

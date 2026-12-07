@@ -334,7 +334,7 @@
 
         const startAutoplay = () => {
             stopAutoplay();
-            if (slides.length <= visibleCount || prefersReducedMotion.matches || isInteracting || !carouselVisible || document.hidden) return;
+            if (carousel.dataset.autoplay === "false" || slides.length <= visibleCount || prefersReducedMotion.matches || isInteracting || !carouselVisible || document.hidden) return;
             autoplayTimer = window.setInterval(() => {
                 goTo(currentIndex + 1);
             }, interval);
@@ -419,7 +419,7 @@
             const card = button.closest(".home-testimonial-card");
             if (!card) return;
             const expanded = card.classList.toggle("is-expanded");
-            button.textContent = expanded ? "Read less" : "Read more";
+            button.textContent = expanded ? (document.documentElement.lang === "sw" ? "Soma kwa ufupi" : "Read less") : (document.documentElement.lang === "sw" ? "Soma zaidi" : "Read more");
             button.setAttribute("aria-expanded", String(expanded));
         });
     });

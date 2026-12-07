@@ -5,6 +5,7 @@ from .models import (
     CatalogEnquiry,
     CatalogProduct,
     CatalogProductImage,
+    CatalogProductReview,
     SoftwarePricing,
 )
 
@@ -32,6 +33,8 @@ class CatalogProductAdmin(admin.ModelAdmin):
         "price_mode",
         "price",
         "availability",
+        "stock_quantity",
+        "stock_verified_at",
         "is_featured",
         "is_active",
     )
@@ -47,6 +50,26 @@ class CatalogProductAdmin(admin.ModelAdmin):
     search_fields = ("name", "brand", "sku", "model_number", "short_description")
     prepopulated_fields = {"slug": ("name",)}
     inlines = (CatalogProductImageInline,)
+    readonly_fields = ("stock_verified_at",)
+    actions = ("confirm_stock_counts",)
+
+    def save_model(self, request, obj, form, change):
+        from django.utils import timezone
+        if obj.stock_quantity is None:
+            obj.stock_verified_at = None
+        elif not change or "stock_quantity" in form.changed_data:
+            obj.stock_verified_at = timezone.now()
+        super().save_model(request, obj, form, change)
+
+    @admin.action(description="Confirm selected products' counted quantities are still correct")
+    def confirm_stock_counts(self, request, queryset):
+        from django.utils import timezone
+        from django.db.models import Q
+        valid = queryset.filter(Q(stock_quantity=0, availability__in=("out", "order")) | Q(stock_quantity__gt=0, availability__in=("in_stock", "limited")))
+        count = valid.update(stock_verified_at=timezone.now())
+        self.message_user(request, f"Confirmed {count} stock counts. Untracked or inconsistent counts were not changed.")
+
+
     fieldsets = (
         ("Product", {
             "fields": (
@@ -58,7 +81,10 @@ class CatalogProductAdmin(admin.ModelAdmin):
             "fields": ("key_features", "specifications")
         }),
         ("Commercial", {
-            "fields": ("price_mode", "price", "old_price", "availability")
+            "fields": ("price_mode", "price", "old_price", "availability", "stock_quantity", "stock_verified_at")
+        }),
+        ("Shop merchandising", {
+            "fields": ("flash_starts_at", "flash_ends_at", "best_seller", "best_seller_evidence", "suggested_package"),
         }),
         ("Images", {
             "fields": ("primary_image", "alt_text")
@@ -138,3 +164,11 @@ class CatalogEnquiryAdmin(admin.ModelAdmin):
             )
         }),
     )
+
+
+@admin.register(CatalogProductReview)
+class CatalogProductReviewAdmin(admin.ModelAdmin):
+    list_display = ("product", "customer_name", "rating", "verified_purchase", "is_published", "created_at")
+    list_filter = ("verified_purchase", "is_published", "rating")
+    search_fields = ("product__name", "customer_name", "purchase_reference")
+    autocomplete_fields = ("product",)

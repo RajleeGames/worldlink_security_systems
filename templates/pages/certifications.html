@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body_class %}wl-authority-page{% endblock %}
+{% block content %}
+<section class="wl-authority__hero"><div class="container">
+    <nav class="wl-authority__crumb" aria-label="{{ "Breadcrumb"|wl_t }}"><a href="{% url 'pages:home' %}">{{ "Home"|wl_t }}</a> / Certifications &amp; brands</nav>
+    <span class="eyebrow">{{ "WorldLink Security Systems · Moshi, Tanzania"|wl_t }}</span>
+    <h1>{{ "Certifications & technology brands"|wl_t }}</h1>
+    <p>{{ "Explore our published technical credentials and the equipment brands we work with across security, networking and vehicle tracking."|wl_t }}</p>
+    <div class="wl-authority__actions"><a class="button button--primary" href="{% url 'enquiries:contact' %}">{{ "Discuss your project"|wl_t }}</a><a class="button button--secondary" href="{% url 'projects:list' %}">{{ "View projects"|wl_t }}</a></div>
+</div></section>
+<section class="section"><div class="container">
+    <div class="section-heading"><span class="eyebrow">{{ "Technology portfolio"|wl_t }}</span><h2>{{ "Technology brands"|wl_t }}</h2></div>
+    <div class="wl-authority__grid">
+        {% for brand in brands %}<a class="wl-authority__card" href="{% url 'pages:brand_detail' brand.slug %}"><span class="wl-authority__label">{{ brand.category|wl_t }}</span><h3>{{ brand.name|wl_t }}</h3><p>{{ brand.description|wl_t }}</p><span class="text-link">{{ "Explore solutions →"|wl_t }}</span></a>{% endfor %}
+    </div>
+</div></section>
+<section class="section section--soft"><div class="container">
+    <div class="section-heading"><span class="eyebrow">{{ "Technical credentials"|wl_t }}</span><h2>{{ "Published credentials"|wl_t }}</h2><p>{{ "Certification and dealership status are subject to the scope and validity of each credential."|wl_t }}</p></div>
+    <div class="wl-credential-grid">{% for credential in certifications %}{% include "partials/credential_card.html" %}{% empty %}<p class="wl-authority__empty">{{ "Contact our team for information about relevant technical credentials."|wl_t }}</p>{% endfor %}</div>
+</div></section>
+{% endblock %}

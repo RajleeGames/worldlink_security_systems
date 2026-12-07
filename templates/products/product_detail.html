@@ -2,11 +2,11 @@
 {% load static %}
 
 {% block title %}
-{{ product.seo_title|default:product.name }} | WorldLink
+{{ product.seo_title|default:product.name|wl_t }} {{ "| WorldLink"|wl_t }}
 {% endblock %}
 
 {% block meta_description %}
-{{ product.seo_description|default:product.short_description }}
+{{ product.seo_description|default:product.short_description|wl_t }}
 {% endblock %}
 
 {% block extra_css %}
@@ -43,19 +43,19 @@
                     href="{% url 'products:list' %}"
                 >
                     <span aria-hidden="true">←</span>
-                    Software products
+                    {{ "Software products"|wl_t }}
                 </a>
 
                 <span class="software-eyebrow">
-                    {{ product.category.name|default:product.eyebrow|default:"WorldLink software" }}
+                    {{ product.category.name|default:product.eyebrow|default:"WorldLink software"|wl_t }}
                 </span>
 
                 <h1 id="software-detail-title">
-                    {{ product.name }}
+                    {{ product.name|wl_t }}
                 </h1>
 
                 <p>
-                    {{ product.short_description }}
+                    {{ product.short_description|wl_t }}
                 </p>
 
                 <div class="software-detail-hero__actions">
@@ -64,7 +64,7 @@
                         class="software-button software-button--dark"
                         href="{% url 'enquiries:contact' %}"
                     >
-                        {{ product.primary_button_label|default:"Discuss this product" }}
+                        {{ product.primary_button_label|default:"Discuss this product"|wl_t }}
                         <span aria-hidden="true">→</span>
                     </a>
 
@@ -75,7 +75,7 @@
                             target="_blank"
                             rel="noopener"
                         >
-                            Open demo
+                            {{ "Open demo"|wl_t }}
                         </a>
 
                     {% elif product.secondary_button_url %}
@@ -94,21 +94,21 @@
 
                     <div>
                         <strong>
-                            Practical setup
+                            {{ "Practical setup"|wl_t }}
                         </strong>
 
                         <span>
-                            Configured around actual users and workflows.
+                            {{ "Configured around actual users and workflows."|wl_t }}
                         </span>
                     </div>
 
                     <div>
                         <strong>
-                            Ongoing support
+                            {{ "Ongoing support"|wl_t }}
                         </strong>
 
                         <span>
-                            Deployment, guidance and technical assistance.
+                            {{ "Deployment, guidance and technical assistance."|wl_t }}
                         </span>
                     </div>
 
@@ -189,46 +189,46 @@
 
             <div>
                 <span>
-                    WorldLink Software
+                    {{ "WorldLink Software"|wl_t }}
                 </span>
 
                 <strong>
-                    Built for real operations.
+                    {{ "Built for real operations."|wl_t }}
                 </strong>
             </div>
 
             <div>
                 <span>
-                    Workflow
+                    {{ "Workflow"|wl_t }}
                 </span>
 
                 <small>
-                    Designed around daily tasks
+                    {{ "Designed around daily tasks"|wl_t }}
                 </small>
             </div>
 
             <div>
                 <span>
-                    Deployment
+                    {{ "Deployment"|wl_t }}
                 </span>
 
                 <small>
-                    Configuration and training
+                    {{ "Configuration and training"|wl_t }}
                 </small>
             </div>
 
             <div>
                 <span>
-                    Support
+                    {{ "Support"|wl_t }}
                 </span>
 
                 <small>
-                    Help after implementation
+                    {{ "Help after implementation"|wl_t }}
                 </small>
             </div>
 
             <a href="{% url 'enquiries:contact' %}">
-                Request setup
+                {{ "Request setup"|wl_t }}
                 <span aria-hidden="true">→</span>
             </a>
 
@@ -245,16 +245,16 @@
 
             <div class="software-detail-overview__heading">
                 <span class="software-section-label">
-                    Product overview
+                    {{ "Product overview"|wl_t }}
                 </span>
 
                 <h2>
-                    Software shaped around the way your team works.
+                    {{ "Software shaped around the way your team works."|wl_t }}
                 </h2>
             </div>
 
             <div class="software-detail-copy">
-                {{ product.overview|linebreaks }}
+                {{ product.overview|wl_t|linebreaks }}
             </div>
 
         </div>
@@ -274,18 +274,18 @@
 
                     <article class="software-detail-list">
                         <span class="software-section-label">
-                            Best for
+                            {{ "Best for"|wl_t }}
                         </span>
 
                         <h2>
-                            Organisations this product can support.
+                            {{ "Organisations this product can support."|wl_t }}
                         </h2>
 
                         <ul>
                             {% for point in product.target_points %}
                                 <li>
                                     <span aria-hidden="true">✓</span>
-                                    <p>{{ point.text }}</p>
+                                    <p>{{ point.text|wl_t }}</p>
                                 </li>
                             {% endfor %}
                         </ul>
@@ -298,18 +298,18 @@
 
                     <article class="software-detail-list">
                         <span class="software-section-label">
-                            Business value
+                            {{ "Business value"|wl_t }}
                         </span>
 
                         <h2>
-                            Designed to make operations clearer.
+                            {{ "Designed to make operations clearer."|wl_t }}
                         </h2>
 
                         <ul>
                             {% for point in product.benefit_points %}
                                 <li>
                                     <span aria-hidden="true">✓</span>
-                                    <p>{{ point.text }}</p>
+                                    <p>{{ point.text|wl_t }}</p>
                                 </li>
                             {% endfor %}
                         </ul>
@@ -335,18 +335,16 @@
                 <div class="software-detail-heading">
                     <div>
                         <span class="software-section-label">
-                            Main features
+                            {{ "Main features"|wl_t }}
                         </span>
 
                         <h2>
-                            Important functions in one connected platform.
+                            {{ "Important functions in one connected platform."|wl_t }}
                         </h2>
                     </div>
 
                     <p>
-                        Final modules and access levels are configured
-                        according to the selected product edition and
-                        customer requirements.
+                        {{ "Final modules and access levels are configured according to the selected product edition and customer requirements."|wl_t }}
                     </p>
                 </div>
 
@@ -361,7 +359,7 @@
                             </span>
 
                             <p>
-                                {{ point.text }}
+                                {{ point.text|wl_t }}
                             </p>
                         </article>
 
@@ -387,18 +385,18 @@
 
                     <article class="software-detail-list software-detail-list--dark">
                         <span class="software-section-label">
-                            Deployment options
+                            {{ "Deployment options"|wl_t }}
                         </span>
 
                         <h2>
-                            Configured for the operating environment.
+                            {{ "Configured for the operating environment."|wl_t }}
                         </h2>
 
                         <ul>
                             {% for point in product.deployment_points %}
                                 <li>
                                     <span aria-hidden="true">✓</span>
-                                    <p>{{ point.text }}</p>
+                                    <p>{{ point.text|wl_t }}</p>
                                 </li>
                             {% endfor %}
                         </ul>
@@ -411,11 +409,11 @@
 
                     <article class="software-detail-support__copy">
                         <span class="software-section-label">
-                            Implementation and support
+                            {{ "Implementation and support"|wl_t }}
                         </span>
 
                         <h2>
-                            Support beyond the installation day.
+                            {{ "Support beyond the installation day."|wl_t }}
                         </h2>
 
                         <div>
@@ -443,17 +441,16 @@
                 <div class="software-detail-heading">
                     <div>
                         <span class="software-section-label">
-                            Product gallery
+                            {{ "Product gallery"|wl_t }}
                         </span>
 
                         <h2>
-                            Interface and implementation views.
+                            {{ "Interface and implementation views."|wl_t }}
                         </h2>
                     </div>
 
                     <p>
-                        Selected screens and implementation views
-                        from the product.
+                        {{ "Selected screens and implementation views from the product."|wl_t }}
                     </p>
                 </div>
 
@@ -479,7 +476,7 @@
 
                             {% if item.title %}
                                 <figcaption>
-                                    {{ item.title }}
+                                    {{ item.title|wl_t }}
                                 </figcaption>
                             {% endif %}
                         </figure>
@@ -501,14 +498,14 @@
                 class="software-lightbox__backdrop"
                 type="button"
                 data-product-lightbox-close
-                aria-label="Close image"
+                aria-label="{{ "Close image"|wl_t }}"
             ></button>
 
             <div
                 class="software-lightbox__dialog"
                 role="dialog"
                 aria-modal="true"
-                aria-label="Product image preview"
+                aria-label="{{ "Product image preview"|wl_t }}"
             >
                 <img
                     data-product-lightbox-image
@@ -520,7 +517,7 @@
                     class="software-lightbox__close"
                     type="button"
                     data-product-lightbox-close
-                    aria-label="Close image"
+                    aria-label="{{ "Close image"|wl_t }}"
                 >
                     ×
                 </button>
@@ -541,17 +538,15 @@
 
                 <div>
                     <span class="software-section-label">
-                        Explore {{ product.name }}
+                        {{ "Explore"|wl_t }} {{ product.name|wl_t }}
                     </span>
 
                     <h2>
-                        Discuss the right setup for your organisation.
+                        {{ "Discuss the right setup for your organisation."|wl_t }}
                     </h2>
 
                     <p>
-                        Tell us how your team works and what you need
-                        to manage. We can help define the right product,
-                        modules and deployment approach.
+                        {{ "Tell us how your team works and what you need to manage. We can help define the right product, modules and deployment approach."|wl_t }}
                     </p>
                 </div>
 
@@ -559,7 +554,7 @@
                     class="software-button software-button--light"
                     href="{% url 'enquiries:contact' %}"
                 >
-                    {{ product.primary_button_label|default:"Contact our team" }}
+                    {{ product.primary_button_label|default:"Contact our team"|wl_t }}
                     <span aria-hidden="true">→</span>
                 </a>
 

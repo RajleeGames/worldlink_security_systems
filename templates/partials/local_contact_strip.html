@@ -1,0 +1,4 @@
+<div class="wl-local-contact">
+    <div><h3>{{ "WorldLink Security Systems"|wl_t }}</h3>{% if site_settings.street_address and site_settings.street_address != site_settings.address %}<p>{{ site_settings.street_address }}</p>{% endif %}{% if site_settings.address %}<p>{{ site_settings.address }}</p>{% endif %}{% if site_settings.working_hours %}<p>{{ site_settings.working_hours|wl_t }}</p>{% endif %}</div>
+    <div class="wl-local-contact__links">{% if site_settings.primary_phone %}<a class="text-link" href="tel:{{ site_settings.primary_phone|cut:' '|cut:'-' }}">{{ site_settings.primary_phone }}</a>{% endif %}{% if site_settings.email %}<a class="text-link" href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a>{% endif %}<a class="text-link" href="{% url 'enquiries:contact' %}">{{ "Contact & location"|wl_t }} <span aria-hidden="true">→</span></a></div>
+</div>

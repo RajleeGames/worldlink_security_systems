@@ -9,7 +9,7 @@
   {% elif card.icon == 'lock' %}<rect x="12" y="21" width="24" height="19" rx="3"/><path d="M17 21v-7a7 7 0 0 1 14 0v7M24 29v4"/>
   {% else %}<path d="m24 5 16 7v12c0 9-16 18-16 18S8 33 8 24V12zM26 13l-8 12h8l-4 10"/>{% endif %}</svg>{% endif %}
   </div>
-  <div class="wls-pkg-copy"><small>{{ card.subtitle }}</small><h3>{{ card.title }}</h3><span>Build your package <span aria-hidden="true">→</span></span></div>
+  <div class="wls-pkg-copy"><small>{{ card.subtitle|wl_t }}</small><h3>{{ card.title|wl_t }}</h3><span>{{ "Build your package"|wl_t }} <span aria-hidden="true">→</span></span></div>
 </a>
 {% endfor %}
 </div>

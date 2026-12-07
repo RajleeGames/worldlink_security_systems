@@ -1,5 +1,9 @@
 from django.contrib.sitemaps import Sitemap
+from django.utils import timezone
 from django.urls import reverse
+from pages.corporate_data import INDUSTRIES, PROGRAMMES
+from pages.brands import BRANDS
+from pages.local_content import LOCAL_SERVICES
 from catalog.models import CatalogProduct
 from insights.models import InsightPost
 from products.models import Product
@@ -16,6 +20,8 @@ def public_queryset(model):
         queryset = queryset.filter(is_active=True)
     if "is_published" in field_names:
         queryset = queryset.filter(is_published=True)
+        if "published_at" in field_names:
+            queryset = queryset.filter(published_at__lte=timezone.now())
     if "published" in field_names:
         queryset = queryset.filter(published=True)
 
@@ -48,7 +54,19 @@ class StaticViewSitemap(Sitemap):
     def items(self):
         return [
             "pages:home",
+            "pages:offers",
             "pages:about",
+            "pages:certifications",
+            "pages:local_hub",
+            "pages:support",
+            "pages:corporate",
+            "pages:company_profile",
+            *[f"corporate-industry:{slug}" for slug in INDUSTRIES],
+            *[f"corporate-service:{slug}" for slug in PROGRAMMES],
+            "pages:cctv_planner",
+            "pages:equipment_compare",
+            *[f"local:{slug}" for slug in LOCAL_SERVICES],
+            *[f"brand:{slug}" for slug in BRANDS],
             "catalog:shop",
             "services:list",
             "products:list",
@@ -59,6 +77,14 @@ class StaticViewSitemap(Sitemap):
         ]
 
     def location(self, item):
+        if item.startswith("corporate-industry:"):
+            return reverse("pages:corporate_industry", kwargs={"slug": item.split(":", 1)[1]})
+        if item.startswith("corporate-service:"):
+            return reverse("pages:corporate_programme", kwargs={"slug": item.split(":", 1)[1]})
+        if item.startswith("local:"):
+            return reverse("pages:local_service", kwargs={"slug": item.split(":", 1)[1]})
+        if item.startswith("brand:"):
+            return reverse("pages:brand_detail", kwargs={"slug": item.split(":", 1)[1]})
         return reverse(item)
 
     def priority(self, item):
@@ -156,7 +182,7 @@ class CatalogProductSitemap(Sitemap):
     def items(self):
         return (
             CatalogProduct.objects
-            .filter(is_active=True)
+            .filter(is_active=True, category__is_active=True)
             .order_by("pk")
         )
 

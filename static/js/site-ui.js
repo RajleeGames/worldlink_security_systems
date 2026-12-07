@@ -3,6 +3,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     setupHeaderScrollState();
     setupDesktopDropdowns();
+    setupWorldLinkPremiumCategories();
     setupWorldLinkMobileNavigation();
     setupWhatsAppWidget();
     setupBackToTop();
@@ -106,7 +107,7 @@ function setupDesktopDropdowns() {
         d.addEventListener('pointerenter', e=>{if(hover.matches&&e.pointerType==='mouse')open(d);});
         d.addEventListener('pointerleave', e=>{if(hover.matches&&e.pointerType==='mouse')delayedClose(d);});
         d.addEventListener('focusout', e=>{if(active===d&&!d.contains(e.relatedTarget))closeAll();});
-        t.addEventListener('keydown', e=>{if(e.key==='ArrowDown'){e.preventDefault();open(d,true);p.querySelector('a[href]')?.focus();}});
+        t.addEventListener('keydown', e=>{if(e.key==='ArrowDown'){e.preventDefault();open(d,true);(p.querySelector('[data-wl-category][tabindex="0"]') || p.querySelector('a[href]'))?.focus();}});
         p.addEventListener('click', e=>{if(e.target.closest('a'))closeAll();});
     }
     overlay?.addEventListener('click',()=>closeAll({focus:true}));
@@ -141,7 +142,7 @@ function setupWorldLinkMobileNavigation() {
         overlay.setAttribute('aria-hidden', 'true');
         overlay.tabIndex = -1;
         button.setAttribute('aria-expanded', String(value));
-        button.setAttribute('aria-label', value ? 'Close navigation' : 'Open navigation');
+        button.setAttribute('aria-label', value ? (document.documentElement.lang === 'sw' ? 'Funga menyu' : 'Close navigation') : (document.documentElement.lang === 'sw' ? 'Fungua menyu' : 'Open navigation'));
         button.classList.toggle('is-open', value);
         document.body.classList.toggle('navigation-locked', value);
     }
@@ -1141,3 +1142,55 @@ function setupWorldLinkFooter() {
     }
 }
 
+
+/* WL_NAV_PREMIUM_V1 — progressive category switching, no new library. */
+function setupWorldLinkPremiumCategories() {
+    document.querySelectorAll('[data-wl-category-menu]').forEach(menu => {
+        const rail = menu.querySelector('[data-wl-categories]');
+        const buttons = [...menu.querySelectorAll('[data-wl-category]')];
+        const panels = [...menu.querySelectorAll('[data-wl-category-panel]')];
+        if (!rail || !buttons.length || buttons.length !== panels.length) return;
+        rail.setAttribute('role', 'tablist');
+        rail.setAttribute('aria-orientation', 'vertical');
+        rail.setAttribute('aria-label', document.documentElement.lang === 'sw' ? 'Aina za huduma' : 'Service categories');
+        function select(index, focus=false) {
+            buttons.forEach((button, i) => {
+                button.setAttribute('role', 'tab');
+                button.setAttribute('aria-selected', String(i === index));
+                button.tabIndex = i === index ? 0 : -1;
+                panels[i].setAttribute('role', 'tabpanel');
+                panels[i].setAttribute('aria-labelledby', button.id);
+                panels[i].hidden = i !== index;
+            });
+            if (focus) buttons[index].focus({preventScroll:true});
+        }
+        buttons.forEach((button, i) => {
+            button.addEventListener('click', () => select(i));
+            button.addEventListener('keydown', event => {
+                let next = i;
+                if (event.key === 'ArrowDown') next = (i + 1) % buttons.length;
+                else if (event.key === 'ArrowUp') next = (i - 1 + buttons.length) % buttons.length;
+                else if (event.key === 'Home') next = 0;
+                else if (event.key === 'End') next = buttons.length - 1;
+                else return;
+                event.preventDefault(); select(next, true);
+            });
+        });
+        select(0); rail.hidden = false; menu.classList.add('wl-category-ready');
+    });
+    const header = document.getElementById('site-header');
+    if (!header) return;
+    let scheduled = false;
+    const measure = () => {
+        scheduled = false;
+        header.style.setProperty('--wl-menu-space', Math.max(120, window.innerHeight - Math.max(0,header.getBoundingClientRect().bottom) - 12) + 'px');
+    };
+    const schedule = () => { if (!scheduled) {scheduled = true; requestAnimationFrame(measure);} };
+    window.addEventListener('resize', schedule, {passive:true});
+    window.addEventListener('scroll', schedule, {passive:true});
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(header);
+    header.addEventListener('pointerenter', schedule);
+    header.addEventListener('focusin', schedule);
+    header.addEventListener('click', schedule);
+    measure();
+}

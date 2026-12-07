@@ -2,12 +2,11 @@
 {% load static %}
 
 {% block title %}
-Enquiry Received | WorldLink Security Systems
+{{ "Enquiry Received | WorldLink Security Systems"|wl_t }}
 {% endblock %}
 
 {% block meta_description %}
-Your enquiry has been received by WorldLink Security Systems.
-Our technical team will review the information and contact you.
+{{ "Your enquiry has been received by WorldLink Security Systems. Our technical team will review the information and contact you."|wl_t }}
 {% endblock %}
 
 {% block extra_css %}
@@ -46,18 +45,16 @@ Our technical team will review the information and contact you.
             </div>
 
             <span class="enquiry-success__eyebrow">
-                Enquiry received
+                {{ "Enquiry received"|wl_t }}
             </span>
 
             <h1 id="enquiry-success-title">
-                Thank you for contacting
-                <span>WorldLink.</span>
+                {{ "Thank you for contacting"|wl_t }}
+                <span>{{ "WorldLink."|wl_t }}</span>
             </h1>
 
             <p class="enquiry-success__intro">
-                Your request has been saved successfully.
-                Our technical team will review the information
-                and contact you using the details you provided.
+                {{ "Your request has been saved successfully. Our technical team will review the information and contact you using the details you provided."|wl_t }}
             </p>
 
 
@@ -66,7 +63,7 @@ Our technical team will review the information and contact you.
 
                     <div>
                         <span>
-                            Enquiry reference
+                            {{ "Enquiry reference"|wl_t }}
                         </span>
 
                         <strong>
@@ -75,7 +72,7 @@ Our technical team will review the information and contact you.
                     </div>
 
                     <small>
-                        Keep this reference when following up with our team.
+                        {{ "Keep this reference when following up with our team."|wl_t }}
                     </small>
 
                 </div>
@@ -88,7 +85,7 @@ Our technical team will review the information and contact you.
                     class="enquiry-success__button enquiry-success__button--dark"
                     href="{% url 'pages:home' %}"
                 >
-                    Return home
+                    {{ "Return home"|wl_t }}
 
                     <span aria-hidden="true">
                         →
@@ -99,7 +96,7 @@ Our technical team will review the information and contact you.
                     class="enquiry-success__button enquiry-success__button--blue"
                     href="{% url 'services:list' %}"
                 >
-                    Browse services
+                    {{ "Browse services"|wl_t }}
                 </a>
 
             </div>
@@ -109,10 +106,10 @@ Our technical team will review the information and contact you.
 
         <aside
             class="enquiry-success__next"
-            aria-label="What happens next"
+            aria-label="{{ "What happens next"|wl_t }}"
         >
             <span class="enquiry-success__next-label">
-                What happens next
+                {{ "What happens next"|wl_t }}
             </span>
 
             <div class="enquiry-success__steps">
@@ -124,12 +121,11 @@ Our technical team will review the information and contact you.
 
                     <div>
                         <strong>
-                            Review
+                            {{ "Review"|wl_t }}
                         </strong>
 
                         <p>
-                            Our team checks your requirement,
-                            location and project information.
+                            {{ "Our team checks your requirement, location and project information."|wl_t }}
                         </p>
                     </div>
                 </article>
@@ -142,12 +138,11 @@ Our technical team will review the information and contact you.
 
                     <div>
                         <strong>
-                            Contact
+                            {{ "Contact"|wl_t }}
                         </strong>
 
                         <p>
-                            We may call or email you if we need
-                            additional technical details.
+                            {{ "We may call or email you if we need additional technical details."|wl_t }}
                         </p>
                     </div>
                 </article>
@@ -160,12 +155,11 @@ Our technical team will review the information and contact you.
 
                     <div>
                         <strong>
-                            Next step
+                            {{ "Next step"|wl_t }}
                         </strong>
 
                         <p>
-                            Depending on the project, we may prepare
-                            a quotation or arrange a site assessment.
+                            {{ "Depending on the project, we may prepare a quotation or arrange a site assessment."|wl_t }}
                         </p>
                     </div>
                 </article>
@@ -177,7 +171,7 @@ Our technical team will review the information and contact you.
                 <div class="enquiry-success__support">
 
                     <span>
-                        Need to follow up?
+                        {{ "Need to follow up?"|wl_t }}
                     </span>
 
                     {% if site_settings.primary_phone %}
@@ -206,31 +200,31 @@ Our technical team will review the information and contact you.
 
         <div>
             <span>
-                Request received
+                {{ "Request received"|wl_t }}
             </span>
 
             <small>
-                Your enquiry is now in our system.
+                {{ "Your enquiry is now in our system."|wl_t }}
             </small>
         </div>
 
         <div>
             <span>
-                Technical review
+                {{ "Technical review"|wl_t }}
             </span>
 
             <small>
-                We assess the information you submitted.
+                {{ "We assess the information you submitted."|wl_t }}
             </small>
         </div>
 
         <div>
             <span>
-                Follow-up
+                {{ "Follow-up"|wl_t }}
             </span>
 
             <small>
-                Our team contacts you with the next step.
+                {{ "Our team contacts you with the next step."|wl_t }}
             </small>
         </div>
 

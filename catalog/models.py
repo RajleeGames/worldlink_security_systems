@@ -1,4 +1,5 @@
-from django.core.validators import MinValueValidator
+from django.core.exceptions import ValidationError
+from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 from django.urls import reverse
 from django.utils.text import slugify
@@ -92,6 +93,21 @@ class CatalogProduct(models.Model):
         help_text="Optional old price for a genuine promotion.",
     )
 
+    flash_starts_at = models.DateTimeField(null=True, blank=True)
+    flash_ends_at = models.DateTimeField(null=True, blank=True)
+    best_seller = models.BooleanField(default=False)
+    best_seller_evidence = models.CharField(max_length=240, blank=True, help_text="Internal reference to actual sales records supporting this label.")
+    suggested_package = models.CharField(max_length=12, blank=True, choices=[("cctv", "CCTV"), ("wifi", "Wi-Fi"), ("access", "Access control"), ("fence", "Electric fence")])
+
+    stock_quantity = models.PositiveIntegerField(
+        null=True, blank=True,
+        help_text="Actual available stock, counted by staff. Leave blank if unknown.",
+    )
+    stock_verified_at = models.DateTimeField(
+        null=True, blank=True, editable=False,
+        help_text="Time the quantity was last confirmed by staff.",
+    )
+
     availability = models.CharField(
         max_length=20,
         choices=Availability.choices,
@@ -140,6 +156,86 @@ class CatalogProduct(models.Model):
 
     def get_absolute_url(self):
         return reverse("catalog:product_detail", kwargs={"slug": self.slug})
+
+    def clean(self):
+        super().clean()
+        errors = {}
+        if self.old_price is not None:
+            if self.price_mode != self.PriceMode.FIXED or self.price is None:
+                errors["old_price"] = "An old price is only valid for a fixed current price."
+            elif self.old_price <= self.price:
+                errors["old_price"] = "The genuine previous price must exceed the current price."
+        if self.stock_quantity is not None:
+            if self.stock_quantity == 0 and self.availability not in (self.Availability.OUT, self.Availability.ORDER):
+                errors["availability"] = "Zero stock requires Out of stock or Available on order."
+            elif self.stock_quantity > 0 and self.availability not in (self.Availability.IN_STOCK, self.Availability.LIMITED):
+                errors["availability"] = "Positive stock requires In stock or Limited stock."
+        if bool(self.flash_starts_at) != bool(self.flash_ends_at):
+            errors["flash_ends_at"] = "Set both start and end times."
+        elif self.flash_starts_at and self.flash_ends_at and self.flash_ends_at <= self.flash_starts_at:
+            errors["flash_ends_at"] = "End time must be later than start time."
+        if self.flash_starts_at and not self.saving_amount:
+            errors["flash_starts_at"] = "A flash deal requires a genuine fixed-price discount."
+        if self.best_seller and not self.best_seller_evidence.strip():
+            errors["best_seller_evidence"] = "Enter supporting sales evidence before using the best seller label."
+        if errors:
+            raise ValidationError(errors)
+
+    @property
+    def saving_amount(self):
+        if (self.price_mode == self.PriceMode.FIXED and self.price is not None
+                and self.old_price is not None and self.old_price > self.price):
+            return self.old_price - self.price
+        return None
+
+    @property
+    def saving_percent(self):
+        return int(self.saving_amount * 100 / self.old_price) if self.saving_amount and self.old_price else 0
+
+    @property
+    def stock_is_fresh(self):
+        from datetime import timedelta
+        from django.utils import timezone
+        now = timezone.now()
+        return (self.stock_quantity is not None and self.stock_verified_at is not None
+                and now - timedelta(days=7) <= self.stock_verified_at <= now)
+
+    @property
+    def public_stock_status(self):
+        if self.stock_quantity is None:
+            return self.availability
+        if not self.stock_is_fresh:
+            return "unknown"
+        if self.stock_quantity == 0:
+            return self.Availability.ORDER if self.availability == self.Availability.ORDER else self.Availability.OUT
+        if self.availability not in (self.Availability.IN_STOCK, self.Availability.LIMITED):
+            return "unknown"
+        return self.Availability.LIMITED if self.stock_quantity <= 5 else self.availability
+
+    @property
+    def public_stock_label(self):
+        from django.utils.translation import get_language
+        from core.website_language import translate_text
+        status = self.public_stock_status
+        if (status == self.Availability.LIMITED and self.stock_is_fresh
+                and 1 <= self.stock_quantity <= 5):
+            if (get_language() or "en").split("-")[0] == "sw":
+                return f"Kimebaki kifaa {self.stock_quantity}" if self.stock_quantity == 1 else f"Vimebaki vifaa {self.stock_quantity} tu"
+            return f"Only {self.stock_quantity} left in stock"
+        labels = {"in_stock": "In stock", "limited": "Limited stock", "order": "Available on order", "out": "Out of stock", "unknown": "Confirm availability"}
+        return translate_text(labels.get(status, "Confirm availability"))
+
+    @property
+    def active_flash_deal(self):
+        from django.utils import timezone
+        now = timezone.now()
+        return bool(self.saving_amount and self.flash_starts_at and self.flash_ends_at
+                    and self.flash_starts_at <= now < self.flash_ends_at
+                    and self.public_stock_status in (self.Availability.IN_STOCK, self.Availability.LIMITED))
+
+    @property
+    def public_best_seller(self):
+        return bool(self.best_seller and self.best_seller_evidence.strip())
 
     @property
     def feature_list(self):
@@ -272,3 +368,38 @@ class CatalogEnquiry(models.Model):
 
     def __str__(self):
         return f"{self.reference} — {self.name} — {self.item_name}"
+
+
+class CatalogProductReview(models.Model):
+    product = models.ForeignKey(CatalogProduct, on_delete=models.CASCADE, related_name="shop_reviews")
+    customer_name = models.CharField(max_length=120)
+    rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)])
+    review_text = models.TextField(max_length=2000)
+    purchase_reference = models.CharField(max_length=120, blank=True, help_text="Private invoice or sale reference. Never shown on the website.")
+    verified_purchase = models.BooleanField(default=False)
+    is_published = models.BooleanField(default=False, help_text="Publish only genuine feedback with permission.")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("-created_at", "-pk")
+        constraints = [models.CheckConstraint(condition=models.Q(rating__gte=1, rating__lte=5), name="catalog_review_rating_1_5")]
+
+    def clean(self):
+        super().clean()
+        if self.verified_purchase and not self.purchase_reference.strip():
+            raise ValidationError({"purchase_reference": "Enter the confirmed purchase reference before marking this review verified."})
+
+    @property
+    def public_verified(self):
+        return bool(self.verified_purchase and self.purchase_reference.strip())
+
+    @property
+    def filled_stars(self):
+        return "★" * self.rating
+
+    @property
+    def empty_stars(self):
+        return "★" * (5 - self.rating)
+
+    def __str__(self):
+        return f"{self.product} — {self.customer_name}"

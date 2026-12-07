@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block body_class %}wl-authority-page{% endblock %}
+{% block content %}
+<section class="wl-authority__hero"><div class="container">
+    <nav class="wl-authority__crumb" aria-label="{{ "Breadcrumb"|wl_t }}"><a href="{% url 'pages:home' %}">{{ "Home"|wl_t }}</a> / <a href="{% url 'pages:certifications' %}">{{ "Certifications & brands"|wl_t }}</a> / {{ brand.name|wl_t }}</nav>
+    <span class="eyebrow">{{ brand.category|wl_t }} {{ "· WorldLink Security Systems"|wl_t }}</span>
+    <h1>{{ brand.name|wl_t }} {{ "solutions in Tanzania."|wl_t }}</h1>
+    <p>{{ brand.description|wl_t }} {{ "Our team in Moshi can help you plan, install and support a solution for your site."|wl_t }}</p>
+    <div class="wl-authority__actions"><a class="button button--primary" href="{% url 'enquiries:contact' %}">{{ "Request a quotation"|wl_t }}</a><a class="button button--secondary" href="{% url 'catalog:shop' %}?q={{ brand.name|urlencode }}">{{ "Explore equipment"|wl_t }}</a></div>
+</div></section>
+<section class="section"><div class="container">
+    <div class="section-heading"><span class="eyebrow">{{ "How we help"|wl_t }}</span><h2>{{ "Installation and technical services"|wl_t }}</h2></div>
+    <div class="wl-authority__grid">
+        <article class="wl-authority__card"><h3>{{ "Assessment & equipment"|wl_t }}</h3><p>{{ "Choose compatible equipment based on your site, budget and technical requirements."|wl_t }}</p></article>
+        <article class="wl-authority__card"><h3>{{ "Installation & configuration"|wl_t }}</h3><p>{{ "Professional implementation, testing and user handover."|wl_t }}</p></article>
+        <article class="wl-authority__card"><h3>{{ "Technical support"|wl_t }}</h3><p>{{ "Get help with troubleshooting, maintenance and future upgrades."|wl_t }}</p></article>
+    </div>
+</div></section>
+<section class="section section--soft"><div class="container">
+    <div class="section-heading"><span class="eyebrow">{{ "Credentials"|wl_t }}</span><h2>{{ brand.name|wl_t }} {{ "credentials"|wl_t }}</h2></div>
+    <div class="wl-credential-grid wl-credential-grid--brand">{% for credential in certifications %}{% include "partials/credential_card.html" %}{% empty %}<p class="wl-authority__empty">{{ "Contact us for current credential information and scope."|wl_t }}</p>{% endfor %}</div>
+</div></section>
+{% if brand_products %}<section class="section"><div class="container">
+    <div class="section-heading"><span class="eyebrow">{{ "Equipment catalogue"|wl_t }}</span><h2>{{ brand.name|wl_t }} {{ "equipment"|wl_t }}</h2></div>
+    <div class="wl-authority__grid">{% for product in brand_products %}<a class="wl-authority__card" href="{{ product.get_absolute_url }}"><h3>{{ product.name|wl_t }}</h3><span class="text-link">{{ "View product →"|wl_t }}</span></a>{% endfor %}</div>
+</div></section>{% endif %}
+{% endblock %}

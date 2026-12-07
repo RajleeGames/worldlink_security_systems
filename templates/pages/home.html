@@ -4,15 +4,13 @@
 
 {% block title %}
 
-WorldLink Security Systems | Security, Networking & Software
+{{ page_title|wl_t }}
 
 {% endblock %}
 
 {% block meta_description %}
 
-Professional CCTV, access control, networking, software development,
-
-GPS tracking and automation solutions in Tanzania.
+{{ "Professional CCTV, access control, networking, software development, GPS tracking and automation solutions in Tanzania."|wl_t }}
 
 {% endblock %}
 
@@ -22,7 +20,7 @@ GPS tracking and automation solutions in Tanzania.
 
     rel="stylesheet"
 
-    href="{% static 'css/pages/home.css' %}"
+    href="{% static 'css/pages/home.css' %}?v=testimonials-stars-2"
 
 >
 
@@ -41,30 +39,29 @@ GPS tracking and automation solutions in Tanzania.
 
     <div class="container home-hero__grid">
         <div class="home-hero__content">
-            <span class="eyebrow">WORLDLINK SECURITY SYSTEMS</span>
+            <span class="eyebrow">{{ "WORLDLINK SECURITY SYSTEMS"|wl_t }}</span>
 
             <h1 class="home-hero__title" id="home-hero-title">
-                Security, networks and software for
-                <span class="home-hero__title-accent">connected operations.</span>
+                {{ "Your security & technology partner"|wl_t }}
+                <span class="home-hero__title-accent">{{ "in Tanzania."|wl_t }}</span>
             </h1>
 
             <p class="home-hero__lead">
-                WorldLink designs, installs and supports professional security systems,
-                network infrastructure and business software for homes, businesses
-                and institutions across Tanzania.
+                {{ "Based in Moshi, Kilimanjaro, WorldLink designs, installs and supports CCTV, access control, GPS tracking, networking and business software for homes, businesses and institutions across Tanzania."|wl_t }}
             </p>
 
             <div class="home-hero__actions">
                 <a class="button button--hero-dark" href="{% url 'enquiries:contact' %}">
-                    Request a quotation
+                    {{ "Request a quotation"|wl_t }}
                     <span aria-hidden="true">→</span>
                 </a>
                 <a class="button button--hero-blue" href="{% url 'services:list' %}">
-                    Explore our services
+                    {{ "Explore our services"|wl_t }}
                 </a>
             </div>
+            <p class="wl-local-home-link"><a class="text-link" href="{% url 'pages:local_hub' %}">{{ "Moshi service coverage"|wl_t }} <span aria-hidden="true">→</span></a></p>
 
-            <div class="home-hero__trust" aria-label="WorldLink service highlights">
+            <div class="home-hero__trust" aria-label="{{ "WorldLink service highlights"|wl_t }}">
                 <div class="home-hero__trust-item">
                     <span class="home-hero__trust-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24">
@@ -73,8 +70,8 @@ GPS tracking and automation solutions in Tanzania.
                         </svg>
                     </span>
                     <div>
-                        <strong>Professional installation</strong>
-                        <span>Planned, tested and properly configured</span>
+                        <strong>{{ "Professional installation"|wl_t }}</strong>
+                        <span>{{ "Planned, tested and properly configured"|wl_t }}</span>
                     </div>
                 </div>
 
@@ -86,8 +83,8 @@ GPS tracking and automation solutions in Tanzania.
                         </svg>
                     </span>
                     <div>
-                        <strong>Reliable technical support</strong>
-                        <span>Handover, training, maintenance and aftercare</span>
+                        <strong>{{ "Reliable technical support"|wl_t }}</strong>
+                        <span>{{ "Handover, training, maintenance and aftercare"|wl_t }}</span>
                     </div>
                 </div>
             </div>
@@ -96,29 +93,31 @@ GPS tracking and automation solutions in Tanzania.
         <div class="home-hero__visual home-hero__visual--clean" aria-hidden="true"></div>
     </div>
 
-    <div class="container home-hero__quickbar" aria-label="Explore WorldLink solutions">
+    <div class="container home-hero__quickbar" aria-label="{{ "Explore WorldLink solutions"|wl_t }}">
         <div class="home-hero__quickbar-label">
-            <span>Explore WorldLink</span>
-            <strong>Find the right solution</strong>
+            <span>{{ "Explore WorldLink"|wl_t }}</span>
+            <strong>{{ "Find the right solution"|wl_t }}</strong>
         </div>
         <a href="{% url 'services:list' %}">
-            <span>Security systems</span>
-            <small>CCTV, access control, alarm & automation</small>
+            <span>{{ "Security systems"|wl_t }}</span>
+            <small>{{ "CCTV, access control, alarm & automation"|wl_t }}</small>
         </a>
         <a href="{% url 'services:list' %}">
-            <span>Networking & connectivity</span>
-            <small>Structured cabling, Wi-Fi & infrastructure</small>
+            <span>{{ "Networking & connectivity"|wl_t }}</span>
+            <small>{{ "Structured cabling, Wi-Fi & infrastructure"|wl_t }}</small>
         </a>
         <a href="{% url 'products:list' %}">
-            <span>Business software</span>
-            <small>POS, ERP and custom digital systems</small>
+            <span>{{ "Business software"|wl_t }}</span>
+            <small>{{ "POS, ERP and custom digital systems"|wl_t }}</small>
         </a>
         <a class="home-hero__quickbar-cta" href="{% url 'services:list' %}">
-            View all services
+            {{ "View all services"|wl_t }}
             <span aria-hidden="true">→</span>
         </a>
     </div>
 </section>
+
+{% include "partials/home_seasonal_offer.html" %}
 
 <!-- ======================================================
      CERTIFICATIONS
@@ -129,15 +128,15 @@ GPS tracking and automation solutions in Tanzania.
     <div class="container">
         <div class="section-heading section-heading--split home-certifications-section__heading">
             <div>
-                <span class="eyebrow">Certifications & partnerships</span>
-                <h2 id="home-certifications-title">Verified capability with recognised technical standards.</h2>
+                <span class="eyebrow">{{ "Certifications & partnerships"|wl_t }}</span>
+                <h2 id="home-certifications-title">{{ "Verified capability with recognised technical standards."|wl_t }}</h2>
             </div>
-            <p>Official certifications, approvals and technology partnerships that support our security, networking and software work.</p>
+            <p>{{ "Explore our published credentials and technology brands."|wl_t }} <a class="text-link" href="{% url 'pages:certifications' %}">{{ "View certifications & brands"|wl_t }} <span aria-hidden="true">→</span></a></p>
         </div>
 
         <div
             class="home-certification-marquee"
-            aria-label="WorldLink certifications and partnerships"
+            aria-label="{{ "WorldLink certifications and partnerships"|wl_t }}"
         >
             <div class="home-certification-marquee__track">
 
@@ -195,7 +194,7 @@ GPS tracking and automation solutions in Tanzania.
 
     class="industry-strip"
 
-    aria-label="Industries served"
+    aria-label="{{ "Industries served"|wl_t }}"
 
 >
 
@@ -203,23 +202,23 @@ GPS tracking and automation solutions in Tanzania.
 
         <span class="industry-strip__label">
 
-            Built for
+            {{ "Built for"|wl_t }}
 
         </span>
 
         <div class="industry-strip__items">
 
-            <span>Retail</span>
+            <span>{{ "Retail"|wl_t }}</span>
 
-            <span>Education</span>
+            <span>{{ "Education"|wl_t }}</span>
 
-            <span>Hospitality</span>
+            <span>{{ "Hospitality"|wl_t }}</span>
 
-            <span>Industry</span>
+            <span>{{ "Industry"|wl_t }}</span>
 
-            <span>Homes</span>
+            <span>{{ "Homes"|wl_t }}</span>
 
-            <span>Institutions</span>
+            <span>{{ "Institutions"|wl_t }}</span>
 
         </div>
 
@@ -238,17 +237,16 @@ GPS tracking and automation solutions in Tanzania.
     <div class="container">
         <div class="home-partners__heading">
             <div>
-                <span class="eyebrow">Technology ecosystem</span>
-                <h2 id="home-partners-title">Technology selected around performance, compatibility and support.</h2>
+                <span class="eyebrow">{{ "Technology ecosystem"|wl_t }}</span>
+                <h2 id="home-partners-title">{{ "Technology selected around performance, compatibility and support."|wl_t }}</h2>
             </div>
             <p>
-                We work with proven platforms and equipment selected for each client’s
-                environment instead of forcing every project into one brand.
+                {{ "We work with proven platforms and equipment selected for each client’s environment instead of forcing every project into one brand."|wl_t }}
             </p>
         </div>
     </div>
 
-    <div class="home-partner-marquee" data-partner-marquee aria-label="Technology partners">
+    <div class="home-partner-marquee" data-partner-marquee aria-label="{{ "Technology partners"|wl_t }}">
         <div class="home-partner-marquee__track">
             <div class="home-partner-marquee__group">
                 {% for partner in partners %}
@@ -260,7 +258,7 @@ GPS tracking and automation solutions in Tanzania.
                             {% if partner.logo %}
                                 <img src="{{ partner.logo.url }}" alt="{{ partner.logo_alt_text|default:partner.name }}" loading="lazy">
                             {% else %}
-                                <strong>{{ partner.name }}</strong>
+                                <strong>{{ partner.name|wl_t }}</strong>
                             {% endif %}
                             <span>{{ partner.get_partner_type_display }}</span>
                     {% if partner.website_url %}
@@ -277,7 +275,7 @@ GPS tracking and automation solutions in Tanzania.
                         {% if partner.logo %}
                             <img src="{{ partner.logo.url }}" alt="" loading="lazy">
                         {% else %}
-                            <strong>{{ partner.name }}</strong>
+                            <strong>{{ partner.name|wl_t }}</strong>
                         {% endif %}
                         <span>{{ partner.get_partner_type_display }}</span>
                     </div>
@@ -289,7 +287,7 @@ GPS tracking and automation solutions in Tanzania.
                         {% if partner.logo %}
                             <img src="{{ partner.logo.url }}" alt="" loading="lazy">
                         {% else %}
-                            <strong>{{ partner.name }}</strong>
+                            <strong>{{ partner.name|wl_t }}</strong>
                         {% endif %}
                         <span>{{ partner.get_partner_type_display }}</span>
                     </div>
@@ -301,7 +299,7 @@ GPS tracking and automation solutions in Tanzania.
                         {% if partner.logo %}
                             <img src="{{ partner.logo.url }}" alt="" loading="lazy">
                         {% else %}
-                            <strong>{{ partner.name }}</strong>
+                            <strong>{{ partner.name|wl_t }}</strong>
                         {% endif %}
                         <span>{{ partner.get_partner_type_display }}</span>
                     </div>
@@ -328,13 +326,13 @@ GPS tracking and automation solutions in Tanzania.
 
                 <span class="eyebrow">
 
-                    Our expertise
+                    {{ "Our expertise"|wl_t }}
 
                 </span>
 
                 <h2>
 
-                    Connected solutions delivered by one technical team.
+                    {{ "Connected solutions delivered by one technical team."|wl_t }}
 
                 </h2>
 
@@ -344,11 +342,7 @@ GPS tracking and automation solutions in Tanzania.
 
                 <p>
 
-                    From site assessment to installation, configuration,
-
-                    user training and support, WorldLink manages the complete
-
-                    technology lifecycle.
+                    {{ "From site assessment to installation, configuration, user training and support, WorldLink manages the complete technology lifecycle."|wl_t }}
 
                 </p>
 
@@ -360,7 +354,7 @@ GPS tracking and automation solutions in Tanzania.
 
                 >
 
-                    Explore all services
+                    {{ "Explore all services"|wl_t }}
 
                     <span>→</span>
 
@@ -416,7 +410,7 @@ GPS tracking and automation solutions in Tanzania.
 
                                 <small>
 
-                                    WorldLink Service
+                                    {{ "WorldLink Service"|wl_t }}
 
                                 </small>
 
@@ -438,7 +432,7 @@ GPS tracking and automation solutions in Tanzania.
 
                             <span class="home-service-card__category">
 
-                                {{ service.category.name }}
+                                {{ service.category.name|wl_t }}
 
                             </span>
 
@@ -446,7 +440,7 @@ GPS tracking and automation solutions in Tanzania.
 
                             <span class="home-service-card__category">
 
-                                WorldLink expertise
+                                {{ "WorldLink expertise"|wl_t }}
 
                             </span>
 
@@ -468,7 +462,7 @@ GPS tracking and automation solutions in Tanzania.
 
                             >
 
-                                {{ service.name }}
+                                {{ service.name|wl_t }}
 
                             </a>
 
@@ -476,7 +470,7 @@ GPS tracking and automation solutions in Tanzania.
 
                         <p>
 
-                            {{ service.short_description }}
+                            {{ service.short_description|wl_t }}
 
                         </p>
 
@@ -496,7 +490,7 @@ GPS tracking and automation solutions in Tanzania.
 
                         >
 
-                            View service
+                            {{ "View service"|wl_t }}
 
                             <svg
 
@@ -540,23 +534,19 @@ GPS tracking and automation solutions in Tanzania.
 
             <span class="eyebrow">
 
-                Why WorldLink
+                {{ "Why WorldLink"|wl_t }}
 
             </span>
 
             <h2>
 
-                We design around the operation, not the equipment box.
+                {{ "We design around the operation, not the equipment box."|wl_t }}
 
             </h2>
 
             <p>
 
-                A successful technology system must solve a real problem,
-
-                fit the site, remain understandable and continue working
-
-                after installation.
+                {{ "A successful technology system must solve a real problem, fit the site, remain understandable and continue working after installation."|wl_t }}
 
             </p>
 
@@ -568,7 +558,7 @@ GPS tracking and automation solutions in Tanzania.
 
             >
 
-                Learn about WorldLink
+                {{ "Learn about WorldLink"|wl_t }}
 
                 <span>→</span>
 
@@ -584,13 +574,11 @@ GPS tracking and automation solutions in Tanzania.
 
                 <div>
 
-                    <h3>Understand the requirement</h3>
+                    <h3>{{ "Understand the requirement"|wl_t }}</h3>
 
                     <p>
 
-                        We inspect the site, security risks, connectivity,
-
-                        users and daily workflow before recommending a solution.
+                        {{ "We inspect the site, security risks, connectivity, users and daily workflow before recommending a solution."|wl_t }}
 
                     </p>
 
@@ -604,13 +592,11 @@ GPS tracking and automation solutions in Tanzania.
 
                 <div>
 
-                    <h3>Design the complete solution</h3>
+                    <h3>{{ "Design the complete solution"|wl_t }}</h3>
 
                     <p>
 
-                        We plan equipment, coverage, cabling, power,
-
-                        networking, software and future expansion together.
+                        {{ "We plan equipment, coverage, cabling, power, networking, software and future expansion together."|wl_t }}
 
                     </p>
 
@@ -624,13 +610,11 @@ GPS tracking and automation solutions in Tanzania.
 
                 <div>
 
-                    <h3>Install and configure properly</h3>
+                    <h3>{{ "Install and configure properly"|wl_t }}</h3>
 
                     <p>
 
-                        Our team installs cleanly, tests every component
-
-                        and configures the system for its actual environment.
+                        {{ "Our team installs cleanly, tests every component and configures the system for its actual environment."|wl_t }}
 
                     </p>
 
@@ -644,13 +628,11 @@ GPS tracking and automation solutions in Tanzania.
 
                 <div>
 
-                    <h3>Train and support users</h3>
+                    <h3>{{ "Train and support users"|wl_t }}</h3>
 
                     <p>
 
-                        We explain the system clearly and remain available
-
-                        for maintenance, improvements and technical support.
+                        {{ "We explain the system clearly and remain available for maintenance, improvements and technical support."|wl_t }}
 
                     </p>
 
@@ -680,13 +662,13 @@ GPS tracking and automation solutions in Tanzania.
 
                 <span class="eyebrow">
 
-                    WorldLink software
+                    {{ "WorldLink software"|wl_t }}
 
                 </span>
 
                 <h2>
 
-                    Business systems designed around real daily work.
+                    {{ "Business systems designed around real daily work."|wl_t }}
 
                 </h2>
 
@@ -696,11 +678,7 @@ GPS tracking and automation solutions in Tanzania.
 
                 <p>
 
-                    Our products connect sales, stock, customers,
-
-                    people, administration and reporting without
-
-                    unnecessary complexity.
+                    {{ "Our products connect sales, stock, customers, people, administration and reporting without unnecessary complexity."|wl_t }}
 
                 </p>
 
@@ -712,7 +690,7 @@ GPS tracking and automation solutions in Tanzania.
 
                 >
 
-                    Explore all products
+                    {{ "Explore all products"|wl_t }}
 
                     <span>→</span>
 
@@ -736,13 +714,13 @@ GPS tracking and automation solutions in Tanzania.
 
                             <span>
 
-                                {{ product.eyebrow|default:"WorldLink software" }}
+                                {{ product.eyebrow|default:"WorldLink software"|wl_t }}
 
                             </span>
 
                             <small>
 
-                                Product {{ forloop.counter|stringformat:"02d" }}
+                                {{ "Product"|wl_t }} {{ forloop.counter|stringformat:"02d" }}
 
                             </small>
 
@@ -808,11 +786,11 @@ GPS tracking and automation solutions in Tanzania.
 
                             <div class="home-product-card__placeholder">
 
-                                <small>WorldLink software</small>
+                                <small>{{ "WorldLink software"|wl_t }}</small>
 
-                                <strong>{{ product.name }}</strong>
+                                <strong>{{ product.name|wl_t }}</strong>
 
-                                <span>Product screenshot will appear here</span>
+                                <span>{{ "Product screenshot will appear here"|wl_t }}</span>
 
                             </div>
 
@@ -838,7 +816,7 @@ GPS tracking and automation solutions in Tanzania.
 
                             >
 
-                                {{ product.name }}
+                                {{ product.name|wl_t }}
 
                             </a>
 
@@ -846,7 +824,7 @@ GPS tracking and automation solutions in Tanzania.
 
                         <p>
 
-                            {{ product.short_description }}
+                            {{ product.short_description|wl_t }}
 
                         </p>
 
@@ -866,7 +844,7 @@ GPS tracking and automation solutions in Tanzania.
 
                         >
 
-                            Explore product
+                            {{ "Explore product"|wl_t }}
 
                             <svg
 
@@ -912,13 +890,13 @@ GPS tracking and automation solutions in Tanzania.
 
                 <span class="eyebrow">
 
-                    Selected work
+                    {{ "Selected work"|wl_t }}
 
                 </span>
 
                 <h2>
 
-                    Real installations designed for measurable value.
+                    {{ "Real installations designed for measurable value."|wl_t }}
 
                 </h2>
 
@@ -928,9 +906,7 @@ GPS tracking and automation solutions in Tanzania.
 
                 <p>
 
-                    Explore completed security, networking, automation
-
-                    and software projects delivered by WorldLink.
+                    {{ "Explore completed security, networking, automation and software projects delivered by WorldLink."|wl_t }}
 
                 </p>
 
@@ -942,7 +918,7 @@ GPS tracking and automation solutions in Tanzania.
 
                 >
 
-                    View all projects
+                    {{ "View all projects"|wl_t }}
 
                 </a>
 
@@ -982,7 +958,7 @@ GPS tracking and automation solutions in Tanzania.
 
                                 <div class="media-placeholder">
 
-                                    WorldLink project
+                                    {{ "WorldLink project"|wl_t }}
 
                                 </div>
 
@@ -994,7 +970,7 @@ GPS tracking and automation solutions in Tanzania.
 
                             <span>
 
-                                {{ project.category }}
+                                {{ project.category|wl_t }}
 
                                 {% if project.location %}
 
@@ -1008,7 +984,7 @@ GPS tracking and automation solutions in Tanzania.
 
                                 <a href="{{ project.get_absolute_url }}">
 
-                                    {{ project.title }}
+                                    {{ project.title|wl_t }}
 
                                 </a>
 
@@ -1016,7 +992,7 @@ GPS tracking and automation solutions in Tanzania.
 
                             <p>
 
-                                {{ project.summary }}
+                                {{ project.summary|wl_t }}
 
                             </p>
 
@@ -1028,7 +1004,7 @@ GPS tracking and automation solutions in Tanzania.
 
                             >
 
-                                View project
+                                {{ "View project"|wl_t }}
 
                                 <svg
 
@@ -1062,23 +1038,19 @@ GPS tracking and automation solutions in Tanzania.
 
                     <span class="eyebrow">
 
-                        Project portfolio
+                        {{ "Project portfolio"|wl_t }}
 
                     </span>
 
                     <h3>
 
-                        Add your real WorldLink installation projects.
+                        {{ "Add your real WorldLink installation projects."|wl_t }}
 
                     </h3>
 
                     <p>
 
-                        Upload CCTV, networking, access-control,
-
-                        automation and software project photographs
-
-                        from the Django administration panel.
+                        {{ "Upload CCTV, networking, access-control, automation and software project photographs from the Django administration panel."|wl_t }}
 
                     </p>
 
@@ -1092,7 +1064,7 @@ GPS tracking and automation solutions in Tanzania.
 
                 >
 
-                    Add projects
+                    {{ "Add projects"|wl_t }}
 
                 </a>
 
@@ -1115,13 +1087,13 @@ GPS tracking and automation solutions in Tanzania.
     <div class="container">
         <div class="section-heading section-heading--split">
             <div>
-                <span class="eyebrow">Client experience</span>
-                <h2 id="home-testimonials-title">Client feedback presented in a cleaner, more readable way.</h2>
+                <span class="eyebrow">{{ "Client experience"|wl_t }}</span>
+                <h2 id="home-testimonials-title">{{ "What our clients say."|wl_t }}</h2>
             </div>
-            <p>Short, practical feedback from organisations and people who trusted WorldLink with installation, networking and software delivery.</p>
+            <p>{{ "Feedback from customers who use our security, networking and software services."|wl_t }}</p>
         </div>
 
-        <div class="home-carousel home-testimonials-carousel" data-carousel data-interval="4800" data-carousel-name="testimonials">
+        <div class="home-carousel home-testimonials-carousel" data-carousel data-interval="4800" data-carousel-name="testimonials" data-autoplay="false">
             <div class="home-carousel__viewport" data-carousel-viewport tabindex="0">
                 <div class="home-carousel__track home-testimonial-track" data-carousel-track>
                     {% for testimonial in testimonials %}
@@ -1136,7 +1108,7 @@ GPS tracking and automation solutions in Tanzania.
                                     <div>
                                         <strong>{{ testimonial.client_name }}</strong>
                                         <small>
-                                            {% if testimonial.client_position %}{{ testimonial.client_position }}{% endif %}
+                                            {% if testimonial.client_position %}{{ testimonial.client_position|wl_t }}{% endif %}
                                             {% if testimonial.client_position and testimonial.company_name %} · {% endif %}
                                             {% if testimonial.company_name %}{{ testimonial.company_name }}{% endif %}
                                         </small>
@@ -1144,26 +1116,30 @@ GPS tracking and automation solutions in Tanzania.
                                 </div>
 
                                 <div class="home-testimonial-card__meta">
-                                    <span class="home-testimonial-card__rating">★ {{ testimonial.rating }}/5</span>
-                                    {% if testimonial.project_type %}<small>{{ testimonial.project_type }}</small>{% endif %}
+                                    <span class="home-testimonial-card__rating" role="img" aria-label="{{ testimonial.rating }} out of 5 stars">
+                                        {% for star in "12345" %}
+                                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"{% if forloop.counter > testimonial.rating %} class="is-empty"{% endif %}><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.95L12 2.5z"/></svg>
+                                        {% endfor %}
+                                    </span>
+                                    {% if testimonial.project_type %}<small>{{ testimonial.project_type|wl_t }}</small>{% endif %}
                                 </div>
                             </header>
 
                             <blockquote>
-                                <span class="home-testimonial-card__quote" data-expandable-text>“{{ testimonial.quote }}”</span>
+                                <span class="home-testimonial-card__quote" data-expandable-text>“{{ testimonial.quote|wl_t }}”</span>
                             </blockquote>
 
-                            <button class="home-testimonial-card__more" type="button" data-read-more hidden>Read more</button>
+                            <button class="home-testimonial-card__more" type="button" data-read-more aria-expanded="false" hidden>{{ "Read more"|wl_t }}</button>
                         </article>
                     {% endfor %}
                 </div>
             </div>
 
-            <div class="home-carousel-controls home-carousel-controls--center" aria-label="Testimonial controls">
-                <button type="button" data-carousel-prev aria-label="Previous testimonial">
+            <div class="home-carousel-controls home-carousel-controls--center" aria-label="{{ "Testimonial controls"|wl_t }}">
+                <button type="button" data-carousel-prev aria-label="{{ "Previous testimonial"|wl_t }}">
                     <span aria-hidden="true">←</span>
                 </button>
-                <button type="button" data-carousel-next aria-label="Next testimonial">
+                <button type="button" data-carousel-next aria-label="{{ "Next testimonial"|wl_t }}">
                     <span aria-hidden="true">→</span>
                 </button>
             </div>
@@ -1178,15 +1154,19 @@ GPS tracking and automation solutions in Tanzania.
 
      ====================================================== -->
 
+{% include "partials/home_google_reviews.html" %}
+{% include "partials/home_customer_tools.html" %}
+{% include "partials/home_corporate.html" %}
+
 {% if team_members %}
 <section class="section section--soft home-team" aria-labelledby="home-team-title">
     <div class="container">
         <div class="section-heading section-heading--split">
             <div>
-                <span class="eyebrow">Our team</span>
-                <h2 id="home-team-title">The people behind the work.</h2>
+                <span class="eyebrow">{{ "Our team"|wl_t }}</span>
+                <h2 id="home-team-title">{{ "The people behind the work."|wl_t }}</h2>
             </div>
-            <p>A compact team presentation with cleaner cards, real people and practical roles across security, networking and software.</p>
+            <p>{{ "Meet the professionals delivering security systems, networking and software solutions."|wl_t }}</p>
         </div>
 
         <div class="home-carousel home-team-carousel" data-carousel data-interval="4200" data-carousel-name="team">
@@ -1196,17 +1176,17 @@ GPS tracking and automation solutions in Tanzania.
                         <article class="home-team-card" data-carousel-slide tabindex="0">
                             <div class="home-team-card__media">
                                 {% if member.photo %}
-                                    <img src="{{ member.photo.url }}" alt="{{ member.photo_alt_text|default:member.full_name }}" loading="lazy">
+                                    <img src="{{ member.photo.url }}" alt="{{ member.full_name }}" loading="lazy">
                                 {% else %}
                                     <span class="home-team-card__initial">{{ member.full_name|slice:":1" }}</span>
                                 {% endif %}
                             </div>
 
                             <div class="home-team-card__body">
-                                <span class="home-team-card__role">{{ member.role }}</span>
+                                <span class="home-team-card__role">{{ member.role|wl_t }}</span>
                                 <h3>{{ member.full_name }}</h3>
                                 {% if member.short_bio %}
-                                    <p>{{ member.short_bio|truncatewords:18 }}</p>
+                                    <p>{{ member.short_bio|wl_t|truncatewords:18 }}</p>
                                 {% endif %}
                             </div>
                         </article>
@@ -1214,11 +1194,11 @@ GPS tracking and automation solutions in Tanzania.
                 </div>
             </div>
 
-            <div class="home-carousel-controls home-carousel-controls--center" aria-label="Team controls">
-                <button type="button" data-carousel-prev aria-label="Previous team member">
+            <div class="home-carousel-controls home-carousel-controls--center" aria-label="{{ "Team controls"|wl_t }}">
+                <button type="button" data-carousel-prev aria-label="{{ "Previous team member"|wl_t }}">
                     <span aria-hidden="true">←</span>
                 </button>
-                <button type="button" data-carousel-next aria-label="Next team member">
+                <button type="button" data-carousel-next aria-label="{{ "Next team member"|wl_t }}">
                     <span aria-hidden="true">→</span>
                 </button>
             </div>
@@ -1241,13 +1221,13 @@ GPS tracking and automation solutions in Tanzania.
 
             <span class="eyebrow">
 
-                How we deliver
+                {{ "How we deliver"|wl_t }}
 
             </span>
 
             <h2>
 
-                A clear process from the first discussion to support.
+                {{ "A clear process from the first discussion to support."|wl_t }}
 
             </h2>
 
@@ -1259,11 +1239,11 @@ GPS tracking and automation solutions in Tanzania.
 
                 <span>01</span>
 
-                <h3>Consultation</h3>
+                <h3>{{ "Consultation"|wl_t }}</h3>
 
                 <p>
 
-                    We discuss the requirement, site and expected outcome.
+                    {{ "We discuss the requirement, site and expected outcome."|wl_t }}
 
                 </p>
 
@@ -1273,11 +1253,11 @@ GPS tracking and automation solutions in Tanzania.
 
                 <span>02</span>
 
-                <h3>Assessment</h3>
+                <h3>{{ "Assessment"|wl_t }}</h3>
 
                 <p>
 
-                    Our team studies the environment and technical needs.
+                    {{ "Our team studies the environment and technical needs."|wl_t }}
 
                 </p>
 
@@ -1287,11 +1267,11 @@ GPS tracking and automation solutions in Tanzania.
 
                 <span>03</span>
 
-                <h3>Design and quotation</h3>
+                <h3>{{ "Design and quotation"|wl_t }}</h3>
 
                 <p>
 
-                    We prepare the solution, equipment and project cost.
+                    {{ "We prepare the solution, equipment and project cost."|wl_t }}
 
                 </p>
 
@@ -1301,11 +1281,11 @@ GPS tracking and automation solutions in Tanzania.
 
                 <span>04</span>
 
-                <h3>Installation</h3>
+                <h3>{{ "Installation"|wl_t }}</h3>
 
                 <p>
 
-                    We install, configure, test and document the system.
+                    {{ "We install, configure, test and document the system."|wl_t }}
 
                 </p>
 
@@ -1315,11 +1295,11 @@ GPS tracking and automation solutions in Tanzania.
 
                 <span>05</span>
 
-                <h3>Training</h3>
+                <h3>{{ "Training"|wl_t }}</h3>
 
                 <p>
 
-                    Users receive clear practical guidance and handover.
+                    {{ "Users receive clear practical guidance and handover."|wl_t }}
 
                 </p>
 
@@ -1329,11 +1309,11 @@ GPS tracking and automation solutions in Tanzania.
 
                 <span>06</span>
 
-                <h3>Support</h3>
+                <h3>{{ "Support"|wl_t }}</h3>
 
                 <p>
 
-                    We provide maintenance, assistance and future upgrades.
+                    {{ "We provide maintenance, assistance and future upgrades."|wl_t }}
 
                 </p>
 
@@ -1363,13 +1343,13 @@ GPS tracking and automation solutions in Tanzania.
 
                 <span class="eyebrow">
 
-                    News and insights
+                    {{ "News and insights"|wl_t }}
 
                 </span>
 
                 <h2>
 
-                    Practical guidance from our technical team.
+                    {{ "Practical guidance from our technical team."|wl_t }}
 
                 </h2>
 
@@ -1379,9 +1359,7 @@ GPS tracking and automation solutions in Tanzania.
 
                 <p>
 
-                    Security advice, networking guidance, software updates,
-
-                    completed work and company announcements.
+                    {{ "Security advice, networking guidance, software updates, completed work and company announcements."|wl_t }}
 
                 </p>
 
@@ -1393,7 +1371,7 @@ GPS tracking and automation solutions in Tanzania.
 
                 >
 
-                    View all insights
+                    {{ "View all insights"|wl_t }}
 
                 </a>
 
@@ -1431,7 +1409,7 @@ GPS tracking and automation solutions in Tanzania.
 
                             <div class="home-insight-card__placeholder">
 
-                                <span>WorldLink Insights</span>
+                                <span>{{ "WorldLink Insights"|wl_t }}</span>
 
                             </div>
 
@@ -1447,7 +1425,7 @@ GPS tracking and automation solutions in Tanzania.
 
                                 <span>
 
-                                    {{ post.category.name }}
+                                    {{ post.category.name|wl_t }}
 
                                 </span>
 
@@ -1465,7 +1443,7 @@ GPS tracking and automation solutions in Tanzania.
 
                             <a href="{{ post.get_absolute_url }}">
 
-                                {{ post.title }}
+                                {{ post.title|wl_t }}
 
                             </a>
 
@@ -1473,7 +1451,7 @@ GPS tracking and automation solutions in Tanzania.
 
                         <p>
 
-                            {{ post.excerpt }}
+                            {{ post.excerpt|wl_t }}
 
                         </p>
 
@@ -1485,7 +1463,7 @@ GPS tracking and automation solutions in Tanzania.
 
                         >
 
-                            Read article
+                            {{ "Read article"|wl_t }}
 
                             <span>→</span>
 
@@ -1521,21 +1499,19 @@ GPS tracking and automation solutions in Tanzania.
 
             <span class="eyebrow">
 
-                Frequently asked questions
+                {{ "Frequently asked questions"|wl_t }}
 
             </span>
 
             <h2>
 
-                Clear answers before your project begins.
+                {{ "Clear answers before your project begins."|wl_t }}
 
             </h2>
 
             <p>
 
-                Find answers about assessment, quotations, installation,
-
-                training, warranties, maintenance and software deployment.
+                {{ "Find answers about assessment, quotations, installation, training, warranties, maintenance and software deployment."|wl_t }}
 
             </p>
 
@@ -1547,7 +1523,7 @@ GPS tracking and automation solutions in Tanzania.
 
             >
 
-                Ask another question
+                {{ "Ask another question"|wl_t }}
 
             </a>
 
@@ -1569,7 +1545,7 @@ GPS tracking and automation solutions in Tanzania.
 
                         <span>
 
-                            {{ faq.question }}
+                            {{ faq.question|wl_t }}
 
                         </span>
 
@@ -1587,7 +1563,7 @@ GPS tracking and automation solutions in Tanzania.
 
                         <p>
 
-                            {{ faq.answer|linebreaksbr }}
+                            {{ faq.answer|wl_t|linebreaksbr }}
 
                         </p>
 
@@ -1621,23 +1597,19 @@ GPS tracking and automation solutions in Tanzania.
 
                 <span class="eyebrow">
 
-                    Start a project
+                    {{ "Start a project"|wl_t }}
 
                 </span>
 
                 <h2>
 
-                    Tell us what needs to be protected,
-
-                    connected or improved.
+                    {{ "Tell us what needs to be protected, connected or improved."|wl_t }}
 
                 </h2>
 
                 <p>
 
-                    Our team will help you identify the right solution
-
-                    for your site, organization and budget.
+                    {{ "Our team will help you identify the right solution for your site, organization and budget."|wl_t }}
 
                 </p>
 
@@ -1653,7 +1625,7 @@ GPS tracking and automation solutions in Tanzania.
 
                 >
 
-                    Request a quotation
+                    {{ "Request a quotation"|wl_t }}
 
                 </a>
 
@@ -1667,7 +1639,7 @@ GPS tracking and automation solutions in Tanzania.
 
                     >
 
-                        <small>Call our team</small>
+                        <small>{{ "Call our team"|wl_t }}</small>
 
                         <strong>{{ site_settings.primary_phone }}</strong>
 
@@ -1683,6 +1655,6 @@ GPS tracking and automation solutions in Tanzania.
 
 </section>
 
-<script src="{% static 'js/home.js' %}" defer></script>
+<script src="{% static 'js/home.js' %}?v=testimonials-stars-2" defer></script>
 
 {% endblock %}

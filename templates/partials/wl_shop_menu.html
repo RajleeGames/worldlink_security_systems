@@ -1,0 +1,9 @@
+<div class="wl-mega-menu wl-mega-menu--shop">
+    <h2 class="wl-shop-menu-title">{% if shop_language == 'sw' %}Vifaa na vifaa vya ziada{% else %}Equipment &amp; accessories{% endif %}</h2>
+    <div class="wl-shop-menu-grid">
+        {% for item in categories %}<a href="{{ item.url }}" class="wl-shop-menu-card">
+            <span class="wl-shop-menu-image">{% if item.image %}<img src="{{ item.image }}" alt="" width="136" height="90" loading="lazy" decoding="async">{% else %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v14H3zM3 7l3-4h12l3 4M9 11h6"/></svg>{% endif %}</span><span>{{ item.name|wl_t }}</span>
+        </a>{% endfor %}
+    </div>
+    <div class="wl-mega-footer"><a href="{% url 'catalog:shop' %}">{% if shop_language == 'sw' %}Tazama duka lote{% else %}Explore all equipment{% endif %} →</a><a href="{% url 'catalog:packages' %}">{% if shop_language == 'sw' %}Vifurushi vya vifaa{% else %}Equipment packages{% endif %} →</a></div>
+</div>

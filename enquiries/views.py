@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.db import transaction
 from django.shortcuts import redirect, render
 
+from pages.corporate_data import INDUSTRIES, PURPOSES
 from .forms import InquiryForm
 from .models import Inquiry, InquiryActivity
 from .notifications import send_inquiry_notifications
@@ -55,7 +56,18 @@ def contact(request):
             )
             return redirect("enquiries:success")
     else:
-        form = InquiryForm()
+        initial = {}
+        if request.GET.get("purpose") == "support":
+            initial["message"] = "Technical support request\nEquipment or software:\nIssue:\nInstallation or enquiry reference (if available):\n"
+        purpose = request.GET.get("purpose", "")
+        if purpose in PURPOSES:
+            initial["message"] = PURPOSES[purpose]
+            if purpose == "corporate":
+                industry = INDUSTRIES.get(request.GET.get("industry", ""))
+                if industry:
+                    initial["service"] = industry["service"]
+                    initial["message"] = f'Industry: {industry["name"]}\n' + initial["message"]
+        form = InquiryForm(initial=initial)
 
     return render(request, "enquiries/contact.html", {"form": form})
 

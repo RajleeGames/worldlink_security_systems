@@ -1,0 +1,1 @@
+{% load catalog_tags %}{% if product.saving_amount %}<span class="wl-shop-saving">{{ "Save"|wl_t }} {{ product.saving_amount|tzs }}{% if product.saving_percent %} <span class="wl-shop-saving__percent">({{ product.saving_percent }}%)</span>{% endif %}</span>{% endif %}

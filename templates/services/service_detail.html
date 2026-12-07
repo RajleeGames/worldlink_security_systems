@@ -2,11 +2,11 @@
 {% load static %}
 
 {% block title %}
-{{ service.seo_title|default:service.name }} | WorldLink
+{{ service.seo_title|default:service.name|wl_t }} {{ "| WorldLink"|wl_t }}
 {% endblock %}
 
 {% block meta_description %}
-{{ service.seo_description|default:service.short_description }}
+{{ service.seo_description|default:service.short_description|wl_t }}
 {% endblock %}
 
 {% block extra_css %}
@@ -43,19 +43,19 @@
                     href="{% url 'services:list' %}"
                 >
                     <span aria-hidden="true">←</span>
-                    All services
+                    {{ "All services"|wl_t }}
                 </a>
 
                 <span class="services-eyebrow">
-                    {{ service.category.name|default:"WorldLink service" }}
+                    {{ service.category.name|default:"WorldLink service"|wl_t }}
                 </span>
 
                 <h1 id="service-detail-title">
-                    {{ service.name }}
+                    {{ service.name|wl_t }}
                 </h1>
 
                 <p>
-                    {{ service.short_description }}
+                    {{ service.short_description|wl_t }}
                 </p>
 
                 <div class="service-detail-hero__actions">
@@ -64,7 +64,7 @@
                         class="services-button services-button--dark"
                         href="{% url 'enquiries:contact' %}"
                     >
-                        {{ service.primary_button_label|default:"Request a quotation" }}
+                        {{ service.primary_button_label|default:"Request a quotation"|wl_t }}
                         <span aria-hidden="true">→</span>
                     </a>
 
@@ -72,7 +72,7 @@
                         class="services-button services-button--outline"
                         href="#service-overview"
                     >
-                        Explore details
+                        {{ "Explore details"|wl_t }}
                     </a>
 
                 </div>
@@ -82,21 +82,21 @@
 
                     <div>
                         <strong>
-                            Site focused
+                            {{ "Site focused"|wl_t }}
                         </strong>
 
                         <span>
-                            Recommendations based on the real environment.
+                            {{ "Recommendations based on the real environment."|wl_t }}
                         </span>
                     </div>
 
                     <div>
                         <strong>
-                            Supported
+                            {{ "Supported"|wl_t }}
                         </strong>
 
                         <span>
-                            Testing, guidance and after-installation assistance.
+                            {{ "Testing, guidance and after-installation assistance."|wl_t }}
                         </span>
                     </div>
 
@@ -119,11 +119,11 @@
 
                     <div class="service-detail-hero__placeholder">
                         <span>
-                            WORLDLINK
+                            {{ "WORLDLINK"|wl_t }}
                         </span>
 
                         <strong>
-                            {{ service.name }}
+                            {{ service.name|wl_t }}
                         </strong>
                     </div>
 
@@ -138,46 +138,46 @@
 
             <div>
                 <span>
-                    WorldLink service
+                    {{ "WorldLink service"|wl_t }}
                 </span>
 
                 <strong>
-                    Planned around the requirement.
+                    {{ "Planned around the requirement."|wl_t }}
                 </strong>
             </div>
 
             <div>
                 <span>
-                    Assessment
+                    {{ "Assessment"|wl_t }}
                 </span>
 
                 <small>
-                    Site and operational review
+                    {{ "Site and operational review"|wl_t }}
                 </small>
             </div>
 
             <div>
                 <span>
-                    Implementation
+                    {{ "Implementation"|wl_t }}
                 </span>
 
                 <small>
-                    Installation and configuration
+                    {{ "Installation and configuration"|wl_t }}
                 </small>
             </div>
 
             <div>
                 <span>
-                    Handover
+                    {{ "Handover"|wl_t }}
                 </span>
 
                 <small>
-                    Testing, training and support
+                    {{ "Testing, training and support"|wl_t }}
                 </small>
             </div>
 
             <a href="{% url 'enquiries:contact' %}">
-                Discuss this service
+                {{ "Discuss this service"|wl_t }}
                 <span aria-hidden="true">→</span>
             </a>
 
@@ -198,16 +198,16 @@
 
             <div class="service-detail-overview__heading">
                 <span class="services-section-label">
-                    Overview
+                    {{ "Overview"|wl_t }}
                 </span>
 
                 <h2>
-                    A solution planned around your site and operations.
+                    {{ "A solution planned around your site and operations."|wl_t }}
                 </h2>
             </div>
 
             <div class="service-detail-copy">
-                {{ service.overview|linebreaks }}
+                {{ service.overview|wl_t|linebreaks }}
             </div>
 
         </div>
@@ -229,18 +229,18 @@
                     <article class="service-detail-list">
 
                         <span class="services-section-label">
-                            What is included
+                            {{ "What is included"|wl_t }}
                         </span>
 
                         <h2>
-                            A complete implementation scope.
+                            {{ "A complete implementation scope."|wl_t }}
                         </h2>
 
                         <ul>
                             {% for point in service.included_points %}
                                 <li>
                                     <span aria-hidden="true">✓</span>
-                                    <p>{{ point.text }}</p>
+                                    <p>{{ point.text|wl_t }}</p>
                                 </li>
                             {% endfor %}
                         </ul>
@@ -255,18 +255,18 @@
                     <article class="service-detail-list">
 
                         <span class="services-section-label">
-                            Benefits
+                            {{ "Benefits"|wl_t }}
                         </span>
 
                         <h2>
-                            Practical value after installation.
+                            {{ "Practical value after installation."|wl_t }}
                         </h2>
 
                         <ul>
                             {% for point in service.benefit_points %}
                                 <li>
                                     <span aria-hidden="true">✓</span>
-                                    <p>{{ point.text }}</p>
+                                    <p>{{ point.text|wl_t }}</p>
                                 </li>
                             {% endfor %}
                         </ul>
@@ -295,18 +295,16 @@
 
                     <div>
                         <span class="services-section-label">
-                            Delivery process
+                            {{ "Delivery process"|wl_t }}
                         </span>
 
                         <h2>
-                            From requirement to supported handover.
+                            {{ "From requirement to supported handover."|wl_t }}
                         </h2>
                     </div>
 
                     <p>
-                        The exact process can change according to site
-                        conditions, project size, equipment availability
-                        and customer requirements.
+                        {{ "The exact process can change according to site conditions, project size, equipment availability and customer requirements."|wl_t }}
                     </p>
 
                 </div>
@@ -322,7 +320,7 @@
                             </span>
 
                             <h3>
-                                {{ point.text }}
+                                {{ point.text|wl_t }}
                             </h3>
                         </article>
 
@@ -349,18 +347,16 @@
 
                     <div>
                         <span class="services-section-label">
-                            Industries served
+                            {{ "Industries served"|wl_t }}
                         </span>
 
                         <h2>
-                            Adapted to different operating environments.
+                            {{ "Adapted to different operating environments."|wl_t }}
                         </h2>
                     </div>
 
                     <p>
-                        Requirements differ by environment, so each
-                        installation or system is adjusted to the site,
-                        users and operating conditions.
+                        {{ "Requirements differ by environment, so each installation or system is adjusted to the site, users and operating conditions."|wl_t }}
                     </p>
 
                 </div>
@@ -370,7 +366,7 @@
 
                     {% for point in service.industry_points %}
                         <span>
-                            {{ point.text }}
+                            {{ point.text|wl_t }}
                         </span>
                     {% endfor %}
 
@@ -395,17 +391,16 @@
 
                     <div>
                         <span class="services-section-label">
-                            Project gallery
+                            {{ "Project gallery"|wl_t }}
                         </span>
 
                         <h2>
-                            Real installations and system details.
+                            {{ "Real installations and system details."|wl_t }}
                         </h2>
                     </div>
 
                     <p>
-                        Selected views from WorldLink installation
-                        and implementation work.
+                        {{ "Selected views from WorldLink installation and implementation work."|wl_t }}
                     </p>
 
                 </div>
@@ -433,7 +428,7 @@
 
                             {% if item.title %}
                                 <figcaption>
-                                    {{ item.title }}
+                                    {{ item.title|wl_t }}
                                 </figcaption>
                             {% endif %}
 
@@ -457,14 +452,14 @@
                 class="service-lightbox__backdrop"
                 type="button"
                 data-service-lightbox-close
-                aria-label="Close image"
+                aria-label="{{ "Close image"|wl_t }}"
             ></button>
 
             <div
                 class="service-lightbox__dialog"
                 role="dialog"
                 aria-modal="true"
-                aria-label="Service image preview"
+                aria-label="{{ "Service image preview"|wl_t }}"
             >
                 <img
                     data-service-lightbox-image
@@ -476,7 +471,7 @@
                     class="service-lightbox__close"
                     type="button"
                     data-service-lightbox-close
-                    aria-label="Close image"
+                    aria-label="{{ "Close image"|wl_t }}"
                 >
                     ×
                 </button>
@@ -500,18 +495,16 @@
 
                     <div>
                         <span class="services-section-label">
-                            Related services
+                            {{ "Related services"|wl_t }}
                         </span>
 
                         <h2>
-                            Build a more complete solution.
+                            {{ "Build a more complete solution."|wl_t }}
                         </h2>
                     </div>
 
                     <p>
-                        Combine related WorldLink capabilities where
-                        the project needs security, infrastructure,
-                        automation or software to work together.
+                        {{ "Combine related WorldLink capabilities where the project needs security, infrastructure, automation or software to work together."|wl_t }}
                     </p>
 
                 </div>
@@ -538,24 +531,24 @@
                             <div class="services-card__body">
 
                                 <span class="services-card__category">
-                                    {{ item.category.name|default:"WorldLink service" }}
+                                    {{ item.category.name|default:"WorldLink service"|wl_t }}
                                 </span>
 
                                 <h3>
                                     <a href="{{ item.get_absolute_url }}">
-                                        {{ item.name }}
+                                        {{ item.name|wl_t }}
                                     </a>
                                 </h3>
 
                                 <p>
-                                    {{ item.short_description|truncatewords:24 }}
+                                    {{ item.short_description|wl_t|truncatewords:24 }}
                                 </p>
 
                                 <a
                                     class="services-card__link"
                                     href="{{ item.get_absolute_url }}"
                                 >
-                                    View service
+                                    {{ "View service"|wl_t }}
 
                                     <svg
                                         viewBox="0 0 24 24"
@@ -592,16 +585,15 @@
 
                 <div>
                     <span class="services-section-label">
-                        Need {{ service.name }}?
+                        {{ "Need"|wl_t }} {{ service.name|wl_t }}?
                     </span>
 
                     <h2>
-                        Let us assess the requirement and recommend the right approach.
+                        {{ "Let us assess the requirement and recommend the right approach."|wl_t }}
                     </h2>
 
                     <p>
-                        Tell us the location, project requirement
-                        and expected outcome.
+                        {{ "Tell us the location, project requirement and expected outcome."|wl_t }}
                     </p>
                 </div>
 
@@ -609,7 +601,7 @@
                     class="services-button services-button--light"
                     href="{% url 'enquiries:contact' %}"
                 >
-                    {{ service.primary_button_label|default:"Contact WorldLink" }}
+                    {{ service.primary_button_label|default:"Contact WorldLink"|wl_t }}
                     <span aria-hidden="true">→</span>
                 </a>
 

@@ -1,0 +1,5 @@
+{% load static %}
+<nav class="wl-footer-languages" aria-label="{% if wl_language == 'sw' %}Chagua lugha{% else %}Choose language{% endif %}">
+    <a href="{{ wl_en_url }}" lang="en" hreflang="en" title="English" aria-label="English" {% if wl_language == 'en' %}aria-current="true"{% endif %}><img class="wl-language-flag" src="{% static 'flags/gb.svg' %}" alt="" width="23" height="15"></a>
+    <a href="{{ wl_sw_url }}" lang="sw" hreflang="sw" title="Kiswahili" aria-label="Kiswahili" {% if wl_language == 'sw' %}aria-current="true"{% endif %}><img class="wl-language-flag" src="{% static 'flags/tz.svg' %}" alt="" width="23" height="15"></a>
+</nav>

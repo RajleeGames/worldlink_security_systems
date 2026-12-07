@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.contrib.sitemaps.views import sitemap
@@ -32,7 +33,18 @@ sitemaps = {
 }
 
 
+# Root favicon fallback for browsers and crawlers. The declared PNG icons remain unchanged.
+def worldlink_root_favicon(request):
+    from django.http import HttpResponseRedirect
+    from django.templatetags.static import static as static_asset
+    response = HttpResponseRedirect(static_asset('seo/favicon.ico'))
+    response['Cache-Control'] = 'public, max-age=3600'
+    return response
+
+
 urlpatterns = [
+    path("favicon.ico", worldlink_root_favicon, name="root-favicon"),
+
     path(
         "admin/",
         admin.site.urls,
@@ -54,30 +66,10 @@ urlpatterns = [
         include("portal.urls"),
     ),
 
-    path(
-        "services/",
-        include("services.urls"),
-    ),
 
-    path(
-        "projects/",
-        include("projects.urls"),
-    ),
 
-    path(
-        "software/",
-        include("products.urls"),
-    ),
 
-    path(
-        "insights/",
-        include("insights.urls"),
-    ),
 
-    path(
-        "contact/",
-        include("enquiries.urls"),
-    ),
 
     path(
         "sitemap.xml",
@@ -124,21 +116,46 @@ urlpatterns = [
         name="offline-page",
     ),
 
+
+
+]
+
+
+urlpatterns += i18n_patterns(
+    path(
+        "services/",
+        include("services.urls"),
+    ),
+    path(
+        "projects/",
+        include("projects.urls"),
+    ),
+    path(
+        "software/",
+        include("products.urls"),
+    ),
+    path(
+        "insights/",
+        include("insights.urls"),
+    ),
+    path(
+        "contact/",
+        include("enquiries.urls"),
+    ),
     path(
         "",
         include("core.urls"),
     ),
-
     path(
         "",
         include("pages.urls"),
     ),
-
     path(
         "shop/",
         include("catalog.urls"),
     ),
-]
+    prefix_default_language=False,
+)
 
 
 handler404 = "core.seo_views.custom_404"

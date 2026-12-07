@@ -2,10 +2,18 @@ from django.core.validators import (
     MaxValueValidator,
     MinValueValidator,
 )
+import uuid
+from django.core.exceptions import ValidationError
+from django.utils import timezone
 from django.db import models
+from .review_links import validate_review_url
 
 
 class SiteSettings(models.Model):
+    street_address = models.CharField(max_length=220, blank=True, help_text="Exact street/building for structured data, if publicly available. Do not invent an address.")
+
+    google_review_url = models.URLField(max_length=1000, blank=True, validators=[validate_review_url], help_text="Paste the Google Business Profile review link. Leave empty to hide review features.")
+
     company_name = models.CharField(
         max_length=120,
         default="WorldLink Security Systems",
@@ -204,6 +212,22 @@ class Partner(models.Model):
 
 
 class Certification(models.Model):
+    brand = models.CharField(max_length=30, choices=[('dahua', 'Dahua'), ('hikvision', 'Hikvision'), ('navtelecom', 'Navtelecom'), ('mikrotik', 'MikroTik'), ('cisco', 'Cisco')], blank=True)
+
+    holder = models.CharField(max_length=180, blank=True, help_text="Exact credential holder; publish with permission.")
+
+    credential_number = models.CharField(max_length=100, blank=True, help_text="Optional public reference; no confidential identifiers.")
+
+    issued_on = models.DateField(blank=True, null=True)
+
+    expires_on = models.DateField(blank=True, null=True)
+
+    description = models.TextField(blank=True, help_text="Describe the exact scope of this credential.")
+
+    verification_url = models.URLField(max_length=1000, blank=True, help_text="Public manufacturer verification link, if available.")
+
+    document_image = models.ImageField(upload_to="certifications/documents/", blank=True, help_text="Public certificate image; redact sensitive details before upload.")
+
     name = models.CharField(
         max_length=160,
     )
@@ -462,3 +486,136 @@ class NewsletterSubscriber(models.Model):
 
     def __str__(self):
         return self.email
+
+class WarrantyRecord(models.Model):
+    """A public lookup code is a bearer secret; no customer details are returned."""
+    code = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    equipment = models.CharField(max_length=180, help_text="Public equipment or service description; do not include customer details.")
+    starts_on = models.DateField()
+    ends_on = models.DateField()
+    revoked = models.BooleanField(default=False)
+    internal_reference = models.CharField(max_length=180, blank=True)
+    internal_notes = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [models.CheckConstraint(condition=models.Q(ends_on__gte=models.F("starts_on")), name="wl_warranty_dates_valid")]
+
+    def clean(self):
+        super().clean()
+        if self.starts_on and self.ends_on and self.ends_on < self.starts_on:
+            raise ValidationError({"ends_on": "End date must not precede start date."})
+
+    @property
+    def coverage_status(self):
+        today = timezone.localdate()
+        if self.revoked:
+            return "Not active"
+        if today < self.starts_on:
+            return "Not yet active"
+        if today > self.ends_on:
+            return "Expired"
+        return "Within recorded warranty period"
+
+    def __str__(self):
+        return self.equipment
+
+
+class SeasonalCampaign(models.Model):
+    title = models.CharField(max_length=120, default="December & New Year 2027")
+    title_sw = models.CharField(max_length=120, blank=True)
+    eyebrow = models.CharField(max_length=50, default="Seasonal offers")
+    eyebrow_sw = models.CharField(max_length=50, blank=True)
+    subtitle = models.CharField(max_length=180, default="Special savings on selected security and networking equipment.")
+    subtitle_sw = models.CharField(max_length=180, blank=True)
+    button_label = models.CharField(max_length=35, default="View offers")
+    button_label_sw = models.CharField(max_length=35, blank=True)
+    theme = models.CharField(max_length=12, choices=[("emerald", "Emerald & gold"), ("black", "Black & gold"), ("blue", "Corporate blue")], default="emerald")
+    background_image = models.ImageField(upload_to="campaigns/backgrounds/", blank=True, help_text="Optional wide decorative artwork; text stays separate and readable.")
+    starts_at = models.DateTimeField()
+    ends_at = models.DateTimeField()
+    is_active = models.BooleanField(default=False, help_text="Enable only after confirming the offers and campaign dates.")
+    show_banner = models.BooleanField(default=True)
+    show_home = models.BooleanField(default=True)
+    show_countdown = models.BooleanField(default=False)
+    allow_dismiss = models.BooleanField(default=True)
+    products = models.ManyToManyField("catalog.CatalogProduct", blank=True, related_name="seasonal_campaigns", help_text="Select existing products. Their live catalogue price and availability will be shown; no separate promotional price is applied.")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("-starts_at", "-pk")
+        verbose_name = "Seasonal campaign"
+        verbose_name_plural = "Seasonal campaigns"
+
+    def __str__(self):
+        return self.title
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        if self.starts_at and self.ends_at and self.ends_at <= self.starts_at:
+            raise ValidationError({"ends_at": "End time must be after the start time."})
+
+
+class CampaignPackage(models.Model):
+    campaign = models.ForeignKey("core.SeasonalCampaign", on_delete=models.CASCADE, related_name="packages")
+    kind = models.CharField(max_length=12, choices=[("cctv4", "4-camera CCTV"), ("cctv8", "8-camera CCTV"), ("cctv16", "16-camera CCTV"), ("wifi", "Wi-Fi business"), ("access", "Access control"), ("fence", "Electric fence")])
+    title = models.CharField(max_length=120)
+    description = models.TextField(max_length=700, blank=True, help_text="Describe actual package scope and exclusions; do not promise unconfirmed equipment or discounts.")
+    image = models.ImageField(upload_to="campaigns/packages/", blank=True)
+    order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ("order", "pk")
+
+    def __str__(self):
+        return self.title
+
+    @property
+    def builder_url(self):
+        from django.urls import reverse
+        if self.kind in ("cctv4", "cctv8", "cctv16"):
+            return reverse("catalog:package_detail", kwargs={"kind": "cctv"}) + "?camera_count=" + self.kind[4:]
+        if self.kind in ("wifi", "access", "fence"):
+            return reverse("catalog:package_detail", kwargs={"kind": self.kind})
+        return reverse("catalog:packages")
+
+
+class WebsiteTranslation(models.Model):
+    """Public website text only; never enter private customer information here."""
+    source = models.TextField(help_text="Exact original public English text. Whitespace is normalized.")
+    source_hash = models.CharField(max_length=64, unique=True, editable=False)
+    swahili = models.TextField(blank=True, help_text="Reviewed Kiswahili translation. Leave blank to retain English.")
+    is_active = models.BooleanField(default=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("id",)
+        verbose_name = "Website translation"
+        verbose_name_plural = "Website translations"
+
+    def __str__(self):
+        return self.source[:100]
+
+    def clean(self):
+        from hashlib import sha256
+        from django.core.exceptions import ValidationError
+        self.source = " ".join((self.source or "").split())
+        if not self.source:
+            raise ValidationError({"source": "Enter the original public text."})
+        self.source_hash = sha256(self.source.encode("utf-8")).hexdigest()
+        if type(self).objects.filter(source_hash=self.source_hash).exclude(pk=self.pk).exists():
+            raise ValidationError({"source": "A translation already exists for this text."})
+
+    def save(self, *args, **kwargs):
+        from hashlib import sha256
+        self.source = " ".join((self.source or "").split())
+        self.source_hash = sha256(self.source.encode("utf-8")).hexdigest()
+        if kwargs.get("update_fields") is not None:
+            fields = set(kwargs["update_fields"])
+            if "source" in fields:
+                fields.add("source_hash")
+            kwargs["update_fields"] = fields
+        super().save(*args, **kwargs)

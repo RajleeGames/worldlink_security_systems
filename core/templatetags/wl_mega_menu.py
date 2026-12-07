@@ -73,3 +73,31 @@ def wl_software_mega():
         link('Discuss your project', reverse('enquiries:contact'), 'send'),
     ]))
     return {'groups': groups, 'footer_label': 'Explore all software', 'footer_url': reverse('products:list'), 'kind':'software'}
+
+
+# Compact visual shop navigation. Only published catalogue categories/products.
+@register.inclusion_tag('partials/wl_shop_menu.html')
+def wl_shop_mega():
+    from django.db.models import OuterRef, Subquery, Exists
+    from django.utils.translation import get_language
+    from catalog.models import CatalogCategory, CatalogProduct
+    products = CatalogProduct.objects.filter(category_id=OuterRef('pk'), is_active=True)
+    photos = products.exclude(primary_image='').exclude(primary_image__isnull=True).order_by('-is_featured', 'order', 'pk')
+    categories = []
+    try:
+        rows = CatalogCategory.objects.filter(is_active=True).annotate(
+            has_products=Exists(products), preview=Subquery(photos.values('primary_image')[:1])
+        ).filter(has_products=True).order_by('order', 'name')[:4]
+        for row in rows:
+            image = ''
+            try:
+                if row.image:
+                    image = row.image.url
+                elif row.preview:
+                    image = CatalogProduct._meta.get_field('primary_image').storage.url(row.preview)
+            except (ValueError, NotImplementedError):
+                pass
+            categories.append({'name': row.name, 'url': row.get_absolute_url(), 'image': image})
+    except (OperationalError, ProgrammingError):
+        pass
+    return {'categories': categories, 'shop_language': 'sw' if get_language() == 'sw' else 'en'}
